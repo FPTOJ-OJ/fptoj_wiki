@@ -1,4 +1,9 @@
-# Bài 4: Tìm Kiếm Nhị Phân - Chia Để Trị Trong 20 Bước!
+---
+title: 'Tìm kiếm nhị phân trên mảng đã sắp xếp'
+description: 'Tìm giá trị và hai cận trên mảng đã sắp xếp. Theo dõi cách thu hẹp khoảng và xử lý trường hợp có phần tử trùng.'
+---
+
+# Bài 4: Tìm kiếm nhị phân trên mảng đã sắp xếp
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Tìm kiếm nhị phân, Topcoder - Binary Search

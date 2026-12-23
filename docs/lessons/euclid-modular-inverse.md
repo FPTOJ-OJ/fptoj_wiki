@@ -1,4 +1,9 @@
-# Bài 50: Euclid & Modular Inverse
+---
+title: 'Thuật toán Euclid và nghịch đảo modulo'
+description: 'Tính ước chung lớn nhất, tìm hệ số Bézout và kiểm tra khi nào nghịch đảo modulo tồn tại.'
+---
+
+# Bài 50: Thuật toán Euclid và nghịch đảo modulo
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Thuật toán Euclid, Nghịch đảo modulo

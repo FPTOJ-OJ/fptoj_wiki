@@ -1,4 +1,9 @@
-# Bài 83: Bipartite Matching - Ghép cặp trên đồ thị hai phía
+---
+title: 'Ghép cặp hai phía: Kuhn, Hopcroft–Karp và Hungarian'
+description: 'Tìm ghép cặp nhiều nhất bằng đường tăng, rồi chuyển sang thuật toán Hungarian khi cần phân công với chi phí nhỏ nhất.'
+---
+
+# Bài 83: Ghép cặp hai phía: Kuhn, Hopcroft–Karp và Hungarian
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, USACO Guide
@@ -176,6 +181,7 @@ Kết quả: maximum matching = 3 (perfect matching).
 === "C++"
 
     ```cpp
+    #include <random>
     #include <bits/stdc++.h>
     using namespace std;
 

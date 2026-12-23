@@ -1,4 +1,9 @@
-# Bài 58: Lý Thuyết Trò Chơi — Sprague-Grundy & Nim
+---
+title: 'Lý thuyết trò chơi: Nim và Sprague–Grundy'
+description: 'Phân biệt trạng thái thắng và thua, tính mex và ghép các trò chơi độc lập qua giá trị Grundy.'
+---
+
+# Bài 58: Lý thuyết trò chơi: Nim và Sprague–Grundy
 
 > **Tác giả:** FPTOJ Team<br>
 > **Tham khảo:** VNOI Wiki, CP-Algorithms, Errichto

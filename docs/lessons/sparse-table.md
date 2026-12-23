@@ -1,4 +1,9 @@
-# Bài 25: Sparse Table - Truy vấn Min/Max O(1)
+---
+title: 'Sparse Table: Truy vấn min và max tĩnh'
+description: 'Tiền xử lý các đoạn có độ dài là lũy thừa của hai và trả lời truy vấn min, max trên mảng không đổi.'
+---
+
+# Bài 25: Sparse Table: Truy vấn min và max tĩnh
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Sparse Table, VNOI Wiki
@@ -195,7 +200,7 @@ Với truy vấn $\min[l, r]$:
         // len: độ dài đoạn cần hỏi
         int len = r - l + 1;
         // k: lũy thừa 2 lớn nhất mà 2^k <= len
-        int k = __lg(len);
+        int k = numeric_limits<unsigned>::digits - 1 - __builtin_clz(static_cast<unsigned>(len));
         // Ghép 2 đoạn dài 2^k: [l, l+2^k-1] và [r-2^k+1, r] (có thể giao nhau)
         return min(st[l][k],
                    st[r - (1 << k) + 1][k]);
@@ -291,6 +296,7 @@ GCD là idempotent: $\gcd(x, x) = x$ nên có thể dùng Sparse Table!
 === "C++"
 
     ```cpp
+    #include <numeric>
     #include <bits/stdc++.h>
     using namespace std;
     
@@ -310,14 +316,14 @@ GCD là idempotent: $\gcd(x, x) = x$ nên có thể dùng Sparse Table!
         for (int k = 1; (1 << k) <= n; k++)
             for (int i = 0; i + (1 << k) - 1 < n; i++)
                 // Ghép 2 nửa dài 2^(k-1) bằng gcd (gcd có tính idempotent)
-                st[i][k] = __gcd(st[i][k - 1],
+                st[i][k] = std::gcd(st[i][k - 1],
                                   st[i + (1 << (k - 1))][k - 1]);
     }
 
     int query(int l, int r) {
         // len = r-l+1; k = floor(log2(len)) — 2 đoạn dài 2^k phủ kín [l,r]
-        int k = __lg(r - l + 1);
-        return __gcd(st[l][k], st[r - (1 << k) + 1][k]);
+        int k = numeric_limits<unsigned>::digits - 1 - __builtin_clz(static_cast<unsigned>(r - l + 1));
+        return std::gcd(st[l][k], st[r - (1 << k) + 1][k]);
     }
     ```
 
@@ -433,15 +439,15 @@ Với $N = 10^6$, $\log_2(N) \approx 20$ nên bộ nhớ khoảng $10^6 \times 2
 
 Sparse Table **không hỗ trợ cập nhật**. Nếu cần cập nhật, dùng Segment Tree.
 
-### __lg() trong C++
+### Tính logarit nguyên của độ dài đoạn
 
-`__lg(x)` trả về $\lfloor \log_2(x) \rfloor$ với $x > 0$.
+Biểu thức `numeric_limits<unsigned>::digits - 1 - __builtin_clz(x)` trên GCC và Clang trả về $\lfloor \log_2(x) \rfloor$ với $x > 0$.
 
-Ví dụ: `__lg(1) = 0`, `__lg(7) = 2`, `__lg(8) = 3`
+Ví dụ, độ dài $1$, $7$ và $8$ cho kết quả lần lượt là $0$, $2$ và $3$.
 
 Trong Python dùng `x.bit_length() - 1`.
 
-**Lưu ý:** `__lg(0)` là không xác định! Đảm bảo $\text{len} > 0$ khi gọi hàm.
+**Lưu ý:** Không gọi `__builtin_clz(0)`. Đảm bảo $\text{len} > 0$ khi gọi hàm.
 
 ### Những lỗi thường gặp
 
@@ -450,14 +456,14 @@ Trong Python dùng `x.bit_length() - 1`.
 ```cpp
 // SAI: có thể truy cập ngoài mảng
 int query(int l, int r) {
-    int k = __lg(r - l + 1);
+    int k = numeric_limits<unsigned>::digits - 1 - __builtin_clz(static_cast<unsigned>(r - l + 1));
     return min(st[l][k], st[r - (1 << k) + 1][k]);
 }
 
 // ĐÚNG: đảm bảo l <= r và 0 <= l, r < n
 int query(int l, int r) {
     assert(l <= r && l >= 0 && r < n);
-    int k = __lg(r - l + 1);
+    int k = numeric_limits<unsigned>::digits - 1 - __builtin_clz(static_cast<unsigned>(r - l + 1));
     return min(st[l][k], st[r - (1 << k) + 1][k]);
 }
 ```

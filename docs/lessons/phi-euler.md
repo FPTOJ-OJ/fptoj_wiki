@@ -1,4 +1,9 @@
-# Bài 53: Hàm Phi Euler ($\varphi$) - Đếm Số Nguyên Tố Cùng Nhau
+---
+title: 'Hàm phi Euler và hàm nhân tính'
+description: 'Giải thích số lượng số nguyên cùng nhau với n, tính hàm phi Euler từ phân tích thừa số và dùng sàng để tính nhiều giá trị.'
+---
+
+# Bài 53: Hàm phi Euler và hàm nhân tính
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - Euler's Totient

@@ -1,4 +1,9 @@
-# Bài 6: Fun with Bits - Những Thủ Thuật Bit Hay Gặp
+---
+title: 'Thao tác bit thường dùng trong thi đấu'
+description: 'Lấy hoặc xóa bit 1 thấp nhất, kiểm tra lũy thừa của hai, đếm bit 1 và duyệt các tập con của bitmask.'
+---
+
+# Bài 6: Thao tác bit thường dùng trong thi đấu
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Phép toán bit, Bit Tricks
@@ -340,29 +345,20 @@ if (n & 1 == 0) { /* ... */ }
 
 // ĐÚNG: ngoặc rõ ràng
 if ((n & 1) == 0) { /* chẵn */ }
-if ((n & (n - 1)) == 0) { /* lũy thừa 2 */ }
+if (n > 0 && (n & (n - 1)) == 0) { /* lũy thừa 2 */ }
 ```
 
-### Lỗi 2: Shift `>= 31` (int) / `>= 63` (long long) — UB!
+### Lỗi 2: Dịch quá số bit của kiểu
+
+Trong C++, số bit cần dịch phải không âm và nhỏ hơn số bit của kiểu sau khi nâng kiểu. Chẳng hạn, với `int` 32 bit, `1 << 32` có hành vi không xác định. Khi dùng bit cao nhất làm cờ, chọn kiểu không dấu để kết quả vẫn biểu diễn một mặt nạ.
 
 ```cpp
-// SAI: 1 là int 32-bit; 1 << 31 trở lên là hành vi không xác định (có thể ra số âm/0)
-int mask = 1 << 31;
-
-// ĐÚNG: dùng 1LL và giữ shift < 63; n = 20–22 là ngưỡng duyệt 2^n vừa đủ
-long long mask = 1LL << 20; // 2^20 ≈ 10^6, OK
-// Quy tắc: n <= 20 dùng int; n <= 60 dùng 1LL << n; n lớn hơn → không duyệt bitmask!
+std::uint64_t mask = std::uint64_t{1} << 63;  // bit cao nhất của mặt nạ 64 bit
 ```
 
-### Lỗi 3: `1 << i` tràn khi `i` lớn
+### Lỗi 3: Nhầm sức chứa mặt nạ với số tập con duyệt được
 
-```cpp
-// SAI: n = 30, 1 << 30 vẫn OK nhưng 1 << 31 tràn int
-for (int i = 0; i < n; i++) if (mask & (1 << i)) { /* ... */ }
-
-// ĐÚNG: thống nhất dùng 1LL << i
-for (int i = 0; i < n; i++) if (mask & (1LL << i)) { /* ... */ }
-```
+Mặt nạ 64 bit lưu được trạng thái của 64 phần tử. Duyệt hết các trạng thái lại cần $2^{64}$ lượt, vượt xa giới hạn thi đấu. Hãy ước lượng $2^n$ trước khi chọn vét cạn. Nếu chỉ muốn kiểm tra một bit, giới hạn của phép dịch vẫn phụ thuộc vào độ rộng của kiểu.
 
 ### Lỗi 4: Duyệt tập con quên tập rỗng (`mask = 0`)
 

@@ -1,4 +1,9 @@
-# Bài 56: Hàm Möbius & Hàm Nhân Tính
+---
+title: 'Hàm Möbius và hàm nhân tính'
+description: 'Tính hàm Möbius, đọc các tổng trên ước và dùng phép đảo Möbius cho bài đếm theo ước chung.'
+---
+
+# Bài 56: Hàm Möbius và hàm nhân tính
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Möbius Function, Multiplicative Functions

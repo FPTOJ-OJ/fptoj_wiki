@@ -1,4 +1,9 @@
-# Bài 92: Interval DP - Quy hoạch động trên đoạn
+---
+title: 'Quy hoạch động trên đoạn (Interval DP)'
+description: 'Tính các đoạn ngắn trước rồi thử điểm chia của đoạn dài hơn, với ví dụ gộp đá và nhân chuỗi ma trận.'
+---
+
+# Bài 92: Quy hoạch động trên đoạn (Interval DP)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, USACO Guide

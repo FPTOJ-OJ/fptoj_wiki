@@ -1,4 +1,9 @@
-# Bài 59: Sàng Nâng Cao & Hàm Ước
+---
+title: 'Sàng số học và hàm ước'
+description: 'Tiền xử lý dữ liệu về ước bằng sàng và dùng nó để đếm hoặc tính tổng các ước cho nhiều số nguyên.'
+---
+
+# Bài 59: Sàng số học và hàm ước
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

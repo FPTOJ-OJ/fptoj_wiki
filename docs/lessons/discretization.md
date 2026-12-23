@@ -1,4 +1,9 @@
-# Bài 12: Rời Rạc Hoá (Nén Số) - Thu Nhỏ Miền Giá Trị
+---
+title: 'Rời rạc hóa và nén tọa độ'
+description: 'Đổi các giá trị thành hạng mà vẫn giữ thứ tự. Xem cách dùng nén tọa độ và xử lý đầu mút của một đoạn.'
+---
+
+# Bài 12: Rời rạc hóa và nén tọa độ
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Rời rạc hoá, CP-Algorithms

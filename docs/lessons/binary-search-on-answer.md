@@ -1,4 +1,9 @@
-# Bài 43: Binary Search on Answer - Tìm Kiếm Trên Đáp Án!
+---
+title: 'Tìm kiếm nhị phân trên đáp án'
+description: 'Dựng phép kiểm tra đơn điệu, chọn khoảng tìm kiếm và dùng nó để tìm đáp án hợp lệ nhỏ nhất hoặc lớn nhất.'
+---
+
+# Bài 43: Tìm kiếm nhị phân trên đáp án
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Tìm kiếm nhị phân
@@ -296,33 +301,20 @@ while (lo < hi) {
 
 Bài học: khi `hi = lo + 1`, công thức không `+1` cho `mid = lo`, nên `lo = mid` không tiến triển. Công thức `+1` cho `mid = hi`, đảm bảo khoảng luôn thu hẹp.
 
-### Bẫy 2: Chọn sai cận trên và cận dưới
+### Bẫy 2: Chọn cận sai hoặc để tràn số
+
+Khi tìm đáp án nhỏ nhất, khoảng ban đầu phải chứa đáp án và cận phải phải thỏa phép kiểm tra. Với bài chở gói hàng, chọn gói nặng nhất làm cận trái và tổng trọng lượng làm cận phải. Một khoảng rộng hơn chỉ làm tăng số lần kiểm tra theo logarit, nhưng dùng sai kiểu số có thể làm mất cận ngay từ lúc tính.
 
 ```cpp
-// SAI: Cận dưới quá nhỏ hoặc cận trên quá lớn → TLE hoặc sai
-int lo = 0, hi = 1e18;  // Quá rộng → nhiều bước hơn
-
-// ĐÚNG: Chọn cận chặt
-// Cận dưới: giá trị nhỏ nhất có thể là kết quả
-// Cận trên: giá trị lớn nhất có thể là kết quả
-
-// Ví dụ: Capacity To Ship
-int lo = *max_element(weights.begin(), weights.end());  // Gói nặng nhất
-int hi = accumulate(weights.begin(), weights.end(), 0); // Tổng tất cả
+long long lo = *std::max_element(weights.begin(), weights.end());
+long long hi = std::accumulate(weights.begin(), weights.end(), 0LL);
 ```
 
-### Bẫy 3: Integer vs Float
+Giá trị đầu `0LL` giúp phép cộng dồn dùng `long long` ngay từ đầu. Nếu ngay cả cận ép bởi đề cũng vượt kiểu này, cần một kiểu lớn hơn hoặc cách biểu diễn khác.
 
-```cpp
-// SAI: Dùng int khi kết quả có thể là số thực
-int mid = lo + (hi - lo) / 2;  // Mất phần thập phân!
+### Bẫy 3: Dùng mẫu số nguyên cho đáp án thực
 
-// ĐÚNG: Dùng double khi cần chính xác
-double mid = lo + (hi - lo) / 2.0;
-
-// Hoặc nhân lên để dùng int (tránh số thực)
-// Ví dụ: Cần chính xác 1e-6 → nhân 1e6, dùng int, chia kết quả cuối
-```
+Với miền thực, mỗi lần chia đôi đặt `lo = mid` hoặc `hi = mid` theo tính đơn điệu. Dừng sau số vòng đủ cho sai số yêu cầu, hoặc khi khoảng ngắn hơn ngưỡng sai số. Không dùng bước dịch $1$ như tìm kiếm trên các số nguyên. Chỉ đổi sang số nguyên nếu đề quy định sẵn một lưới giá trị rời rạc và phép đổi không làm thay đổi điều kiện hợp lệ.
 
 ### Bẫy 4: Hàm check không đơn điệu
 

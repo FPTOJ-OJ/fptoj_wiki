@@ -1,4 +1,9 @@
-# Bài 37: LCA & Binary Lifting — Tổ tiên chung gần nhất
+---
+title: 'LCA và Binary Lifting trên cây'
+description: 'Dựng bảng tổ tiên theo lũy thừa của hai để tìm tổ tiên chung gần nhất và tính khoảng cách giữa hai đỉnh.'
+---
+
+# Bài 37: LCA và Binary Lifting trên cây
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

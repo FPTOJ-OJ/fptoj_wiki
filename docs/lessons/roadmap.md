@@ -1,9 +1,10 @@
 ---
-description: Lộ trình học thuật toán theo giai đoạn cho HSG, VOI, ICPC — prerequsite và mốc thời gian từng nhóm bài
+title: Lộ trình học lập trình thi đấu
+description: Lộ trình thuật toán cho HSG, VOI và ICPC, với thứ tự học, kiến thức cần biết trước và thời gian tham khảo cho từng nhóm bài.
 ---
 # Lộ trình học Lập trình thi đấu
 
-Lộ trình từ **zero đến hero** — từ người mới bắt đầu đến giải cao ICPC/VOI. Mỗi bài học đều có link trực tiếp, mô tả ngắn và yêu cầu tiên quyết.
+Chọn nhóm bài phù hợp với kiến thức hiện tại. Mỗi nhóm có liên kết đến bài học, kiến thức cần biết trước và thời gian tham khảo.
 
 !!! tip "Cách sử dụng lộ trình"
     - **Học theo thứ tự nhóm** từ ⭐ đến ⭐⭐⭐⭐

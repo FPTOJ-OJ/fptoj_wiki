@@ -1,4 +1,9 @@
-# Bài 77: Kỹ Năng Thi Đấu HSG Tin Học Việt Nam
+---
+title: 'Kỹ năng thi đấu học sinh giỏi Tin học'
+description: 'Phân tích giới hạn và subtask, chọn thứ tự làm bài và phân bổ thời gian cho kiểm tra trước khi nộp.'
+---
+
+# Bài 77: Kỹ năng thi đấu học sinh giỏi Tin học
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** Kinh nghiệm thi HSG, VOI, VNOI

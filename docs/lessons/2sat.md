@@ -1,4 +1,9 @@
-# Bài 84: 2-SAT - Logic & Đồ thị!
+---
+title: '2-SAT và đồ thị kéo theo'
+description: 'Đổi mỗi mệnh đề hai biến thành cạnh kéo theo, dùng SCC để phát hiện mâu thuẫn và dựng một cách gán thỏa mãn.'
+---
+
+# Bài 84: 2-SAT và đồ thị kéo theo
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, USACO Guide

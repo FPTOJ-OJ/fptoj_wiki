@@ -1,4 +1,9 @@
-# Bài 75: Stack Nâng Cao - Expression Parsing & Ứng Dụng
+---
+title: 'Stack nâng cao: Biểu thức và stack đơn điệu'
+description: 'Dùng stack để tính biểu thức có ngoặc, tìm phần tử lớn hơn kế tiếp và tìm hình chữ nhật lớn nhất trong histogram.'
+---
+
+# Bài 75: Stack nâng cao: Biểu thức và stack đơn điệu
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Stack, CP-Algorithms
@@ -838,25 +843,9 @@ Khi pop: nếu phần tử bị pop bằng giá trị nhỏ nhất hiện tại 
 
 ### Toán tử một ngôi (Unary minus)
 
-Biểu thức `"-5 + 3"` hoặc `"2 * (-3)"` yêu cầu xử lý toán tử `-` một ngôi. Code cơ bản nhầm lẫn `-` một ngôi với `-` nhị phân.
+Dấu trừ là toán tử một ngôi khi trình đọc đang chờ toán hạng, chẳng hạn ở đầu biểu thức, sau dấu mở ngoặc hoặc sau một toán tử khác. Ví dụ, trong `2 * -3`, dấu trừ đổi dấu của `3`. Trong `8 - 3`, nó trừ hai toán hạng.
 
-Cách sửa: khi gặp `-` mà **phía trước là toán tử, `(`, hoặc đầu chuỗi** → push $0$ vào `val` trước để chuyển thành `"0 - 5"`.
-
-=== "C++"
-
-    ```cpp
-    if (s[i] == '-' && (i == 0 || s[i-1] == '(' ||
-         s[i-1] == '+' || s[i-1] == '-')) {
-        val.push_back(0);
-    }
-    ```
-
-=== "Python"
-
-    ```python
-    if s[i] == '-' and (i == 0 or s[i-1] in '(+-'):
-        vals.append(0)
-    ```
+Nếu chỉ hỗ trợ các biểu thức có dấu âm đầu ngoặc, có thể viết `(-3)` thành `(0 - 3)`. Chèn một số `0` luôn luôn, chẳng hạn biến `2 * -3` thành `2 * 0 - 3`, sẽ đổi kết quả từ $-6$ thành $-3$. Với bộ phân tích tổng quát, dùng một ký hiệu riêng cho phép đổi dấu. Khi áp dụng, lấy đúng một toán hạng từ stack và đẩy lại giá trị đối dấu.
 
 ### Toán tử cùng độ ưu tiên
 
@@ -871,13 +860,19 @@ Quy tắc: **luôn kiểm tra `empty()` trước khi gọi `top()` hoặc `pop()
 === "C++"
 
     ```cpp
-    while (!ops.empty() && ...)  // kiểm tra empty() trước
+    while (!ops.empty()) {
+        char op = ops.top();
+        ops.pop();
+        // Xử lý op.
+    }
     ```
 
 === "Python"
 
     ```python
-    while ops and ...  # kiểm tra truthy trước
+    while ops:
+        op = ops.pop()
+        # Xử lý op.
     ```
 
 ### Chia cho 0
@@ -886,7 +881,7 @@ Luôn kiểm tra $r \neq 0$ trước khi thực hiện phép chia.
 
 ### Ngoặc lồng sâu
 
-Thuật toán stack không đệ quy xử lý được hàng triệu lớp lồng nhau an toàn, không lo tràn stack như cách tiếp cận đệ quy.
+Stack tường minh tránh giới hạn độ sâu của ngăn xếp lời gọi. Tuy vậy, dấu ngoặc lồng sâu vẫn làm stack lớn lên, nên bộ nhớ phụ có thể tốn $O(N)$.
 
 ---
 

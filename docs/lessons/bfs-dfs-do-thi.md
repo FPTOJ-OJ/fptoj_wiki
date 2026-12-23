@@ -1,4 +1,9 @@
-# Bài 31: BFS & DFS - Duyệt Đồ Thị
+---
+title: 'BFS và DFS trên đồ thị'
+description: 'So sánh duyệt theo chiều rộng và chiều sâu trên cùng một đồ thị. Áp dụng để tìm đường ít cạnh và đếm thành phần liên thông.'
+---
+
+# Bài 31: BFS và DFS trên đồ thị
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - BFS, Cây DFS và ứng dụng, CP-Algorithms

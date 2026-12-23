@@ -1,4 +1,9 @@
-# Bài 11: Chia Đôi Tập (Meet in the Middle) - Biến $O(2^N)$ Thành $O(2^{N/2})$
+---
+title: 'Chia đôi tập (Meet in the Middle)'
+description: 'Chia dữ liệu thành hai nửa, liệt kê kết quả ở mỗi nửa rồi ghép để đếm các tập con có tổng cho trước.'
+---
+
+# Bài 11: Chia đôi tập (Meet in the Middle)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Meet in the Middle, USACO Guide

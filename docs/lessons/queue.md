@@ -1,4 +1,9 @@
-# Bài 14: Queue - Hàng Đợi
+---
+title: 'Hàng đợi (Queue)'
+description: 'Thực hiện thêm ở cuối, lấy ở đầu theo thứ tự FIFO và nhận biết những bài toán cần hàng đợi.'
+---
+
+# Bài 14: Hàng đợi (Queue)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** GeeksforGeeks, VNOI Wiki, CP-Algorithms

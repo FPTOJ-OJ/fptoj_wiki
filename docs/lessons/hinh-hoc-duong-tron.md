@@ -1,4 +1,9 @@
-# Bài 69: Hình Học Đường Tròn
+---
+title: 'Hình học đường tròn'
+description: 'Xét vị trí tương đối giữa đường tròn với điểm, đường thẳng hoặc đường tròn khác và tính các giao điểm.'
+---
+
+# Bài 69: Hình học đường tròn
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

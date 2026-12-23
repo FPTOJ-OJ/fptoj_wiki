@@ -1,4 +1,9 @@
-# Bài 86: Centroid Decomposition - Phân tách trọng tâm!
+---
+title: 'Phân tách trọng tâm trên cây'
+description: 'Tìm trọng tâm của cây, chia thành những cây con nhỏ hơn và dùng các lớp trọng tâm để xử lý truy vấn.'
+---
+
+# Bài 86: Phân tách trọng tâm trên cây
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms

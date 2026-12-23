@@ -1,4 +1,9 @@
-# Bài 5: Phép Toán Bit - Ma Thuật Với 0 và 1!
+---
+title: 'Phép toán bit và bitmask'
+description: 'Đọc biểu diễn nhị phân, dùng AND, OR, XOR và dịch bit để kiểm tra, bật hoặc tắt các bit của một số nguyên.'
+---
+
+# Bài 5: Phép toán bit và bitmask
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Phép toán bit

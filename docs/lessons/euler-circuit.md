@@ -1,4 +1,9 @@
-# Bài 36: Đường Đi - Chu Trình Euler
+---
+title: 'Đường đi và chu trình Euler'
+description: 'Kiểm tra điều kiện bậc và liên thông, rồi dùng thuật toán Hierholzer để đi qua mỗi cạnh đúng một lần.'
+---
+
+# Bài 36: Đường đi và chu trình Euler
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - Eulerian Path

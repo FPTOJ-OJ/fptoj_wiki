@@ -1,4 +1,9 @@
-# Bài 1: Setup Môi Trường Thi Đấu - Từ Đầu Đến Cuối
+---
+title: 'Cài môi trường lập trình thi đấu'
+description: 'Chuẩn bị trình biên dịch C++, Python và VS Code, rồi thử biên dịch và chạy chương trình với dữ liệu vào mẫu.'
+---
+
+# Bài 1: Cài môi trường lập trình thi đấu
 
 > **Tác giả:** FPTOJ Team<br>
 ## 1. Tại sao phải chuẩn bị "vũ khí" trước khi ra trận?

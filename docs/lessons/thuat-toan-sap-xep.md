@@ -1,4 +1,9 @@
-# Bài 3: Thuật Toán Sắp Xếp - Ai Là Vua Tốc Độ?
+---
+title: 'Thuật toán sắp xếp và độ phức tạp'
+description: 'So sánh Bubble Sort, Insertion Sort, Merge Sort, Quick Sort và Radix Sort. Xem cách chọn thuật toán và đếm nghịch thế.'
+---
+
+# Bài 3: Thuật toán sắp xếp và độ phức tạp
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Thuật toán sắp xếp
@@ -857,33 +862,17 @@ $N = 100.000$ mà dùng Insertion Sort ($O(N^2)$) → $10^{10}$ phép tính → 
 
 Nếu pivot luôn chọn phần tử nhỏ nhất (hoặc lớn nhất), Quick Sort thoái hóa thành $O(N^2)$.
 
-**Khắc phục:** Luôn chọn pivot **ngẫu nhiên**!
+Chọn pivot ngẫu nhiên cho thời gian kỳ vọng $O(N\log N)$ khi phép phân hoạch tách các phần hợp lý. Với nhiều khóa trùng, phân hoạch ba ngả giúp gom các khóa bằng pivot vào một lượt. Trường hợp xấu nhất vẫn có thể là $O(N^2)$.
 
 ### Bẫy 3: Tràn bộ nhớ với Merge Sort
 
 Merge Sort cần mảng tạm kích thước $O(N)$. Nếu $N = 10^6$ và mỗi số là 4 bytes → cần khoảng 4MB. Không quá nhiều, nhưng nếu $N = 10^8$ thì cần 400MB → có thể **tràn bộ nhớ**!
 
-### Bẫy 4: So sánh số thực (double) khi sắp xếp
+### Bẫy 4: Dùng sai số làm bộ so sánh khi sắp xếp
 
-=== "C++"
+Để sắp xếp các số thực hữu hạn, dùng phép so sánh `a < b`. Nếu đề cho phép gộp các giá trị gần nhau, hãy sắp xếp trước rồi xử lý các nhóm theo quy tắc của đề.
 
-    ```cpp
-    // SAI: so sánh double bằng == không chính xác
-    if (a[i] == a[j]) ...
-
-    // ĐÚNG: so sánh với sai số nhỏ (epsilon)
-    if (abs(a[i] - a[j]) < 1e-9) ...
-    ```
-
-=== "Python"
-
-    ```python
-    # SAI: so sánh float bằng == không chính xác
-    if a[i] == a[j]: ...
-
-    # ĐÚNG: so sánh với sai số nhỏ (epsilon)
-    if abs(a[i] - a[j]) < 1e-9: ...
-    ```
+Bộ so sánh `a + eps < b` có thể làm quan hệ tương đương mất tính bắc cầu. Với `eps = 1`, nó xem $0$ tương đương $0{,}75$ và $0{,}75$ tương đương $1{,}5$, nhưng vẫn xếp $0$ trước $1{,}5$. Quan hệ này không đáp ứng yêu cầu của `std::sort`.
 
 ### Mẹo thi cử: Khi nào dùng thuật toán nào?
 

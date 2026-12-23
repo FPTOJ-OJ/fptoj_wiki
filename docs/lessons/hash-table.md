@@ -1,4 +1,9 @@
-# Bài 15: Hash Table (Bảng Băm)
+---
+title: 'Bảng băm (Hash Table)'
+description: 'Tra cứu theo khóa, xử lý va chạm và phân biệt chi phí trung bình với trường hợp xấu nhất của bảng băm.'
+---
+
+# Bài 15: Bảng băm (Hash Table)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Bảng băm

@@ -1,4 +1,9 @@
-# Bài 106: Local Search - Tìm Kiếm Cục Bộ
+---
+title: 'Tìm kiếm cục bộ (Local Search)'
+description: 'Thiết kế hàm đánh giá và phép chuyển hàng xóm, rồi so sánh leo đồi với các cách thoát khỏi cực trị địa phương.'
+---
+
+# Bài 106: Tìm kiếm cục bộ (Local Search)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Local Search
@@ -295,6 +300,7 @@ $$P(\text{accept}) = e^{\frac{-\Delta E}{T}} \quad \text{với } \Delta E = \tex
 === "C++"
 
     ```cpp
+    #include <random>
     #include <bits/stdc++.h>
     using namespace std;
 

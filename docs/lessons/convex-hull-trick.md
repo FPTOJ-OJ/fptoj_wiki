@@ -1,4 +1,9 @@
-# Bài 103: Convex Hull Trick & Li Chao Tree
+---
+title: 'Convex Hull Trick và Li Chao Tree'
+description: 'Thêm đường thẳng và hỏi giá trị nhỏ nhất hoặc lớn nhất tại một điểm, với cách chọn cấu trúc theo thứ tự truy vấn.'
+---
+
+# Bài 103: Convex Hull Trick và Li Chao Tree
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms

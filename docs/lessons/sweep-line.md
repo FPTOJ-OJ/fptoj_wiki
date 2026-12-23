@@ -1,4 +1,9 @@
-# Bài 74: Thuật Toán Đường Quét (Sweep Line)
+---
+title: 'Thuật toán đường quét (Sweep Line)'
+description: 'Sắp xếp sự kiện và duy trì đối tượng đang hoạt động để xử lý giao đoạn hoặc tính diện tích hợp hình chữ nhật.'
+---
+
+# Bài 74: Thuật toán đường quét (Sweep Line)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - Sweep Line

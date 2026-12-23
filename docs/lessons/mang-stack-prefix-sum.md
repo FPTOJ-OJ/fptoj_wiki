@@ -1,4 +1,9 @@
-# Bài 9: Mảng, Stack, Prefix Sum và Difference Array
+---
+title: 'Mảng, stack, tổng tiền tố và mảng hiệu'
+description: 'Dùng mảng để lưu dữ liệu, stack để lấy phần tử vào sau cùng, tổng tiền tố để hỏi tổng đoạn và mảng hiệu để cập nhật đoạn.'
+---
+
+# Bài 9: Mảng, stack, tổng tiền tố và mảng hiệu
 
 > **Tác giả:** FPTOJ Team<br>
 >

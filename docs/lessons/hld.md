@@ -1,4 +1,9 @@
-# Bài 87: Heavy-Light Decomposition - Phân rã cây!
+---
+title: 'Heavy-Light Decomposition trên cây'
+description: 'Chia cây thành chuỗi nặng, đổi đường đi thành các đoạn trên mảng và truy vấn chúng bằng Segment Tree.'
+---
+
+# Bài 87: Heavy-Light Decomposition trên cây
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms

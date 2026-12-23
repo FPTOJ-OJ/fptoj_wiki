@@ -1,4 +1,9 @@
-# Bài 27: Skip List - Cấu Trúc Dữ Liệu Probabilistic
+---
+title: 'Skip List: Danh sách liên kết nhiều tầng'
+description: 'Theo dõi cách tìm, chèn và xóa qua các tầng của skip list, cùng vai trò của việc chọn độ cao ngẫu nhiên.'
+---
+
+# Bài 27: Skip List: Danh sách liên kết nhiều tầng
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Skip List
@@ -141,6 +146,8 @@ Worst case $O(N)$ xảy ra khi tất cả phần tử cùng tầng (rất hiếm
 === "C++"
 
     ```cpp
+    #include <random>
+    #include <chrono>
     #include <bits/stdc++.h>
     using namespace std;
 
@@ -156,7 +163,8 @@ Worst case $O(N)$ xảy ra khi tất cả phần tử cùng tầng (rất hiếm
         mt19937 rng;
 
         SkipList(int n) {
-            maxLevel = __lg(max(1, n)) + 1;             // số tầng tối đa log2(max(1, n))
+            maxLevel = 1;
+            while ((1LL << maxLevel) <= n) ++maxLevel;  // Số tầng theo kích thước dự kiến
             head = new Node(INT_MIN, maxLevel);         // node đầu với giá trị -∞
             rng = mt19937(chrono::steady_clock::now().time_since_epoch().count());
         }
@@ -327,7 +335,7 @@ Worst case $O(N)$ xảy ra khi tất cả phần tử cùng tầng (rất hiếm
 
 ## 4.5 Lỗi thường gặp
 
-**SAI — Chọn `maxLevel` quá nhỏ / quá lớn:** `maxLevel = __lg(max(1, n)) + 1` là đủ cho $n$ phần tử (nhớ `max(1, n)` vì `__lg(0)` là Undefined Behavior). Đặt `maxLevel = 3` cố định với $N = 10^6$ → tháp quá thấp, tìm kiếm suy biến gần $O(N)$. Ngược lại `maxLevel = 1000` → mảng `next` mỗi nút dài 1001 con trỏ, tốn bộ nhớ và vòng lặp `for (i = maxLevel..0)` quét hàng trăm tầng trống mỗi truy vấn. Luôn tính theo $n$: `maxLevel = __lg(max(1, n)) + 1` (C++) / `max(1, n).bit_length()` (Python).
+Chọn số tầng tối đa theo quy mô dự kiến. Với $n>0$, dùng $1+\lfloor\log_2 n\rfloor$ theo cách cài đặt trên. Quá ít tầng làm mất các bước nhảy xa. Quá nhiều tầng làm tăng bộ nhớ cho các liên kết.
 
 **SAI — Chèn trùng key không xử lý:** Code `insert` mẫu nối nút mới mà không kiểm tra đã tồn tại → danh sách chứa 2 nút cùng giá trị, `search` vẫn YES nhưng `erase`/đếm sẽ sai. Sửa: trước khi chèn, `if (search(val)) return;` (set-semantics) hoặc lưu thêm `count` cho multiset.
 

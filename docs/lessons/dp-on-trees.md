@@ -1,4 +1,9 @@
-# Bài 90: DP trên cây - Quy hoạch động trên cây
+---
+title: 'Quy hoạch động trên cây và đổi gốc'
+description: 'Tính trạng thái theo thứ tự duyệt cây, gộp kết quả từ các cây con và dùng đổi gốc để trả lời cho mọi đỉnh.'
+---
+
+# Bài 90: Quy hoạch động trên cây và đổi gốc
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, USACO Guide

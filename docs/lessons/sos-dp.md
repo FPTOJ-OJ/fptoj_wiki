@@ -1,4 +1,9 @@
-# Bài 94: Quy Hoạch Động SOS (Sum Over Subsets)
+---
+title: 'Quy hoạch động SOS trên tập con'
+description: 'Tính tổng trên mọi tập con của từng bitmask bằng cách cập nhật theo từng bit và theo dõi giá trị sau mỗi lượt.'
+---
+
+# Bài 94: Quy hoạch động SOS trên tập con
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - SOS DP

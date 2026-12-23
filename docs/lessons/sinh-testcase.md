@@ -1,4 +1,9 @@
-# Bài 78: Sinh Testcase & Stress Test
+---
+title: 'Sinh testcase và stress test'
+description: 'Tạo dữ liệu nhỏ, đối chiếu lời giải tối ưu với lời giải vét cạn và giữ lại đầu vào gây sai để gỡ lỗi.'
+---
+
+# Bài 78: Sinh testcase và stress test
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** Codeforces blogs, USACO Guide
@@ -26,6 +31,8 @@ Sinh testcase ngẫu nhiên → chạy cả 2 → so output
 === "C++"
 
     ```cpp
+    #include <random>
+    #include <chrono>
     #include <bits/stdc++.h>
     using namespace std;
     
@@ -161,6 +168,8 @@ Lặp lại N lần:
 === "C++"
 
     ```cpp
+    #include <random>
+    #include <chrono>
     #include <bits/stdc++.h>
     using namespace std;
     

@@ -1,4 +1,9 @@
-# Bài 55: Định Lý Thặng Dư Trung Hoa (CRT) - Ghép Phương Trình Modular
+---
+title: 'Định lý thặng dư Trung Hoa (CRT)'
+description: 'Ghép các phương trình đồng dư, kiểm tra tính tương thích giữa môđun và tìm lớp nghiệm của hệ.'
+---
+
+# Bài 55: Định lý thặng dư Trung Hoa (CRT)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - CRT

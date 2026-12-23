@@ -1,4 +1,9 @@
-# Bài 98: Aho-Corasick — Tìm Nhiều Mẫu Cùng Lúc
+---
+title: 'Aho–Corasick: Tìm nhiều mẫu trong một xâu'
+description: 'Dựng trie của các mẫu và liên kết thất bại để theo dõi các mẫu xuất hiện trong một lần duyệt văn bản.'
+---
+
+# Bài 98: Aho–Corasick: Tìm nhiều mẫu trong một xâu
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, e-maxx

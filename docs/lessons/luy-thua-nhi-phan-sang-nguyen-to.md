@@ -1,4 +1,9 @@
-# Bài 10: Lũy Thừa Nhị Phân & Sàng Nguyên Tố
+---
+title: 'Lũy thừa nhị phân và sàng nguyên tố'
+description: 'Tính lũy thừa theo các bit của số mũ và dùng sàng Eratosthenes để tìm các số nguyên tố trong một giới hạn.'
+---
+
+# Bài 10: Lũy thừa nhị phân và sàng nguyên tố
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Lũy thừa nhị phân, Sàng nguyên tố

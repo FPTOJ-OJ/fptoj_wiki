@@ -1,4 +1,9 @@
-# Bài 104: Ternary Search - Tìm kiếm tam phân
+---
+title: 'Tìm kiếm tam phân (Ternary Search)'
+description: 'Tìm cực trị của hàm đơn đỉnh, phân biệt cách thu hẹp khoảng trên số thực và cách kiểm tra phần còn lại trên số nguyên.'
+---
+
+# Bài 104: Tìm kiếm tam phân (Ternary Search)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, e-maxx
@@ -11,14 +16,14 @@
 
 Cho một hàm số $f(x)$ xác định trên đoạn $[l, r]$. Tìm giá trị $x^*$ sao cho $f(x^*)$ đạt giá trị lớn nhất (hoặc nhỏ nhất).
 
-**Điều kiện tiên quyết:** Hàm $f$ phải là **hàm unimodal** (đơn đỉnh), tức là tồn tại đúng một điểm cực trị duy nhất trên $[l, r]$.
+Điều kiện của cách thu hẹp khoảng trong bài là hàm tăng rồi giảm khi tìm max, hoặc giảm rồi tăng khi tìm min. Hai phía ngoài điểm hoặc đoạn cực trị phải đơn điệu nghiêm ngặt nếu ta dùng trường hợp hai giá trị bằng nhau để bỏ một đầu khoảng.
 
 ### Hàm unimodal là gì?
 
 Một hàm $f(x)$ trên đoạn $[l, r]$ được gọi là **unimodal** nếu tồn tại đúng một điểm $c \in [l, r]$ sao cho:
 
-- **Trường hợp tìm MAX:** $f$ tăng liên tục trên $[l, c]$ và giảm liên tục trên $[c, r]$. Điểm $c$ là đỉnh (global maximum).
-- **Trường hợp tìm MIN:** $f$ giảm liên tục trên $[l, c]$ và tăng liên tục trên $[c, r]$. Điểm $c$ là đáy (global minimum).
+- **Trường hợp tìm MAX:** $f$ tăng nghiêm ngặt trên $[l, c]$ và giảm nghiêm ngặt trên $[c, r]$. Điểm $c$ là đỉnh (global maximum).
+- **Trường hợp tìm MIN:** $f$ giảm nghiêm ngặt trên $[l, c]$ và tăng nghiêm ngặt trên $[c, r]$. Điểm $c$ là đáy (global minimum).
 
 ```mermaid
 graph LR
@@ -42,7 +47,7 @@ graph LR
 | Số điểm so sánh mỗi bước | 1 | 2 |
 | Số phần bị loại mỗi bước | $\frac{1}{2}$ | $\frac{1}{3}$ |
 
-Hàm monotonic luôn tăng hoặc luôn giảm, trong khi hàm unimodal tăng rồi giảm (hoặc ngược lại). Binary Search chỉ hoạt động trên hàm monotonic, nên không thể tìm đỉnh của hàm unimodal.
+Tìm kiếm nhị phân trên giá trị $f(x)$ cần một phép kiểm tra đơn điệu. Trên dãy rời rạc tăng rồi giảm nghiêm ngặt, ta vẫn có thể tìm đỉnh bằng tìm kiếm nhị phân trên dấu của $f(i+1)-f(i)$, vì dấu dương chuyển sang âm đúng một lần.
 
 ### Ví dụ trực quan
 
@@ -244,9 +249,9 @@ Khi $x$ chỉ nhận giá trị nguyên, việc chia đôi liên tục có thể
     print(f"MAX tai x = {best}, f(x) = {f(best)}")
     ```
 
-### Code: Ternary Search tìm MIN (hàm lõm)
+### Tìm min của tổng khoảng cách trên trục số
 
-Khi hàm $f$ là lõm (giảm rồi tăng), ta đảo điều kiện so sánh để tìm đáy.
+Hàm $f(p)=\sum_i |a_i-p|$ là hàm lồi. Nó giảm về phía trung vị rồi tăng trở lại. Nếu có số điểm chẵn, mọi điểm nằm giữa hai trung vị đều đạt cùng giá trị nhỏ nhất. Ta đảo điều kiện so sánh so với bài tìm max.
 
 === "C++"
 
@@ -313,7 +318,7 @@ Khi hàm $f$ là lõm (giảm rồi tăng), ta đảo điều kiện so sánh đ
 
 ### Code: Ternary Search 2D
 
-Khi hàm $f(x, y)$ là unimodal trong cả hai biến, lồng 2 vòng Ternary Search: vòng ngoài tìm $x$, vòng trong tìm $y$ tốt nhất cho mỗi $x$.
+Chỉ lồng hai lần tìm kiếm khi hàm theo $y$ thỏa điều kiện với mỗi $x$ cố định và hàm $g(x)=\max_y f(x,y)$ cũng thỏa điều kiện. Việc hàm đơn đỉnh theo từng biến khi giữ biến còn lại cố định chưa bảo đảm điều kiện thứ hai. Ví dụ bên dưới tách được thành tổng hai hàm một biến.
 
 === "C++"
 
@@ -404,23 +409,17 @@ Trong mọi trường hợp, đỉnh $c$ luôn nằm trong đoạn mới. $\blac
 
 ### Tại sao cần brute force cho số nguyên?
 
-Khi $r - l \leq 3$ với số nguyên, đoạn có thể chứa 4 giá trị $\{l, l+1, l+2, l+3\}$. Nếu chỉ dùng công thức chia 3, có thể $m_1 = m_2$ dẫn đến vòng lặp vô hạn.
+Khi $r-l\le 3$, còn nhiều nhất bốn ứng viên nguyên. Hai điểm chia có thể trùng với hai đầu mút, nên đoạn không nhất thiết ngắn lại nếu tiếp tục dùng quy tắc cho số thực.
 
-**Ví dụ:** $[4, 5]$, $m_1 = 4 + (5-4)/3 = 4$, $m_2 = 5 - (5-4)/3 = 4$. Cả hai bằng 4, không thu hẹp được.
+Với đoạn nguyên $[4,5]$, cả hai bước dịch đều bằng $0$, nên $m_1=4$ và $m_2=5$. Nếu giữ nguyên một đầu bằng chính điểm thử ở đầu đó, vòng lặp có thể không tiến. Duyệt trực tiếp các ứng viên khi đoạn đủ ngắn.
 
 Brute force 4 phần tử đảm bảo không bỏ sót đỉnh.
 
 ### Kiểm tra hàm có unimodal không
 
-Điều kiện cần để áp dụng Ternary Search:
+Hãy chứng minh thứ tự tăng, giảm trên miền mà đề bài cho. Trên số nguyên, có thể xét hiệu giữa hai giá trị kề nhau. Trên số thực, dấu đạo hàm là một cách chứng minh khi hàm khả vi. Tính liên tục và tồn tại đạo hàm tại mọi điểm đều không bắt buộc.
 
-| Kiểm tra | Cách thực hiện |
-|----------|----------------|
-| Hàm liên tục | Đảm bảo $f$ không có điểm gián đoạn |
-| Đạo hàm đổi dấu đúng 1 lần | $f'(x) > 0$ rồi $f'(x) < 0$ (hoặc ngược lại) |
-| Không có nhiều cực trị local | Số nghiệm $f'(x) = 0$ đúng bằng 1 |
-
-Nếu hàm có nhiều đỉnh, Ternary Search có thể hội tụ vào một cực trị local mà bỏ qua global optimum.
+Nếu hai điểm thử nằm trên một đoạn bằng nhau ngoài cực trị, so sánh bằng nhau không xác định được đỉnh nằm về bên nào. Ví dụ, dãy `[0,0,0,0,0,0,1]` có hai điểm thử đầu cùng bằng $0$, nhưng đỉnh ở cuối. Cần khai thác thêm cấu trúc của bài toán trước khi dùng quy tắc bỏ đầu khoảng.
 
 ### Ví dụ minh họa: Tìm MAX trên $[0, 10]$
 

@@ -1,4 +1,9 @@
-# Bài 13: Linked List — Danh Sách Liên Kết
+---
+title: 'Danh sách liên kết (Linked List)'
+description: 'Theo dõi các con trỏ khi chèn hoặc xóa nút trong danh sách liên kết và so sánh với cách lưu bằng mảng.'
+---
+
+# Bài 13: Danh sách liên kết (Linked List)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** GeeksforGeeks, CP-Algorithms

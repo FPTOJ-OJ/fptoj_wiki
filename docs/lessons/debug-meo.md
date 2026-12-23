@@ -1,4 +1,9 @@
-# Bài 79: Debug & Mẹo Thi Đấu
+---
+title: 'Gỡ lỗi khi thi lập trình'
+description: 'Khoanh vùng lỗi sai đáp án, quá thời gian và lỗi chạy bằng test biên, kiểm tra chỉ số và theo dõi trạng thái trung gian.'
+---
+
+# Bài 79: Gỡ lỗi khi thi lập trình
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, Codeforces blogs, Kinh nghiệm thi đấu

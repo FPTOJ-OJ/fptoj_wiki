@@ -1,4 +1,9 @@
-# Bài 93: Tối ưu Quy Hoạch Động - Knuth, D&C, CHT
+---
+title: 'Tối ưu quy hoạch động: Knuth, chia để trị và CHT'
+description: 'Đọc dạng truy hồi để chọn kỹ thuật tối ưu và kiểm tra điều kiện áp dụng trước khi thu hẹp các điểm chuyển.'
+---
+
+# Bài 93: Tối ưu quy hoạch động: Knuth, chia để trị và CHT
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms

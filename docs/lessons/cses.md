@@ -1,5 +1,6 @@
 ---
-description: Danh mục 1000+ bài tập FPTOJ theo chuyên đề thuật toán — mỗi bài gắn với bài học lý thuyết tương ứng
+title: Bài tập thuật toán FPTOJ theo chuyên đề
+description: Danh mục bài tập FPTOJ theo chuyên đề thuật toán, kèm liên kết đến các bài học liên quan để ôn lại phương pháp.
 ---
 # FPTOJ Problem Set: Danh Mục Bài Tập và Giáo Trình
 

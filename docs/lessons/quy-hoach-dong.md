@@ -1,4 +1,9 @@
-# Bài 40: Quy Hoạch Động (Dynamic Programming) - Từ Nhập Môn Đến Chuyên Sâu
+---
+title: 'Quy hoạch động (Dynamic Programming)'
+description: 'Xác định trạng thái, điều kiện đầu và công thức chuyển. So sánh đệ quy có nhớ với cách tính bảng từ dưới lên.'
+---
+
+# Bài 40: Quy hoạch động (Dynamic Programming)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Quy hoạch động, Topcoder - DP from Novice to Advanced

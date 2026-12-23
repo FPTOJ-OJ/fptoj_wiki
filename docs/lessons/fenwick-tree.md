@@ -1,4 +1,9 @@
-# Bài 23: Fenwick Tree (BIT) — Cây Chỉ Số Nhị Phân
+---
+title: 'Fenwick Tree (BIT): Tổng tiền tố'
+description: 'Dùng lowbit để cập nhật điểm và tính tổng tiền tố, rồi suy ra tổng đoạn từ hai truy vấn.'
+---
+
+# Bài 23: Fenwick Tree (BIT): Tổng tiền tố
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms, Topcoder

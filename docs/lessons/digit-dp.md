@@ -1,4 +1,9 @@
-# Bài 91: Digit DP
+---
+title: 'Digit DP: Quy hoạch động theo chữ số'
+description: 'Đếm số nguyên thỏa điều kiện theo các chữ số, theo dõi cờ giới hạn và xử lý các chữ số 0 ở đầu.'
+---
+
+# Bài 91: Digit DP: Quy hoạch động theo chữ số
 
 > **Tác giả:** FPTOJ Team<br>
 > **Tham khảo:** CP-Algorithms, USACO Guide
@@ -934,6 +939,7 @@ Nếu tổng states quá lớn ($> 10^7$), có thể bị MLE. Giải pháp:
 === "C++"
 
     ```cpp
+    #include <numeric>
     #include <bits/stdc++.h>
     using namespace std;
     using ll = long long;
@@ -953,7 +959,7 @@ Nếu tổng states quá lớn ($> 10^7$), có thể bị MLE. Giải pháp:
 
         for (int d = 0; d <= limit; d++) {
             bool new_tight = tight && (d == limit);
-            int new_g = (g == 0) ? d : __gcd(g, d);  // cập nhật GCD
+            int new_g = (g == 0) ? d : std::gcd(g, d);  // cập nhật GCD
             ans += solve(pos + 1, new_tight, new_g);
         }
 

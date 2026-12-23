@@ -1,4 +1,9 @@
-# Bài 65: NTT & Nhân Đa Thức
+---
+title: 'NTT và nhân đa thức modulo'
+description: 'Biểu diễn đa thức bằng dãy hệ số, dùng biến đổi số học cho phép tích chập và kiểm tra điều kiện của môđun.'
+---
+
+# Bài 65: NTT và nhân đa thức modulo
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

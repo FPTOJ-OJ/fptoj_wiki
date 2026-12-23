@@ -1,4 +1,9 @@
-# Bài 67: Hình Học Cơ Bản
+---
+title: 'Hình học tính toán cơ bản'
+description: 'Biểu diễn điểm và vectơ, dùng tích vô hướng và tích có hướng để tính khoảng cách, hướng quay và diện tích.'
+---
+
+# Bài 67: Hình học tính toán cơ bản
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Hình học tính toán

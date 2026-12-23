@@ -1,4 +1,9 @@
-# Bài 48: Suffix Array — Mảng Hậu Tố
+---
+title: 'Suffix Array và mảng LCP'
+description: 'Sắp xếp các hậu tố, tính tiền tố chung dài nhất giữa hai hậu tố kề nhau và dùng kết quả để xử lý xâu con.'
+---
+
+# Bài 48: Suffix Array và mảng LCP
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki
@@ -24,7 +29,7 @@ Suffix Array là cấu trúc dữ liệu giải quyết tất cả bài toán tr
 
 **Suffix Array** $SA$ là mảng các chỉ số $i$, sắp xếp theo thứ tự từ điển của hậu tố $S[i..]$.
 
-Ví dụ với $S = \text{"banana\$"}$ (ký tự $\$$ là terminator, nhỏ hơn mọi ký tự khác):
+Xét xâu `banana$`, trong đó `$` là ký tự kết thúc và nhỏ hơn mọi ký tự khác.
 
 | Chỉ số $i$ | Hậu tố $S[i..]$ |
 |:-----------:|:-----------------|
@@ -50,9 +55,11 @@ Sắp xếp theo thứ tự từ điển:
 
 Kết quả: $SA = [6, 5, 3, 1, 0, 4, 2]$
 
-### Vai trò của ký tự terminator $\$$
+### Khi nào cần ký tự kết thúc?
 
-Ký tự $\$$ nhỏ hơn mọi ký tự khác. Điều này đảm bảo hậu tố ngắn hơn luôn đứng trước hậu tố dài hơn khi có cùng tiền tố. Nếu không có $\$$, so sánh "a" và "ana" vẫn đúng, nhưng các trường hợp biên có thể gây lỗi.
+Một số cách dựng Suffix Array sắp xếp các phép dịch vòng. Thêm một ký tự kết thúc duy nhất và nhỏ hơn mọi ký tự của xâu giúp chuyển thứ tự của các phép dịch vòng thành thứ tự của các hậu tố. Ví dụ dùng `$` vì xâu chỉ chứa chữ thường.
+
+Code Doubling bên dưới so sánh trực tiếp các hậu tố. Nó gán hạng $-1$ cho phần nằm ngoài xâu, nên có thể nhận `banana` mà không cần nối `$`.
 
 ---
 
@@ -62,76 +69,25 @@ Ký tự $\$$ nhỏ hơn mọi ký tự khác. Điều này đảm bảo hậu t
 
 **Ý tưởng:** Sắp xếp hậu tố theo $1$ ký tự, rồi $2$ ký tự, rồi $4$ ký tự, ..., cho đến $N$ ký tự. Mỗi bước, hậu tố $i$ được biểu diễn bởi cặp $(rank[i],\ rank[i+k])$ — hạng của nửa trái và nửa phải.
 
-**Quy trình:**
+1. Gán hạng ban đầu theo ký tự. Hai ký tự bằng nhau có cùng hạng.
+2. Với mỗi $k=1,2,4,\ldots$, sắp xếp theo cặp $(rank[i],rank[i+k])$. Nếu $i+k$ nằm ngoài xâu, dùng $-1$ cho thành phần thứ hai.
+3. Quét thứ tự vừa sắp. Hai cặp bằng nhau giữ cùng hạng. Khi gặp cặp khác, tăng hạng thêm một. Chỉ thay mảng hạng cũ sau khi tính xong lượt này.
 
-1. Khởi tạo $rank[i]$ bằng mã ASCII của $S[i]$
-2. Lặp với $k = 1, 2, 4, 8, \ldots$:
-    - Sắp xếp $SA$ theo cặp $(rank[i],\ rank[i+k])$
-    - Gán rank mới liên tục: $rank[SA[0]] = 0,\ rank[SA[1]] = 1, \ldots$
-    - Nếu tất cả rank khác nhau thì dừng sớm
-3. Dừng khi $k \geq N$
+### Chạy tay với xâu `banana$`
 
-**Ví dụ minh họa với $S = \text{"banana\$"}$, $N = 7$:**
+Thứ tự ký tự là `$ < a < b < n`, nên các hạng ban đầu là $[2,1,3,1,3,1,0]$. Mỗi lượt dùng **cặp** hạng, kể cả lượt đầu với $k=1$.
 
-Bước 1 ($k=1$): Sắp xếp theo 1 ký tự
+| Vị trí $i$ | Cặp tại $k=1$ | Hạng mới | Cặp tại $k=2$ | Hạng cuối |
+| --- | --- | --- | --- | --- |
+| 0 | $(2,1)$ | 3 | $(3,4)$ | 4 |
+| 1 | $(1,3)$ | 2 | $(2,2)$ | 3 |
+| 2 | $(3,1)$ | 4 | $(4,4)$ | 6 |
+| 3 | $(1,3)$ | 2 | $(2,1)$ | 2 |
+| 4 | $(3,1)$ | 4 | $(4,0)$ | 5 |
+| 5 | $(1,0)$ | 1 | $(1,-1)$ | 1 |
+| 6 | $(0,-1)$ | 0 | $(0,-1)$ | 0 |
 
-| $i$ | $S[i]$ | $rank[i]$ (ban đầu) |
-|:---:|:------:|:-------------------:|
-| 0 | b | 2 |
-| 1 | a | 1 |
-| 2 | n | 3 |
-| 3 | a | 1 |
-| 4 | n | 3 |
-| 5 | a | 1 |
-| 6 | \$ | 0 |
-
-Sắp xếp theo $rank$: $SA = [6, 1, 3, 5, 0, 2, 4]$
-
-Gán rank mới:
-
-| $i$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
-|:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| $rank[i]$ | 4 | 1 | 5 | 1 | 5 | 1 | 0 |
-
-Bước 2 ($k=2$): Sắp xếp theo $(rank[i],\ rank[i+2])$
-
-| $i$ | $rank[i]$ | $rank[i+2]$ | Cặp |
-|:---:|:---------:|:-----------:|:-------:|
-| 0 | 4 | 5 | (4, 5) |
-| 1 | 1 | 1 | (1, 1) |
-| 2 | 5 | 5 | (5, 5) |
-| 3 | 1 | 1 | (1, 1) |
-| 4 | 5 | 0 | (5, 0) |
-| 5 | 1 | -1 | (1, -1) |
-| 6 | 0 | -1 | (0, -1) |
-
-Sắp xếp: $SA = [6, 5, 1, 3, 0, 4, 2]$
-
-Gán rank mới:
-
-| $i$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 |
-|:---:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| $rank[i]$ | 4 | 1 | 5 | 1 | 3 | 0 | 2 |
-
-Bước 3 ($k=4$): Sắp xếp theo $(rank[i],\ rank[i+4])$
-
-| $i$ | $rank[i]$ | $rank[i+4]$ | Cặp |
-|:---:|:---------:|:-----------:|:-------:|
-| 0 | 4 | 3 | (4, 3) |
-| 1 | 1 | 0 | (1, 0) |
-| 2 | 5 | 2 | (5, 2) |
-| 3 | 1 | -1 | (1, -1) |
-| 4 | 3 | -1 | (3, -1) |
-| 5 | 0 | -1 | (0, -1) |
-| 6 | 2 | -1 | (2, -1) |
-
-Sắp xếp theo cặp ở bước $k=4$ (kết quả **trung gian**, chưa phải đáp án cuối):
-
-$SA = [5, 3, 1, 6, 4, 0, 2]$
-
-Khi $k=8 \geq N=7$, dừng. Mỗi hậu tố đã được phân biệt hoàn toàn.
-
-Kết quả cuối cùng: $SA = [6, 5, 3, 1, 0, 4, 2]$
+Ở lượt $k=1$, hai vị trí $1$ và $3$ vẫn cùng hạng vì cả hai bắt đầu bằng `an`. Sang lượt $k=2$, cặp của vị trí $3$ là $(2,1)$, nhỏ hơn $(2,2)$ của vị trí $1$. Hạng cuối của mọi vị trí đã khác nhau, nên dừng với $SA=[6,5,3,1,0,4,2]$. Nếu bỏ hậu tố chỉ chứa ký tự kết thúc, thứ tự của các hậu tố trong `banana` là $[5,3,1,0,4,2]$.
 
 ### Cài đặt Doubling
 
@@ -143,7 +99,7 @@ Kết quả cuối cùng: $SA = [6, 5, 3, 1, 0, 4, 2]$
         vector<int> sa(n), rank(n), tmp(n);
         for (int i = 0; i < n; i++) {
             sa[i] = i;                      // khởi tạo mảng chỉ số
-            rank[i] = s[i];                 // rank ban đầu dựa trên ký tự ASCII
+            rank[i] = static_cast<unsigned char>(s[i]);  // hạng byte không âm
         }
         for (int k = 1; k < n; k <<= 1) {   // nhân đôi độ dài: 1, 2, 4, 8, ...
             auto cmp = [&](int a, int b) {
@@ -169,7 +125,7 @@ Kết quả cuối cùng: $SA = [6, 5, 3, 1, 0, 4, 2]$
     def build_sa(s):                       # xây dựng Suffix Array bằng Doubling
         n = len(s)
         sa = list(range(n))                # khởi tạo mảng chỉ số
-        rank = [ord(c) for c in s]         # rank ban đầu dựa trên mã ASCII
+        rank = [ord(c) for c in s]         # hạng ban đầu theo mã ký tự
         tmp = [0] * n
         k = 1
         while k < n:                       # nhân đôi độ dài
@@ -480,7 +436,7 @@ Tìm giá trị lớn nhất trong $LCP$ array. Hai hậu tố liền kề tại
 
 ## Lưu ý và lỗi thường gặp
 
-1. **Luôn thêm ký tự $\$$** vào cuối xâu. Không có $\$$, thuật toán có thể sai khi hậu tố này là prefix của hậu tố khác.
+1. **Phân biệt hai cách dựng.** Nếu sắp xếp dịch vòng, dùng ký tự kết thúc nhỏ hơn mọi ký tự đầu vào. Nếu so sánh cặp hạng trực tiếp như mẫu trên, dùng hạng $-1$ khi vượt cuối xâu.
 
 2. **Cập nhật rank ngay sau khi sort** trong Doubling. Nếu dùng rank cũ cho bước tiếp theo, kết quả sai.
 

@@ -144,12 +144,13 @@ int main() {
 ### 2.5. gcd / lcm (C++17)
 
 ```cpp
+#include <numeric>
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-    // __gcd hoạt động trên mọi trình biên dịch (GCC extension)
-    cout << __gcd(12, 18) << endl;  // 6
+    // std::gcd có từ C++17, khai báo trong <numeric>.
+    cout << std::gcd(12, 18) << endl;  // 6
     
     // C++17: std::gcd, std::lcm (trong <numeric>)
     // cout << gcd(12, 18) << endl;  // Cần C++17
@@ -158,7 +159,7 @@ int main() {
     // GCD nhiều số
     vector<int> a = {12, 18, 24};
     int g = 0;
-    for (int x : a) g = __gcd(g, x);
+    for (int x : a) g = std::gcd(g, x);
     cout << g << endl;  // 6
     
     return 0;
@@ -568,7 +569,7 @@ int main() {
 | `adjacent_difference` | `<numeric>` | Hiệu kề nhau | $O(n)$ |
 | `iota` | `<numeric>` | Tạo dãy liên tiếp | $O(n)$ |
 | `gcd` | `<numeric>` (C++17) | Ước chung lớn nhất | $O(\log n)$ |
-| `__gcd` | `<algorithm>` (GCC) | Ước chung lớn nhất | $O(\log n)$ |
+| `std::gcd` | `<numeric>` (C++17) | Ước chung lớn nhất | $O(\log n)$ |
 | `lcm` | `<numeric>` | Bội chung nhỏ nhất | $O(\log n)$ |
 | `set_union` | `<algorithm>` | Hợp 2 tập | $O(n)$ |
 | `set_intersection` | `<algorithm>` | Giao 2 tập | $O(n)$ |
@@ -614,6 +615,7 @@ int main() {
 
 ??? tip "Lời giải"
     ```cpp
+    #include <numeric>
     #include <bits/stdc++.h>
     using namespace std;
 

@@ -1,4 +1,9 @@
-# Bài 88: Lubenica - RMQ Trên Cây
+---
+title: 'Lubenica: Truy vấn min và max trên đường đi của cây'
+description: 'Lưu tổ tiên cùng trọng số cạnh nhỏ nhất và lớn nhất cho mỗi bước nhảy, rồi gộp hai nhánh đi tới LCA.'
+---
+
+# Bài 88: Lubenica: Truy vấn min và max trên đường đi của cây
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki
@@ -100,7 +105,8 @@ $diff=2$ → nhảy: $j=1$ (bit 1): $4 \to up[4][1]=1$, minEdge$=2$, maxEdge$=3$
         int n;
         cin >> n;                              // Số đỉnh của cây
 
-        int LOG = max(1, (int)__lg(n) + 1);    // Số bước nhảy tối đa: >= 1 ngay cả khi n = 1
+        int LOG = 1;
+        while ((1LL << LOG) <= n) ++LOG;       // Đủ bảng nhảy cho mọi độ sâu
         vector<vector<pair<int,int>>> adj(n + 1); // Danh sách kề duy nhất: (đỉnh kề, trọng số)
 
         for (int i = 0; i < n - 1; i++) {

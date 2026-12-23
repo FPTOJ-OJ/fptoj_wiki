@@ -1,4 +1,9 @@
-# Bài 29: Static Wavelet Tree - Truy Vấn Thứ Tự Trên Đoạn
+---
+title: 'Wavelet Tree tĩnh: Truy vấn thứ tự trên đoạn'
+description: 'Tìm phần tử nhỏ thứ k và đếm giá trị không vượt một ngưỡng bằng các mảng đếm tiền tố qua từng nút.'
+---
+
+# Bài 29: Wavelet Tree tĩnh: Truy vấn thứ tự trên đoạn
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Wavelet Tree

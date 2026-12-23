@@ -1,4 +1,9 @@
-# Bài 20: Trie - Cây Tìm Kiếm Tiền Tố
+---
+title: 'Trie: Cây tiền tố'
+description: 'Chèn xâu theo từng ký tự, phân biệt nút kết thúc xâu với nút tiền tố và thực hiện tìm kiếm trên trie.'
+---
+
+# Bài 20: Trie: Cây tiền tố
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Trie, CP-Algorithms, USACO Guide

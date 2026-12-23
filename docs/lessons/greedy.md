@@ -1,4 +1,9 @@
-# Bài 38: Greedy (Tham Lam) - Chọn Tốt Nhất Mỗi Bước!
+---
+title: 'Thuật toán tham lam (Greedy)'
+description: 'Xác định quy tắc chọn ở mỗi bước, chứng minh bằng hoán đổi và kiểm tra quy tắc bằng phản ví dụ.'
+---
+
+# Bài 38: Thuật toán tham lam (Greedy)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Thuật toán Tham lam

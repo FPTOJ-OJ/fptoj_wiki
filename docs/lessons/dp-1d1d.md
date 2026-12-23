@@ -1,4 +1,9 @@
-# Bài 96: Tối ưu Quy Hoạch Động 1 Chiều (1D/1D DP Optimization)
+---
+title: 'Tối ưu quy hoạch động một chiều (1D1D)'
+description: 'Khai thác tính chất của hàm chi phí để hạn chế điểm chuyển, với cách dùng deque hoặc chia để trị.'
+---
+
+# Bài 96: Tối ưu quy hoạch động một chiều (1D1D)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - 1D1D DP Optimization
@@ -46,7 +51,7 @@ Nếu hàm chi phí $C(j, i)$ thỏa mãn bất đẳng thức tứ giác:
 
 $$C(a, c) + C(b, d) \le C(a, d) + C(b, c), \quad \forall a \le b \le c \le d$$
 
-Thì ta có tính chất **đơn điệu của điểm cắt tối ưu** (monotonicity): Gọi $opt[i]$ là chỉ số $j$ tối ưu nhất cho $dp[i]$, ta luôn có:
+Gọi $opt[i]$ là chỉ số $j$ nhỏ nhất trong các điểm cho chi phí tối ưu tại $i$. Bất đẳng thức trên cho tính đơn điệu của dãy điểm cắt với quy tắc xử lý hòa nhất quán:
 
 $$opt[i] \le opt[i+1]$$
 

@@ -1,4 +1,9 @@
-# Bài 61: Đếm Đường Đi Trên Lưới
+---
+title: 'Đếm đường đi trên lưới'
+description: 'Đếm đường đi chỉ sang phải hoặc xuống dưới, rồi chọn quy hoạch động hoặc tổ hợp khi lưới có ô cấm.'
+---
+
+# Bài 61: Đếm đường đi trên lưới
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

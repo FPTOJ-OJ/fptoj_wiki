@@ -1,4 +1,9 @@
-# Bài 100: Chia căn & Mo's Algorithm - Xử lý truy vấn!
+---
+title: 'Chia căn và thuật toán Mo'
+description: 'Chia mảng thành khối hoặc sắp xếp truy vấn ngoại tuyến để giảm số lần thay đổi khoảng đang xét.'
+---
+
+# Bài 100: Chia căn và thuật toán Mo
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms

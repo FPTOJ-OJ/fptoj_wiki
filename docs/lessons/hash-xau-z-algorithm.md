@@ -1,4 +1,9 @@
-# Bài 46: Hash Xâu & Z-Algorithm
+---
+title: 'Hash xâu và thuật toán Z'
+description: 'So sánh xâu con bằng hash tiền tố và dùng mảng Z để biết mỗi hậu tố khớp bao nhiêu ký tự với đầu xâu.'
+---
+
+# Bài 46: Hash xâu và thuật toán Z
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Hash, Z-function

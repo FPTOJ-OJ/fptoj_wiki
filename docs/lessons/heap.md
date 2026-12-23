@@ -1,4 +1,9 @@
-# Bài 16: Heap (Đống) - Hàng Đợi Ưu Tiên
+---
+title: 'Heap và hàng đợi ưu tiên'
+description: 'Duy trì phần tử nhỏ nhất hoặc lớn nhất trong heap và theo dõi cách đẩy nút lên, đẩy nút xuống khi cập nhật.'
+---
+
+# Bài 16: Heap và hàng đợi ưu tiên
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Binary Heap, CP-Algorithms

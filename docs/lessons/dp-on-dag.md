@@ -1,4 +1,9 @@
-# Bài 42: Quy Hoạch Động Trên DAG
+---
+title: 'Quy hoạch động trên DAG'
+description: 'Dùng thứ tự tô-pô để tính mỗi trạng thái sau các trạng thái mà nó phụ thuộc, với ví dụ đếm và tìm đường đi.'
+---
+
+# Bài 42: Quy hoạch động trên DAG
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - DP on DAG
@@ -11,9 +16,7 @@
 
 Cho đồ thị có hướng không chu trình (DAG) $N$ đỉnh, $M$ cạnh. Cần đếm số lượng đường đi khác nhau từ đỉnh xuất phát $S$ đến đỉnh kết thúc $T$.
 
-> **Tại sao DFS thông thường hoặc duyệt thô dễ gặp lỗi?**
-> Nếu đồ thị có chu trình, DFS duyệt thô sẽ rơi vào vòng lặp vô hạn. Dù đồ thị không chu trình (DAG) giúp DFS tránh được lặp vô hạn, nhưng số lượng đường đi có thể bùng nổ theo hàm mũ, khiến DFS bị quá thời gian (TLE). 
-> Quy hoạch động (DP) giải quyết bài toán này trong thời gian tuyến tính $O(N + M)$ bằng cách tính toán và lưu lại số đường đi đến mỗi đỉnh.
+Liệt kê từng đường đi có thể mất thời gian theo hàm mũ ngay cả khi đồ thị không có chu trình. Nhiều đường đi khác nhau có thể kết thúc ở cùng đỉnh, nên chỉ cần lưu số đường tới đỉnh đó. Ta có thể tính bằng DFS có ghi nhớ hoặc duyệt theo thứ tự tô-pô. Mỗi cách chỉ cần xét các đỉnh và cạnh, mất $O(N+M)$ phép toán nếu mỗi phép cộng có chi phí hằng số.
 
 ### Ý tưởng cốt lõi
 
@@ -290,20 +293,13 @@ dp[v] = (dp[v] + dp[u]) % MOD;  // Nếu đề yêu cầu modulo 10^9+7
 
 Nếu tồn tại thành phần liên thông không chứa $S$ hoặc $T$, topo sort vẫn chạy bình thường, nhưng $dp[v] = 0$ với các đỉnh không đến được từ $S$.
 
-### Mở rộng: Đếm đường đi có modulo lớn
+### Đếm đường đi theo modulo
 
-Nếu $M$ quá lớn không thể khai báo mảng (VD: $N, M \le 10^5$, modulo $10^9+7$), vẫn dùng DP trên DAG bình thường với modulo.
+Số đường đi có thể rất lớn. Nếu đề yêu cầu đáp án chia dư cho $P$, lấy dư sau mỗi phép cộng. Điều này giữ nguyên kết quả modulo mà không cần lưu số đường đi chính xác. Kích thước đồ thị quyết định lượng bộ nhớ cho danh sách kề, còn $P$ quyết định miền giá trị của các bộ đếm.
 
-### Mở rộng: DP trên DAG với trọng số cạnh nhỏ nhất
+### Đường đi ngắn nhất trên DAG
 
-Thay vì tổng/cực đại, ta có thể tính:
-
-- **Đường đi có ít cạnh nhất:** $dp[v] = \min(dp[v], dp[u] + 1)$
-- **Đường đi có tích trọng số:** $dp[v] = dp[v] + dp[u] \times w(u,v)$
-
-Miễn là DAG, công thức DP luôn hoạt động.
-
----
+Đặt $dp[S]=0$, các đỉnh còn lại có giá trị $+\infty$. Duyệt theo thứ tự tô-pô. Với cạnh $(u,v)$ trọng số $w(u,v)$, cập nhật $dp[v]=\min(dp[v],dp[u]+w(u,v))$ nếu $u$ đã tới được. Cạnh âm vẫn dùng được vì mỗi cạnh đi từ đỉnh đã xử lý sang đỉnh xử lý sau. Nếu cần đếm số cạnh ít nhất, đặt trọng số mỗi cạnh bằng $1$.
 
 ## Bài tập luyện tập trên FPTOJ
 

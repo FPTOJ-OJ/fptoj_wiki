@@ -1,4 +1,9 @@
-# Bài 99: Suffix Automaton - Máy trạng thái hậu tố!
+---
+title: 'Suffix Automaton: Máy trạng thái hậu tố'
+description: 'Hiểu trạng thái, liên kết hậu tố và thao tác nhân bản, rồi áp dụng để đếm xâu con và tìm xâu chung.'
+---
+
+# Bài 99: Suffix Automaton: Máy trạng thái hậu tố
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, e-maxx

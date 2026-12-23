@@ -1,4 +1,9 @@
-# Bài 26: Persistent Data Structures - Lưu Lịch Sử Thay Đổi
+---
+title: 'Persistent Segment Tree: Truy vấn phiên bản'
+description: 'Sao chép các nút trên đường cập nhật và giữ gốc của từng phiên bản để truy vấn dữ liệu cũ.'
+---
+
+# Bài 26: Persistent Segment Tree: Truy vấn phiên bản
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Persistent Data Structures, CP-Algorithms

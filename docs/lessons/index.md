@@ -1,18 +1,12 @@
 ---
-description: Lộ trình học Lập trình thi đấu từ zero đến ICPC/VOI — 100+ bài học thuật toán có code mẫu và bài tập
+title: Bài học thuật toán và lập trình thi đấu
+description: Danh mục 106 bài học thuật toán theo chủ đề, từ lập trình thi đấu cơ bản tới cấu trúc dữ liệu, đồ thị và quy hoạch động nâng cao.
 ---
-# 🌟 Hành trình Lập trình Thi đấu: Từ Zero đến Hero
+# Bài học thuật toán và lập trình thi đấu
 
-Chào mừng bạn đến với **Vũ trụ Lập trình Thi đấu** của FPTOJ! Bạn có thể xem đây như một trò chơi nhập vai (RPG), nơi bạn bắt đầu từ một "Tân thủ" và rèn luyện kỹ năng qua từng thử thách để trở thành một "Đại cao thủ" (Grandmaster). 
+Danh mục này gồm 106 bài, xếp theo chủ đề và độ khó. Có thể đọc theo [lộ trình học](roadmap.md) hoặc chọn bài theo kỹ thuật cần tra cứu.
 
-!!! warning "Lưu ý sống còn: Hãy trang bị vũ khí trước khi ra trận!"
-    Nếu bạn **chưa từng viết code** hoặc chưa tự tin với kỹ năng lập trình, hãy mài dũa "vũ khí" của mình trước tiên:
-    👉 Học [**Chương 1: Python cho Thi Đấu**](../coding/python/index.md) 
-    👉 Hoặc [**Chương 2: C++ cho Thi Đấu**](../coding/cpp/index.md) 
-    
-    *Tuyệt đối không lao vào học thuật toán khi chưa nắm vững cú pháp ngôn ngữ!*
-
----
+Nếu mới học lập trình, bắt đầu với [Python](../coding/python/index.md) hoặc [C++](../coding/cpp/index.md) để làm quen với vòng lặp, hàm và cách đọc dữ liệu.
 
 ## Bài học thường được tra cứu
 
@@ -25,7 +19,7 @@ Chào mừng bạn đến với **Vũ trụ Lập trình Thi đấu** của FPTO
 
 ## 🗺️ Bản đồ Thăng cấp (Roadmap)
 
-Dưới đây là sa bàn chiến lược giúp bạn định hướng lộ trình. Hãy kiên nhẫn đi từng bước, xây chắc móng nhà trước khi lên tầng cao!
+Sơ đồ cho biết nhóm nào nên học trước. Ví dụ, phần đồ thị nâng cao dùng lại kiến thức duyệt đồ thị và cấu trúc dữ liệu.
 
 ```mermaid
 graph TD

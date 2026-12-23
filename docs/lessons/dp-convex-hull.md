@@ -1,4 +1,9 @@
-# Bài 95: Kĩ Thuật Bao Lồi Trong Quy Hoạch Động
+---
+title: 'Kỹ thuật bao lồi trong quy hoạch động'
+description: 'Đổi mỗi ứng viên chuyển trạng thái thành một đường thẳng, rồi tìm giá trị tốt nhất tại tọa độ của truy vấn.'
+---
+
+# Bài 95: Kỹ thuật bao lồi trong quy hoạch động
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki

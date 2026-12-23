@@ -1,4 +1,9 @@
-# Bài 80: Tổ Chức Code & Chuẩn Bị Nộp Bài
+---
+title: 'Tổ chức mã nguồn và chuẩn bị nộp bài'
+description: 'Sắp xếp thư mục lời giải và dữ liệu kiểm thử, dùng tiện ích biên dịch và kiểm tra đúng tệp trước khi nộp.'
+---
+
+# Bài 80: Tổ chức mã nguồn và chuẩn bị nộp bài
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung:** Kỹ năng tổ chức code, quản lý thư mục, chuẩn bị nộp USB
@@ -229,6 +234,8 @@ pause
 Lưu thành `gen_test.cpp`:
 
 ```cpp
+#include <random>
+#include <chrono>
 #include <bits/stdc++.h>
 using namespace std;
 
@@ -298,6 +305,8 @@ int main() {
 Lưu thành `stress_test.cpp`:
 
 ```cpp
+#include <random>
+#include <chrono>
 #include <bits/stdc++.h>
 using namespace std;
 

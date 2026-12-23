@@ -1,4 +1,9 @@
-# Bài 64: Căn Nguyên Thủy & Dấu Hiệu Bình Phương
+---
+title: 'Căn nguyên thủy và dấu hiệu bình phương'
+description: 'Giới thiệu các khái niệm về phần tử sinh và phần dư bậc hai trong số học modulo nguyên tố.'
+---
+
+# Bài 64: Căn nguyên thủy và dấu hiệu bình phương
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

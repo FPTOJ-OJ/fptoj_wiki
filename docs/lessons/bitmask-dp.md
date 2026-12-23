@@ -1,4 +1,9 @@
-# Bài 41: Quy Hoạch Động Bitmask
+---
+title: 'Quy hoạch động bitmask'
+description: 'Mã hóa một tập hợp thành bitmask, duyệt trạng thái theo thứ tự phụ thuộc và tính các chuyển tiếp của bài toán tập con.'
+---
+
+# Bài 41: Quy hoạch động bitmask
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - DP with Bitmasks

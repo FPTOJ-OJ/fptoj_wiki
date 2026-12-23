@@ -1,4 +1,9 @@
-# Bài 68: Phương Trình Đường Thẳng & Giao Điểm
+---
+title: 'Phương trình đường thẳng và giao điểm'
+description: 'Lập phương trình từ hai điểm, phân biệt song song với trùng nhau và tính giao điểm của đường thẳng hoặc đoạn thẳng.'
+---
+
+# Bài 68: Phương trình đường thẳng và giao điểm
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

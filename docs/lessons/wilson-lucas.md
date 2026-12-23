@@ -1,4 +1,9 @@
-# Bài 54: Định Lý Wilson & Định Lý Lucas
+---
+title: 'Định lý Wilson và định lý Lucas'
+description: 'Theo dõi cách hai định lý mô tả giai thừa và hệ số tổ hợp khi lấy dư theo một số nguyên tố.'
+---
+
+# Bài 54: Định lý Wilson và định lý Lucas
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms

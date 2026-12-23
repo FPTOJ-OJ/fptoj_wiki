@@ -1,4 +1,9 @@
-# Bài 33: MST, Dijkstra, Topo Sort - Đồ Thị Nâng Cao
+---
+title: 'Cây khung nhỏ nhất, Dijkstra và sắp xếp tô-pô'
+description: 'Phân biệt bài toán cây khung nhỏ nhất, đường đi ngắn nhất với cạnh không âm và thứ tự đỉnh trên DAG.'
+---
+
+# Bài 33: Cây khung nhỏ nhất, Dijkstra và sắp xếp tô-pô
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Cây khung nhỏ nhất, Đường đi ngắn nhất, Sắp xếp Tô-pô

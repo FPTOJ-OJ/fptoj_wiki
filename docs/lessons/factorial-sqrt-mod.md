@@ -1,4 +1,9 @@
-# Bài 57: Giai Thừa Modulo & Căn Bậc Hai Modulo
+---
+title: 'Giai thừa modulo và căn bậc hai modulo'
+description: 'Xem phát biểu và những điều kiện về môđun trong các bài toán giai thừa và căn bậc hai của số nguyên.'
+---
+
+# Bài 57: Giai thừa modulo và căn bậc hai modulo
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms

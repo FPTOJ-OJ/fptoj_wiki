@@ -1,4 +1,9 @@
-# Bài 28: Binary Lifting - Nhảy Nhị Phân Trên Mảng
+---
+title: 'Nhảy nhị phân với bộ nhớ O(n)'
+description: 'Dùng các bước nhảy trên mảng tổ tiên để tìm đỉnh ở phía trên và phân tích chi phí bộ nhớ của cách lưu.'
+---
+
+# Bài 28: Nhảy nhị phân với bộ nhớ O(n)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - Binary Lifting

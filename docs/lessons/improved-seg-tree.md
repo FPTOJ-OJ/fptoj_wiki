@@ -1,4 +1,9 @@
-# Bài 22: Cải Tiến Segment Tree - Lazy Propagation & Merging
+---
+title: 'Segment Tree nâng cao: Lazy Propagation'
+description: 'Lưu phép cập nhật tại nút bao phủ cả đoạn, đẩy nhãn xuống khi cần và phân biệt các biến thể của cây phân đoạn.'
+---
+
+# Bài 22: Segment Tree nâng cao: Lazy Propagation
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - Segment Tree

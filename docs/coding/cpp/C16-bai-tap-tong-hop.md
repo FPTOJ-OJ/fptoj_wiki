@@ -252,17 +252,18 @@ Viết chương trình in "Hello World!".
 
 Đọc 2 số nguyên $a$, $b$. In ra ước chung lớn nhất.
 
-<div class="cp-pg" data-language="cpp" data-starter="#include &lt;bits/stdc++.h&gt;\nusing namespace std;\n\nint main() {\n    // Viết code ở đây\n    return 0;\n}" data-input="12 18" data-expected="6" data-hint="Dùng __gcd(a, b) trong &lt;algorithm&gt;"></div>
+<div class="cp-pg" data-language="cpp" data-starter="#include &lt;bits/stdc++.h&gt;\nusing namespace std;\n\nint main() {\n    // Viết code ở đây\n    return 0;\n}" data-input="12 18" data-expected="6" data-hint="Dùng std::gcd(a, b) trong &lt;numeric&gt; (C++17)"></div>
 
 ??? tip "Lời giải"
     ```cpp
+    #include <numeric>
     #include <bits/stdc++.h>
     using namespace std;
     
     int main() {
         int a, b;
         cin >> a >> b;
-        cout << __gcd(a, b) << endl;
+        cout << std::gcd(a, b) << endl;
         return 0;
     }
     ```

@@ -1,4 +1,9 @@
-# Bài 49: Palindrome Tree (Eertree) - Cây Xâu Đối Xứng
+---
+title: 'Eertree: Cây xâu đối xứng'
+description: 'Xây cây palindrome theo từng ký tự, theo dõi liên kết hậu tố và đếm các xâu đối xứng phân biệt.'
+---
+
+# Bài 49: Eertree: Cây xâu đối xứng
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Palindrome Tree

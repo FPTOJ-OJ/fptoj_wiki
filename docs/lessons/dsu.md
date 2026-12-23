@@ -1,4 +1,9 @@
-# Bài 17: Disjoint Set Union (DSU) - Cấu Trúc Các Tập Hợp Rời Nhau
+---
+title: 'DSU: Gộp các tập hợp rời nhau'
+description: 'Dùng find và unite để theo dõi các nhóm, kết hợp nén đường đi với gộp theo kích thước hoặc theo hạng.'
+---
+
+# Bài 17: DSU: Gộp các tập hợp rời nhau
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Disjoint Set Union, CP-Algorithms

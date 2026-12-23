@@ -1,4 +1,9 @@
-# Bài 51: Tổ Hợp & Xác Suất
+---
+title: 'Tổ hợp và xác suất trong lập trình thi đấu'
+description: 'Dùng quy tắc cộng, nhân, hoán vị và tổ hợp để đếm kết quả, rồi áp dụng vào các bài toán xác suất rời rạc.'
+---
+
+# Bài 51: Tổ hợp và xác suất trong lập trình thi đấu
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Cách tính số tổ hợp, Xác suất
@@ -644,7 +649,7 @@ Trong đó $G$ là tập các phép biến đổi đối xứng, và $\text{Fix}
     long long countNecklaces(long long n, long long m, long long mod) {
         long long total = 0;
         for (long long k = 0; k < n; k++) {
-            total = (total + powerMod(m, __gcd(k, n), mod)) % mod;
+            total = (total + powerMod(m, std::gcd(k, n), mod)) % mod;
         }
         return total * powerMod(n, mod - 2, mod) % mod;
     }

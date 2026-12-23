@@ -1,4 +1,9 @@
-# Bài 101: Treap & PBDS - Cây Tìm Kiếm Cân Bằng Cho Thi Đấu
+---
+title: 'Treap, Implicit Treap và PBDS'
+description: 'Truy vấn theo hạng với PBDS, rồi dùng split, merge và cờ đảo trong Implicit Treap để thao tác trên đoạn.'
+---
+
+# Bài 101: Treap, Implicit Treap và PBDS
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Treap, Codeforces PBDS Guide

@@ -1,4 +1,9 @@
-# Bài 71: Góc & Phép Quay
+---
+title: 'Góc và phép quay trong mặt phẳng'
+description: 'Dùng tích vô hướng, tích có hướng và ma trận quay để tính góc và quay vectơ hoặc điểm quanh một tâm.'
+---
+
+# Bài 71: Góc và phép quay trong mặt phẳng
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

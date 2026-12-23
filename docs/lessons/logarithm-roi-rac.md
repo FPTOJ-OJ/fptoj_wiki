@@ -1,4 +1,9 @@
-# Bài 63: Logarithm Rời Rạc (Baby-step Giant-step)
+---
+title: 'Logarithm rời rạc'
+description: 'Bài học về khái niệm logarithm rời rạc và ký hiệu đồng dư trong phần số học.'
+---
+
+# Bài 63: Logarithm rời rạc
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki

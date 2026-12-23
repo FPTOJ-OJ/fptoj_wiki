@@ -1,4 +1,9 @@
-# Bài 102: Parallel Binary Search - Tìm Kiếm Nhị Phân Song Song
+---
+title: 'Tìm kiếm nhị phân song song'
+description: 'Gom truy vấn theo điểm giữa và dùng chung một lượt xử lý sự kiện để tìm thời điểm đầu tiên thỏa điều kiện.'
+---
+
+# Bài 102: Tìm kiếm nhị phân song song
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** Codeforces Blog, USACO Guide - Parallel Binary Search

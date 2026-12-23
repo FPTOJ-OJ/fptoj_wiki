@@ -1,4 +1,9 @@
-# Bài 35: SPFA (Shortest Path Faster Algorithm)
+---
+title: 'SPFA: Bellman–Ford dùng hàng đợi'
+description: 'Đưa các đỉnh vừa đổi khoảng cách vào hàng đợi, theo dõi thao tác nới lỏng cạnh và xem khi nào SPFA có thể chậm.'
+---
+
+# Bài 35: SPFA: Bellman–Ford dùng hàng đợi
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - SPFA

@@ -1,4 +1,9 @@
-# Bài 34: Floyd-Warshall & Bellman-Ford
+---
+title: 'Floyd–Warshall và Bellman–Ford'
+description: 'Tìm đường ngắn nhất khi có cạnh âm, phân biệt truy vấn một nguồn với mọi cặp và phát hiện chu trình âm.'
+---
+
+# Bài 34: Floyd–Warshall và Bellman–Ford
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Các thuật toán về tìm đường đi ngắn nhất

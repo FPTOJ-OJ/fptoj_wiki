@@ -339,8 +339,8 @@ $$(x_2 - x_1 + 1) \times (y_2 - y_1 + 1)$$
 ## 7. Lỗi thường gặp
 
 ```cpp
-// SAI: __gcd(0, 0) — cạnh suy biến (2 đỉnh trùng nhau)
-__gcd(0, 0); // = 0 trên libstdc++ nhưng không chuẩn, đừng trông chờ
+// std::gcd(0, 0) trả về 0. Nếu hai đỉnh trùng nhau, cạnh bị suy biến.
+// Kiểm tra đa giác hợp lệ trước khi áp dụng định lý Pick.
 
 // ĐÚNG: bỏ qua cạnh suy biến
 if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
@@ -390,6 +390,7 @@ if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
     === "C++"
     
         ```cpp
+        #include <numeric>
         #include <bits/stdc++.h>
         using namespace std;
     
@@ -401,9 +402,9 @@ if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
             long long x1, y1, x2, y2, x3, y3;
             cin >> x1 >> y1 >> x2 >> y2 >> x3 >> y3;
             long long area2 = abs(cross(x2 - x1, y2 - y1, x3 - x1, y3 - y1));
-            long long B = __gcd(abs(x2 - x1), abs(y2 - y1))
-                         + __gcd(abs(x3 - x2), abs(y3 - y2))
-                         + __gcd(abs(x1 - x3), abs(y1 - y3));
+            long long B = std::gcd(abs(x2 - x1), abs(y2 - y1))
+                         + std::gcd(abs(x3 - x2), abs(y3 - y2))
+                         + std::gcd(abs(x1 - x3), abs(y1 - y3));
             long long I = (area2 - B + 2) / 2;
             cout << I << "\n";
         }
@@ -446,6 +447,7 @@ if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
     === "C++"
     
         ```cpp
+        #include <numeric>
         #include <bits/stdc++.h>
         using namespace std;
         int main() {
@@ -453,7 +455,7 @@ if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
             while (q--) {
                 long long x1, y1, x2, y2;
                 cin >> x1 >> y1 >> x2 >> y2;
-                cout << __gcd(abs(x2 - x1), abs(y2 - y1)) + 1 << "\n";
+                cout << std::gcd(abs(x2 - x1), abs(y2 - y1)) + 1 << "\n";
             }
         }
         ```
@@ -495,6 +497,7 @@ if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
     === "C++"
     
         ```cpp
+        #include <numeric>
         #include <bits/stdc++.h>
         using namespace std;
     
@@ -507,7 +510,7 @@ if (dx == 0 && dy == 0) continue; // không đóng góp điểm biên
             for (int i = 0; i < n; i++) {
                 int j = (i + 1) % n;
                 area2 += x[i] * y[j] - x[j] * y[i];
-                B += __gcd(abs(x[j] - x[i]), abs(y[j] - y[i]));
+                B += std::gcd(abs(x[j] - x[i]), abs(y[j] - y[i]));
             }
             area2 = abs(area2);
             long long I = (area2 - B + 2) / 2;

@@ -1,4 +1,9 @@
-# Bài 2: Độ Phức Tạp Thời Gian
+---
+title: 'Độ phức tạp thời gian và ký hiệu Big O'
+description: 'Ước lượng số phép tính từ vòng lặp và truy hồi, đọc ký hiệu Big O và đối chiếu với giới hạn dữ liệu của bài.'
+---
+
+# Bài 2: Độ phức tạp thời gian và ký hiệu Big O
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Độ phức tạp thời gian, Topcoder - Computational Complexity

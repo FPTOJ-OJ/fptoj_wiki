@@ -1,4 +1,9 @@
-# Bài 39: Matroid - Lý Thuyết Tổ Hợp Nâng Cao
+---
+title: 'Matroid và tính đúng của thuật toán tham lam'
+description: 'Tìm hiểu họ tập độc lập, tính di truyền và tiên đề trao đổi để biết khi nào cách chọn tham lam có bảo đảm.'
+---
+
+# Bài 39: Matroid và tính đúng của thuật toán tham lam
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Matroid

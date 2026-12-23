@@ -1,4 +1,9 @@
-# Bài 73: Bao Lồi (Convex Hull)
+---
+title: 'Bao lồi (Convex Hull)'
+description: 'Tìm bao lồi bằng Monotone Chain hoặc Graham Scan, rồi xử lý các điểm trùng và các điểm thẳng hàng trên biên.'
+---
+
+# Bài 73: Bao lồi (Convex Hull)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Bao lồi, CP-Algorithms

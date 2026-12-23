@@ -1,4 +1,9 @@
-# Bài 52: Số Học Nâng Cao - Euler Totient, Modular Arithmetic & CRT
+---
+title: 'Số học modulo và các định lý thường dùng'
+description: 'Ôn hàm phi Euler, phép tính modulo và cách diễn giải hệ phương trình đồng dư trong bài toán số học.'
+---
+
+# Bài 52: Số học modulo và các định lý thường dùng
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Số học, HackerEarth Number Theory Series, CP-Algorithms

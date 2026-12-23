@@ -1,4 +1,9 @@
-# Bài 8: Kĩ Thuật Hai Con Trỏ - Biến $O(N^2)$ Thành $O(N)$
+---
+title: 'Kỹ thuật hai con trỏ'
+description: 'Xác định khi nào có thể bỏ qua một đầu mút, rồi áp dụng hai con trỏ cho bài tìm cặp và các bài toán trên đoạn.'
+---
+
+# Bài 8: Kỹ thuật hai con trỏ
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Kĩ thuật hai con trỏ
@@ -390,15 +395,17 @@ Khi cài đặt, hãy đảm bảo ở mọi trường hợp của `if-else`, c�
 === "Python"
 
     ```python
-    # ĐÚNG:
-    while i < j:
-        s = a[i] + a[j]
-        if s == x:
-            return (i, j)
-        elif s < x:
-            i += 1
-        else:
-            j -= 1
+    def find_pair(a, target):
+        left, right = 0, len(a) - 1
+        while left < right:
+            total = a[left] + a[right]
+            if total == target:
+                return left, right
+            if total < target:
+                left += 1
+            else:
+                right -= 1
+        return None
     ```
 
 ### Bẫy 3: Tràn số khi tính tổng

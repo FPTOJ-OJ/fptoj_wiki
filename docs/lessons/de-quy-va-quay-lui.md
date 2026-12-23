@@ -1,4 +1,9 @@
-# Bài 7: Đệ Quy Và Quay Lui
+---
+title: 'Đệ quy và quay lui'
+description: 'Viết điều kiện dừng, theo dõi ngăn xếp lời gọi và dùng quay lui để sinh cấu hình bằng cách chọn rồi hoàn tác.'
+---
+
+# Bài 7: Đệ quy và quay lui
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Đệ quy và thuật toán quay lui

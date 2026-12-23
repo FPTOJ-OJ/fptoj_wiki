@@ -1,4 +1,9 @@
-# Bài 97: DP on Broken Profile - Quy Hoạch Động Lát Gạch
+---
+title: 'Quy hoạch động lát gạch (Broken Profile)'
+description: 'Dùng bitmask lưu các ô đã bị gạch nhô sang, sinh mặt nạ cột kế và chạy tay bài đếm cách lát bảng 2×3.'
+---
+
+# Bài 97: Quy hoạch động lát gạch (Broken Profile)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Dynamic Programming on Broken Profile, CSES Problem Set

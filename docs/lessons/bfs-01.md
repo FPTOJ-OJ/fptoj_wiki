@@ -1,4 +1,9 @@
-# Bài 32: BFS 0-1 - Tìm Đường Đi Ngắn Nhất Với Trọng Số 0/1
+---
+title: 'BFS 0-1: Đường đi ngắn nhất với trọng số 0 và 1'
+description: 'Dùng deque để ưu tiên cạnh trọng số 0 và tìm đường ngắn nhất trên đồ thị chỉ có cạnh trọng số 0 hoặc 1.'
+---
+
+# Bài 32: BFS 0-1: Đường đi ngắn nhất với trọng số 0 và 1
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms - 0-1 BFS
@@ -80,14 +85,9 @@ flowchart LR
 
 ### Tại sao Deque đảm bảo đúng?
 
-**Bất biến:** Khi xử lý đỉnh $u$, $dist[u]$ đã là khoảng cách ngắn nhất.
+Ta có thể hiểu deque như hàng đợi ưu tiên dành cho hai mức liên tiếp. Khi lấy một đỉnh ở khoảng cách $d$, phép nới lỏng chỉ tạo ứng viên có khoảng cách $d$ hoặc $d+1$. Đưa ứng viên mức $d$ ra đầu, còn ứng viên mức $d+1$ vào cuối. Như trong Dijkstra, khi lấy bản ghi còn hiệu lực có khoảng cách nhỏ nhất, các đường đi qua những đỉnh chưa xử lý không thể cho khoảng cách nhỏ hơn vì trọng số cạnh không âm.
 
-**Chứng minh:** Các đỉnh trong deque được sắp xếp theo khoảng cách không giảm:
-
-- Cạnh w=0: đỉnh mới có cùng khoảng cách → đẩy vào đầu (trước các đỉnh có khoảng cách lớn hơn).
-- Cạnh w=1: đỉnh mới có khoảng cách +1 → đẩy vào cuối (sau các đỉnh có khoảng cách hiện tại).
-
-Tương tự Dijkstra với priority queue, nhưng khai thác trọng số 0/1 để dùng deque thay vì heap.
+Một đỉnh có thể được đưa vào deque trước ở mức $d+1$, rồi được cải thiện xuống $d$ và đưa ra đầu. Lần xuất hiện cũ không tạo được cải thiện mới khi nó đến lượt, vì các cạnh đi ra đã được xét với khoảng cách tốt hơn.
 
 ---
 
@@ -270,8 +270,8 @@ Xét lưới $3 \times 4$ với các ô trống (`.`) và tường (`#`). Đi qu
 | Tiêu chí | BFS 0-1 | Dijkstra |
 |:---|:---|:---|
 | Trọng số chỉ có $\{0, 1\}$ | ✅ Chọn BFS 0-1 | Dùng được nhưng chậm hơn |
-| Trọng số có giá trị $> 1$ | ❌ Không dùng được | ✅ Bắt buộc dùng |
-| Có trọng số âm | ❌ Không dùng được | ❌ Không dùng được (cần Bellman-Ford) |
+| Trọng số không âm có giá trị $>1$ | Mẫu deque này không áp dụng | Dùng được |
+| Có trọng số âm | Không áp dụng | Không áp dụng. Có thể dùng Bellman–Ford khi phù hợp với đề. |
 | Tốc độ | $O(V+E)$ | $O((V+E)\log V)$ |
 | Cài đặt | Đơn giản (deque) | Cần priority queue |
 

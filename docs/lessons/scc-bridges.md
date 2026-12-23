@@ -1,4 +1,9 @@
-# Bài 81: SCC & Cầu & Khớp - Thành phần liên thông mạnh!
+---
+title: 'Thành phần liên thông mạnh, cầu và khớp'
+description: 'Phân tích đồ thị có hướng thành SCC và dùng thời điểm DFS với low-link để tìm cầu, khớp trên đồ thị vô hướng.'
+---
+
+# Bài 81: Thành phần liên thông mạnh, cầu và khớp
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Cây DFS, CP-Algorithms

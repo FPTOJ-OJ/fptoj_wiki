@@ -1,4 +1,9 @@
-# Bài 89: Small-to-Large (DSU on Tree / Sack)
+---
+title: 'Small-to-Large và DSU on Tree'
+description: 'So sánh cách gộp các tập nhỏ vào tập lớn với Sack dùng mảng tần suất, qua bài đếm màu trong từng cây con.'
+---
+
+# Bài 89: Small-to-Large và DSU on Tree
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** Codeforces Blog (Arpa - Sack), CP-Algorithms, VNOI Wiki

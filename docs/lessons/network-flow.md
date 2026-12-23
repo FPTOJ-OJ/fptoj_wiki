@@ -1,4 +1,9 @@
-# Bài 82: Network Flow — Luồng Cực Đại
+---
+title: 'Luồng cực đại và cắt nhỏ nhất'
+description: 'Dựng đồ thị dư, tìm đường tăng bằng Edmonds–Karp hoặc Dinic và đọc cắt nhỏ nhất từ kết quả luồng.'
+---
+
+# Bài 82: Luồng cực đại và cắt nhỏ nhất
 
 ---
 

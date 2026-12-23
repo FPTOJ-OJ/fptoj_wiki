@@ -1,4 +1,9 @@
-# Bài 60: Nguyên Lý Bao Hàm - Loại Trừ
+---
+title: 'Nguyên lý bao hàm – loại trừ'
+description: 'Cộng số phần tử của từng tập, trừ các phần giao và áp dụng công thức vào bài đếm số chia hết và hoán vị.'
+---
+
+# Bài 60: Nguyên lý bao hàm – loại trừ
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki
@@ -79,7 +84,7 @@ Khi số điều kiện $n$ nhỏ (≤ 20), duyệt tất cả $2^n$ tập con:
             for (int i = 0; i < n; i++) {
                 if (mask & (1 << i)) {
                     bitCount++;
-                    lcm = lcm / __gcd(lcm, (long long)a[i]) * a[i];
+                    lcm = lcm / std::gcd(lcm, (long long)a[i]) * a[i];
                     if (lcm > limit) break; // overflow protection
                 }
             }

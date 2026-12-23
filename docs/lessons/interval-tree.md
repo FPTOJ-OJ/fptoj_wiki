@@ -1,4 +1,9 @@
-# Bài 30: Interval Tree Trên Tập Đoạn Thẳng - Truy Vấn Giao Đoạn
+---
+title: 'Interval Tree: Liệt kê các đoạn giao nhau'
+description: 'Dựng cây theo trung vị đầu trái, rồi dùng các danh sách đã sắp xếp để tìm những đoạn giao với đoạn truy vấn.'
+---
+
+# Bài 30: Interval Tree: Liệt kê các đoạn giao nhau
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Interval Tree

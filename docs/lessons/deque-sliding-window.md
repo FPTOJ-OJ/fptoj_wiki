@@ -1,4 +1,9 @@
-# Bài 19: Deque & Sliding Window
+---
+title: 'Deque và cửa sổ trượt'
+description: 'Duy trì min và max của cửa sổ bằng deque đơn điệu, rồi loại các phần tử đã ra khỏi cửa sổ.'
+---
+
+# Bài 19: Deque và cửa sổ trượt
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Deque, Hàng đợi hai đầu

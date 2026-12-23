@@ -1,4 +1,9 @@
-# Bài 105: Giải Thuật Cắt Tỉa Alpha-Beta
+---
+title: 'Cắt tỉa Alpha–Beta cho Minimax'
+description: 'Theo dõi hai cận alpha và beta khi duyệt cây trò chơi để bỏ qua các nhánh không thể đổi quyết định.'
+---
+
+# Bài 105: Cắt tỉa Alpha–Beta cho Minimax
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - Alpha-Beta Pruning

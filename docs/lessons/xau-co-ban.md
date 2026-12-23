@@ -1,4 +1,9 @@
-# Bài 44: Xâu Ký Tự Cơ Bản
+---
+title: 'Xâu ký tự trong lập trình thi đấu'
+description: 'Phân biệt xâu con liên tiếp và dãy con, thao tác trên ký tự và chọn cách duyệt phù hợp với bài toán xử lý xâu.'
+---
+
+# Bài 44: Xâu ký tự trong lập trình thi đấu
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - String, CP-Algorithms - String basics

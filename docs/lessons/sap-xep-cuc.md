@@ -1,4 +1,9 @@
-# Bài 72: Sắp Xếp Cực & Quét Góc
+---
+title: 'Sắp xếp cực và quét góc'
+description: 'Sắp xếp các vectơ theo hướng dựa trên nửa mặt phẳng và tích có hướng, rồi dùng thứ tự góc cho các bài toán quét.'
+---
+
+# Bài 72: Sắp xếp cực và quét góc
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki
@@ -442,6 +447,7 @@ return A.x*A.x + A.y*A.y < B.x*B.x + B.y*B.y;
     === "C++"
     
         ```cpp
+        #include <numeric>
         #include <bits/stdc++.h>
         using namespace std;
         int main() {
@@ -451,7 +457,7 @@ return A.x*A.x + A.y*A.y < B.x*B.x + B.y*B.y;
                 int x, y; cin >> x >> y;
                 long long dx = x - a, dy = y - b;
                 if (dx == 0 && dy == 0) continue;
-                long long g = __gcd(abs(dx), abs(dy));
+                long long g = std::gcd(abs(dx), abs(dy));
                 dirs.insert({dx / g, dy / g});
             }
             cout << dirs.size() << "\n";

@@ -1,4 +1,9 @@
-# Bài 45: KMP - Tìm Xâu Mẫu O(N + M)!
+---
+title: 'KMP: Tìm xâu mẫu bằng hàm tiền tố'
+description: 'Tính hàm tiền tố, quay về tiền tố ngắn hơn khi gặp ký tự khác và tìm cả các lần xuất hiện chồng nhau.'
+---
+
+# Bài 45: KMP: Tìm xâu mẫu bằng hàm tiền tố
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki, USACO Guide
