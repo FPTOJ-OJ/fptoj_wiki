@@ -5,52 +5,40 @@
 
 ---
 
-## 1. Bản chất vấn đề
+## 1. Lát bảng bằng domino
 
-### Bài toán kinh điển (Counting Tilings)
+Cho bảng $N$ hàng, $M$ cột. Đếm số cách phủ kín bằng domino $1\times2$ hoặc $2\times1$, lấy dư theo $10^9+7$. Ta duyệt theo cột và có thể chọn chiều nhỏ làm số hàng vì xoay bảng không đổi số cách lát.
 
-Cho lưới kích thước $N \times M$ với một chiều nhỏ (thường $N \le 10 \dots 12$) và chiều còn lại lớn ($M \le 1000$). Hãy đếm số cách lát kín lưới bằng các viên gạch domino kích thước $1 \times 2$ và $2 \times 1$ (chia lấy dư cho $10^9 + 7$).
+Trước khi xử lý một cột, các ô ở bên trái đã kín. Thông tin ta cần giữ là những viên gạch ngang nhô từ cột trước sang cột hiện tại. Ta dùng $N$ bit để ghi các ô chúng chiếm.
 
-- **Vì sao Bitmask từng hàng lại dễ chậm?** Nếu chuyển trạng thái từ cả cột `mask_cur` sang cả cột `mask_next` trong một bước, số cặp chuyển là $O(2^N \cdot 2^N) = O(4^N)$ mỗi cột (với $N=12$, $4^{12} \approx 1.6 \times 10^7$ mỗi cột $\Rightarrow$ quá chậm!).
-- **DP on Broken Profile (duyệt từng ô một):** Thay vì nhảy nguyên cả cột, ta xét **từng ô $(i, j)$** theo thứ tự từng cột, từng hàng. Khi đó đường biên ("profile") giữa các ô đã xét và chưa xét luôn gồm đúng $N$ ô. Mỗi ô chỉ có tối đa 2 lựa chọn (đặt gạch dọc hay ngang) $\Rightarrow$ thời gian chuyển trạng thái giảm mạnh xuống **$O(N \cdot M \cdot 2^N)$**!
+## 2. Từ `mask` sang `next_mask`
 
----
+Bit $i$ của `mask` bằng $1$ nếu ô ở hàng $i$ đã được một viên ngang từ cột trước phủ. Ta đi từ trên xuống và tìm cách lấp ô trống đầu tiên.
 
-## 2. Tư duy cốt lõi
+- Nếu ô đã được phủ, đi xuống hàng kế.
+- Nếu đặt gạch ngang, lấp ô hiện tại và bật bit $i$ của `next_mask` để đánh dấu ô bị chiếm ở cột sau.
+- Nếu đặt gạch dọc, hai ô cùng cột phải còn trống. Đi xuống hai hàng và giữ nguyên `next_mask`.
 
-Hãy hình dung ranh giới (profile) là một đường gấp khúc cắt ngang qua lưới, tách phần đã điền (bên trái) và phần chưa điền (bên phải).
+Khi xuống hết cột, cộng số cách của trạng thái hiện tại vào trạng thái `next_mask`. Mỗi cách lát hoàn chỉnh cho đúng một dãy lựa chọn, vì ở mỗi bước ta luôn xét ô trống đầu tiên và viên gạch phủ ô đó bắt buộc nằm ngang hoặc dọc.
 
-Xét **cách cài đặt đơn giản theo từng cột + sinh chuyển trạng thái (chỉ duyệt các chuyển tiếp hợp lệ):**
+### Chạy tay với bảng $2\times3$
 
-- Giả sử `mask` (độ dài $N$ bit) biểu thị các ô trên cột hiện tại **đã bị gạch ngang từ cột trước nhô sang** (bit $i$ bằng `1` nghĩa là ô ở hàng $i$ của cột hiện tại đã kín chỗ).
-- Để lấp đầy toàn bộ cột hiện tại và sinh `next_mask` nhô sang cột kế tiếp, tại từng hàng $i = 0 \dots N-1$:
-  - **Nếu bit $i$ của `mask` đã là `1`:** Ô $(i, j)$ đã có gạch rồi $\Rightarrow$ chỉ việc đi tiếp xuống hàng $i + 1$ (không nhô gì sang cột mới tại hàng $i$).
-  - **Nếu bit $i$ của `mask` là `0`:** Ô $(i, j)$ đang trống! Để lấp kín nó, ta chỉ có đúng 2 cách:
-    1. **Đặt gạch ngang $1 \times 2$:** Lấp ô $(i, j)$ và nhô sang ô $(i, j+1)$ $\Rightarrow$ bật bit $i$ trong `next_mask`.
-    2. **Đặt gạch dọc $2 \times 1$:** Chỉ làm được nếu $i + 1 < N$ và ô $(i+1, j)$ cũng đang trống (bit $i+1$ của `mask` là `0`) $\Rightarrow$ nhảy thẳng xuống hàng $i + 2$, không bật bit nào ở `next_mask`.
+Dùng bit thấp nhất cho hàng trên. Từ `00`, ta có thể đặt một viên dọc để sang `00`, hoặc đặt hai viên ngang để sang `11`. Từ `11`, cột đã kín và chỉ có cách sang `00`. Bảng dưới mô phỏng code. Ngay cả ở bước cuối, code vẫn sinh các mặt nạ nhô ra ngoài biên rồi loại chúng bằng cách chỉ lấy `dp[0]`.
 
-Khi xử lý hết cột cuối ($j = M$), đáp án chính là `dp[M][0]` (không được phép còn phần gạch nào nhô ra ngoài biên phải!).
+| Số cột đã xử lý | Số cách với `00` | Số cách với `11` |
+| --- | --- | --- |
+| 0 | 1 | 0 |
+| 1 | 1 | 1 |
+| 2 | 2 | 1 |
+| 3 | 3 | 2 |
 
-### Biến thể ô-từng-ô ($O(N \cdot M \cdot 2^N)$ thực sự)
+Kết quả là $3$. Có một cách dùng ba viên dọc và hai cách đặt cặp viên ngang, lần lượt ở cột $1$–$2$ hoặc $2$–$3$. Hai cách dở dang với mặt nạ `11` ở bước cuối nhô ra ngoài bảng nên bị loại.
 
-Nếu $N$ lên tới $15$ hoặc $16$ và ta không muốn sinh đệ quy từng cột, có thể lưu trạng thái `dp[mask]` và chuyển từng ô $i = 0 \dots N-1$ qua $N$ bước con ngay trong cột:
+## 3. Hai cách tổ chức chuyển trạng thái
 
-- Lúc đang đứng ở ô hàng $i$, `mask` lưu tình trạng của đúng đường gấp khúc độ dài $N$.
-- Mỗi ô chỉ tạo ra tối đa $2$ trạng thái kế tiếp nên tổng số chuyển đổi trên toàn cột luôn $\le 2 \cdot N \cdot 2^N$.
+Code bên dưới dùng **DP theo cột**. Ở mỗi cột, nó duyệt `mask` rồi sinh các `next_mask` hợp lệ bằng đệ quy. Một cận trên cho cách cài đặt này là $O(M3^N)$ thời gian và $O(2^N)$ bộ nhớ. Có thể dùng hai mảng DP luân phiên vì mỗi cột chỉ phụ thuộc cột trước.
 
----
-
-## 3. Phân tích tính đúng đắn & Độ phức tạp
-
-- **Tính không trùng lặp:** Mỗi ô trống có đúng hai cách phủ không giao nhau (gạch ngang đè sang phải, hoặc gạch dọc đè xuống dưới), còn ô đã phủ từ trước bắt buộc bỏ qua $\Rightarrow$ mọi cấu hình lát gạch hợp lệ tương ứng 1-1 với một dãy chuyển tiếp duy nhất.
-- **Điều kiện biên:** Lưới có số ô $N \cdot M$ lẻ thì đáp án luôn bằng $0$ (mỗi domino phủ đúng 2 ô). Kết quả cuối cùng bắt buộc lấy ở `mask = 0` sau cột $M$.
-
-| Cách cài đặt | Thời gian | Không gian | Khi nào dùng |
-| :--- | :---: | :---: | :--- |
-| Sinh chuyển tiếp `mask -> next_mask` | $O(M \cdot 3^N)$ (thực tế nhẹ hơn nhiều) | $O(2^N)$ | $N \le 10 \dots 12$, code cực kỳ dễ đọc |
-| Chuyển từng ô (Broken Profile thuần) | $O(N \cdot M \cdot 2^N)$ | $O(2^N)$ | $N$ tới $15 \dots 18$, giới hạn chặt |
-
----
+Biến thể **DP từng ô** dùng một mặt nạ cho đường biên ngay tại ô đang xét. Bit ở hàng đã đi qua mô tả cột sau, còn bit ở hàng chưa đi qua mô tả cột hiện tại. Khi xử lý một ô, cập nhật mặt nạ ngay rồi chuyển sang ô kế tiếp. Với tối đa hai chuyển tiếp từ mỗi trạng thái, biến thể này tốn $O(NM2^N)$ thời gian và $O(2^N)$ bộ nhớ.
 
 ## Code minh họa
 

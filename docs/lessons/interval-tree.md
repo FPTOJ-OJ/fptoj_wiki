@@ -5,76 +5,45 @@
 
 ---
 
-## 1. Bản chất vấn đề
+## 1. Bài toán
 
-### Bài toán: Tìm đoạn thẳng giao với đoạn truy vấn
+Cho $N$ đoạn đóng $[l_i,r_i]$. Với mỗi truy vấn $[a,b]$, hãy liệt kê các đoạn giao với nó. Hai đoạn chạm nhau tại đầu mút vẫn tính là giao. Duyệt từng đoạn tốn $O(N)$ cho mỗi truy vấn.
 
-Cho $N$ đoạn thẳng $[l_i, r_i]$ trên trục số. Thực hiện $Q$ truy vấn: với đoạn $[a, b]$, liệt kê tất cả đoạn trong tập đã cho giao với $[a, b]$.
+## 2. Dựng cây theo trung vị
 
-**Hai đoạn giao nhau** khi $[l_i, r_i] \cap [a, b] \neq \emptyset$, tức $\max(l_i, a) \le \min(r_i, b)$.
+Ở mỗi nút, chọn $m$ là trung vị của các đầu trái $l_i$. Chia các đoạn thành ba nhóm.
 
-**Cách thường:** Duyệt $N$ đoạn $\Rightarrow O(N)$ mỗi truy vấn $\Rightarrow O(NQ)$.
+- Nếu $r_i<m$, đưa đoạn xuống cây con trái.
+- Nếu $l_i>m$, đưa đoạn xuống cây con phải.
+- Nếu $l_i\le m\le r_i$, giữ đoạn tại nút hiện tại.
 
-**Interval Tree:** Truy vấn $O(\log N + k)$ với $k$ là số đoạn giao.
+Nút giữ hai bản sắp xếp của nhóm chứa $m$. Danh sách $S_1$ tăng theo đầu trái $l_i$, còn $S_2$ giảm theo đầu phải $r_i$. Hai danh sách lưu cùng các đoạn. Khi truy vấn, chỉ đọc một danh sách tại mỗi nút.
 
----
+Mỗi cây con nhận nhiều nhất một nửa số đoạn. Mọi đoạn đi trái có $l_i\le r_i<m$, còn mọi đoạn đi phải có $l_i>m$. Luôn có ít nhất một đoạn chứa $m$, vì $m$ là đầu trái của một đoạn trong nhóm.
 
-## 2. Tư duy cốt lõi
+## 3. Liệt kê các đoạn giao
 
-### Ý tưởng: Sắp xếp theo median
+| Vị trí của $[a,b]$ | Đoạn cần lấy tại nút | Cây con cần xét |
+| --- | --- | --- |
+| $b<m$ | Đọc $S_1$ từ đầu đến khi gặp $l_i>b$. Mọi đoạn trong $S_1$ đã có $r_i\ge m>b$. | Chỉ trái |
+| $a>m$ | Đọc $S_2$ từ đầu đến khi gặp $r_i<a$. Mọi đoạn trong $S_2$ đã có $l_i\le m<a$. | Chỉ phải |
+| $a\le m\le b$ | Lấy toàn bộ $S_1$ vì mọi đoạn trong đó cùng chứa $m$. | Cả hai |
 
-1. Tìm median $m$ của tất cả điểm đầu $l_i$.
-2. Chia đoạn thành 3 nhóm:
-   - **Trái:** $r_i < m$ (toàn bộ nằm bên trái median)
-   - **Phải:** $l_i > m$ (toàn bộ nằm bên phải median)
-   - **Giao:** $l_i \le m \le r_i$ (chứa median)
+### Ví dụ dựng cây và truy vấn
 
-3. Nhóm "Giao" sắp xếp thành 2 mảng:
-   - $S_1$: tăng dần theo $l_i$
-   - $S_2$: giảm dần theo $r_i$
+Dùng năm đoạn $[0,1]$, $[2,3]$, $[4,8]$, $[5,7]$, $[9,10]$. Trung vị ở gốc là $4$. Gốc lưu $[4,8]$. Cây con trái có trung vị $2$ và giữ $[2,3]$, với $[0,1]$ ở dưới. Cây con phải có trung vị $9$ và giữ $[9,10]$, với $[5,7]$ ở dưới.
 
-4. Đệ quy xây cây cho nhóm Trái và Phải.
+| Truy vấn | Cách duyệt | Các đoạn giao |
+| --- | --- | --- |
+| $[1,2]$ | Ở gốc đi trái. Nút $m=2$ nằm trong truy vấn nên lấy $[2,3]$ rồi xét tiếp cả hai nhánh. | $[2,3]$, $[0,1]$ |
+| $[7,9]$ | Ở gốc lấy $[4,8]$ từ $S_2$ rồi đi phải. Nút $m=9$ nằm trong truy vấn, nhánh trái của nó còn $[5,7]$. | $[4,8]$, $[9,10]$, $[5,7]$ |
+| $[3,5]$ | Ở gốc lấy $[4,8]$ rồi xét cả hai nhánh. Hai đoạn còn lại chạm truy vấn tại $3$ và $5$. | $[4,8]$, $[2,3]$, $[5,7]$ |
 
-### Cấu trúc cây
+## 4. Độ phức tạp
 
-```mermaid
-graph TD
-    A["Median m = 5\nS1: đoạn tăng theo l\nS2: đoạn giảm theo r"] --> B["Nhóm trái: r < 5"]
-    A --> C["Nhóm phải: l > 5"]
-    B --> D["Đệ quy..."]
-    C --> E["Đệ quy..."]
-```
+Mỗi đoạn nằm tại đúng một nút, nên cây dùng $O(N)$ bộ nhớ. Việc phân nhóm mất $O(N)$ trên mỗi tầng nếu chọn trung vị trong thời gian tuyến tính hoặc giữ sẵn thứ tự đầu trái. Tổng thời gian sắp xếp các danh sách tại các nút là $O(N\log N)$. Bản C++ dùng `nth_element`, có thời gian tuyến tính trung bình cho mỗi lần chọn trung vị. Bản Python sắp xếp đầu trái một lần rồi giữ thứ tự khi chia nhóm.
 
-### Truy vấn: Tìm đoạn giao với $[a, b]$
-
-| Trường hợp | Điều kiện | Kết quả |
-|------------|-----------|---------|
-| $b < m$ | Đoạn truy vấn nằm trái | Tìm trong S1: đoạn nào $l_i \le b$ |
-| $a > m$ | Đoạn truy vấn nằm phải | Tìm trong S2: đoạn nào $r_i \ge a$ |
-| $a \le m \le b$ | Chứa median | Tất cả đoạn trong S1 và S2 đều giao |
-
----
-
-## 3. Phân tích tính đúng đắn
-
-### Tại sao S1 và S2 tối ưu?
-
-**S1** (tăng theo $l_i$): Khi $b < m$, đoạn truy vấn $[a, b]$ chỉ giao với đoạn có $l_i \le b$ (vì $r_i \ge m > b$ không cần xét). Do S1 tăng dần, chỉ cần lấy prefix có $l_i \le b$ $\Rightarrow$ binary search.
-
-**S2** (giảm theo $r_i$): Khi $a > m$, chỉ cần đoạn có $r_i \ge a$. Do S2 giảm dần, binary search.
-
----
-
-## 4. Đánh giá độ phức tạp
-
-| Thao tác | Thời gian | Không gian |
-|----------|-----------|------------|
-| Xây cây | $O(N \log N)$ | $O(N \log N)$ |
-| Truy vấn 1 đoạn | $O(\log N + k)$ | $O(1)$ |
-
-$k$ = số đoạn giao được tìm thấy. Lưu ý rằng ở mỗi nút ta chỉ duyệt các đoạn thực sự giao ($l_i \le b$ hoặc $r_i \ge a$) và dùng binary search (hoặc quét từ đầu mảng đã sắp xếp và dừng ngay khi không thỏa mãn) — tổng số phần tử duyệt qua trên các nút đúng bằng $k$, nên tổng thời gian truy vấn là $O(\log N + k)$ (với đếm số lượng giao điểm không cần liệt kê thì chỉ mất $O(\log N)$ nhờ `upper_bound` / `bisect`).
-
----
+Với truy vấn trả về $k$ đoạn, mỗi nút có $m\in[a,b]$ trả về ít nhất một đoạn. Các nút có $m$ nằm ngoài truy vấn chỉ nằm trên hai đường tìm biên, tổng cộng $O(\log N)$ nút. Ở mỗi nút, quét danh sách dừng ngay sau phần tử cuối cùng thỏa điều kiện. Vì vậy toàn bộ truy vấn tốn $O(\log N+k)$ thời gian, $O(\log N)$ bộ nhớ ngăn xếp và $O(k)$ để lưu kết quả.
 
 ## Code minh họa
 
@@ -140,16 +109,16 @@ $k$ = số đoạn giao được tìm thấy. Lưu ý rằng ở mỗi nút ta c
             const Node& node = nodes[id];
 
             if (b < node.median) {
-                // Tìm tất cả đoạn trong S1 có l_i <= b bằng upper_bound
-                auto endIt = upper_bound(node.S1.begin(), node.S1.end(), b,
-                    [](int val, const pair<int,int>& seg) { return val < seg.first; });
-                result.insert(result.end(), node.S1.begin(), endIt);
+                for (const auto& seg : node.S1) {
+                    if (seg.first > b) break;
+                    result.push_back(seg);
+                }
                 query(node.left, a, b, result);
             } else if (a > node.median) {
-                // Tìm tất cả đoạn trong S2 có r_i >= a (S2 giảm dần theo r)
-                auto endIt = upper_bound(node.S2.begin(), node.S2.end(), a,
-                    [](int val, const pair<int,int>& seg) { return val > seg.second; });
-                result.insert(result.end(), node.S2.begin(), endIt);
+                for (const auto& seg : node.S2) {
+                    if (seg.second < a) break;
+                    result.push_back(seg);
+                }
                 query(node.right, a, b, result);
             } else {
                 // [a, b] chứa median → tất cả đoạn ở nút này đều giao
@@ -187,19 +156,17 @@ $k$ = số đoạn giao được tìm thấy. Lưu ý rằng ở mỗi nút ta c
 === "Python"
 
     ```python
-    from bisect import bisect_right
     import sys
     input = sys.stdin.readline
 
     class IntervalTree:
         def __init__(self, intervals):
-            self.root = self._build(intervals)
+            self.root = self._build(sorted(intervals))
 
         def _build(self, intervals):
             if not intervals:
                 return None
-            lvals = sorted(l for l, r in intervals)
-            median = lvals[len(lvals) // 2]
+            median = intervals[len(intervals) // 2][0]
 
             left_set, right_set, mid_set = [], [], []
             for l, r in intervals:
@@ -210,14 +177,11 @@ $k$ = số đoạn giao được tìm thấy. Lưu ý rằng ở mỗi nút ta c
                 else:
                     mid_set.append((l, r))
 
-            s1 = sorted(mid_set)
             s2 = sorted(mid_set, key=lambda x: -x[1])
             return {
                 'median': median,
-                'S1': s1,
-                'S1_l': [seg[0] for seg in s1],
+                'S1': mid_set,
                 'S2': s2,
-                'S2_neg_r': [-seg[1] for seg in s2],
                 'left': self._build(left_set),
                 'right': self._build(right_set)
             }
@@ -232,12 +196,16 @@ $k$ = số đoạn giao được tìm thấy. Lưu ý rằng ở mỗi nút ta c
                 return
             m = node['median']
             if b < m:
-                cnt = bisect_right(node['S1_l'], b)
-                result.extend(node['S1'][:cnt])
+                for seg in node['S1']:
+                    if seg[0] > b:
+                        break
+                    result.append(seg)
                 self._query(node['left'], a, b, result)
             elif a > m:
-                cnt = bisect_right(node['S2_neg_r'], -a)
-                result.extend(node['S2'][:cnt])
+                for seg in node['S2']:
+                    if seg[1] < a:
+                        break
+                    result.append(seg)
                 self._query(node['right'], a, b, result)
             else:
                 result.extend(node['S1'])
@@ -268,20 +236,9 @@ $k$ = số đoạn giao được tìm thấy. Lưu ý rằng ở mỗi nút ta c
 | Truy vấn chính | Tổng / Min / Max trên $[L, R]$ | Liệt kê / Đếm các đoạn giao $[a, b]$ |
 | Bộ nhớ | $O(4N)$ | $O(N \log N)$ |
 
-### Chọn median chỉ theo $l_i$ khi có nhiều đoạn chung đầu mút
+### Đầu mút trùng nhau
 
-```cpp
-// RỦI RO: Nếu mọi đoạn đều bắt đầu tại l = 0, chọn median theo l_i khiến cây bị suy biến.
-// TỐT HƠN: Lấy trung vị trên hợp 2N đầu mút {l_i, r_i} (hoặc rời rạc hóa tọa độ + Segment Tree).
-```
-
-### Đọc nhầm thứ tự tìm kiếm nhị phân trên `S2`
-
-```cpp
-// SAI: S2 sắp xếp r giảm dần nhưng lại dùng lower_bound thông thường
-// ĐÚNG: Dùng comparator custom hoặc lưu -r để tận dụng lower_bound / upper_bound chuẩn
-// (Xem chi tiết cách dùng upper_bound với lambda giảm dần ở mục query C++ phía trên)
-```
+Nếu mọi đoạn đều có cùng đầu trái $m$, tất cả sẽ nằm ngay tại gốc. Khi truy vấn có $b=m$ hoặc $a=m$, vẫn phải tính những đoạn chạm tại $m$. Trong hai vòng quét, chỉ dừng khi `seg.first > b` hoặc `seg.second < a`.
 
 ---
 

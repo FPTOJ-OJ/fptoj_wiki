@@ -7,7 +7,7 @@
 
 ## 1. Bản chất vấn đề
 
-### Bài toán: Truy vấn phần tử lớn thứ $k$ trong đoạn
+### Bài toán: Tìm phần tử nhỏ thứ $k$ trong đoạn
 
 Cho mảng $A$ gồm $N$ phần tử. Thực hiện $Q$ truy vấn:
 
@@ -24,14 +24,14 @@ Cho mảng $A$ gồm $N$ phần tử. Thực hiện $Q$ truy vấn:
 
 ## 2. Tư duy cốt lõi
 
-### Ý tưởng: Phân hoạch theo bit
+### Ý tưởng: Chia theo miền giá trị
 
 Wavelet Tree là cây nhị phân mà mỗi nút quản lý 1 khoảng giá trị $[lo, hi]$:
 
 - **Nút lá:** $lo = hi$ (chỉ 1 giá trị).
 - **Nút trong:** Chia $[lo, hi]$ thành $[lo, mid]$ (con trái) và $[mid+1, hi]$ (con phải).
 
-Mỗi nút lưu mảng `B` — đếm số phần tử thuộc con trái.
+Khi chia dãy của một nút sang hai con, giữ nguyên thứ tự tương đối ở mỗi bên. Mỗi nút lưu mảng đếm tiền tố `B` để đổi chỉ số sang dãy của nút con.
 
 ### Cấu trúc cây
 
@@ -149,40 +149,32 @@ fig.suptitle('Wavelet Tree: Cách các giá trị được phân hoạch tại m
 plt.tight_layout()
 ```
 
-### Trace: Tìm phần tử nhỏ thứ 3 trong $[1, 8]$ (toàn mảng, 1-indexed)
+### Đổi chỉ số khi đi xuống cây
 
-Mảng: $[4, 2, 7, 1, 5, 3, 8, 6]$, $k = 3$. Đáp án đúng: mảng sắp xếp $[1,2,3,4,5,6,7,8]$ → số thứ 3 là **3**.
+Xét chỉ số từ $1$ trong dãy của mỗi nút. $B[i]$ đếm số phần tử đi trái trong $i$ vị trí đầu, nên $B[0]=0$. Các phần tử của $[l,r]$ đi trái vẫn liền nhau trong dãy con nhờ phép chia giữ thứ tự.
 
-| Bước | Nút | $B$ | Số phần tử đi trái | So sánh | Hành động |
-|------|-----|-----|-------------------|---------|-----------|
-| 1 | Gốc $[1,8]$ | $[0,1,2,2,3,3,4,4,4]$ | $B[8]-B[0] = 4$ | $k=3 \le 4$ | Sang trái, giữ $k=3$ |
-| 2 | Con trái $[1,4]$ | $[0,0,1,2,2]$ | $B[4]-B[0] = 2$ | $k=3 > 2$ | Sang phải, $k=3-2=1$ |
-| 3 | Con phải $[3,4]$ | $[0,0,1]$ | $B[2]-B[0] = 1$ | $k=1 \le 1$ | Sang trái, giữ $k=1$ |
-| 4 | Lá $[3,3]$ | — | — | — | Kết quả: **3** ✓ |
+- Con trái có $c=B[r]-B[l-1]$ phần tử thuộc truy vấn. Nếu $k\le c$, đi trái với đoạn $[B[l-1]+1,B[r]]$ và giữ nguyên $k$.
+- Nếu $k>c$, đi phải với đoạn $[l-B[l-1],r-B[r]]$ và tìm hạng $k-c$. Trong $i$ vị trí đầu có đúng $i-B[i]$ phần tử đi phải.
 
----
+### Chạy tay trên một đoạn có số trùng
 
-## 3. Phân tích tính đúng đắn
+Dùng dãy $[4,2,7,1,5,3,3,8]$. Tìm số nhỏ thứ $3$ trong đoạn $[3,7]$. Đoạn này là $[7,1,5,3,3]$, nên khi sắp tăng ta có $[1,3,3,5,7]$.
 
-### Mảng $B$ đếm gì?
+| Miền giá trị | Dãy tại nút | Đoạn và hạng hiện tại | Đếm và chuyển |
+| --- | --- | --- | --- |
+| $[1,8]$ | $[4,2,7,1,5,3,3,8]$ | $[3,7]$, $k=3$ | Đi trái vì $B[7]-B[2]=5-2=3$. Đoạn mới là $[3,5]$. |
+| $[1,4]$ | $[4,2,1,3,3]$ | $[3,5]$, $k=3$ | Chỉ một phần tử đi trái vì $B[5]-B[2]=2-1=1$. Đi phải với đoạn $[2,3]$ và $k=2$. |
+| $[3,4]$ | $[4,3,3]$ | $[2,3]$, $k=2$ | Cả hai phần tử đi trái, xuống lá giá trị $3$. |
 
-$B[i]$ = số phần tử từ $A[0]$ đến $A[i]$ thuộc **con trái** (có giá trị $\le mid$).
-
-Khi query trên đoạn $[l, r]$:
-
-- Số phần tử thuộc con trái trong $[l, r]$: `B[r] - B[l-1]`
-- Nếu $k \le$ số trái → đệ quy sang trái.
-- Nếu $k >$ số trái → đệ quy sang phải, $k' = k - \text{trái}$.
-
----
+Hai bản sao của $3$ chiếm hai vị trí, nên chúng được tính là hai hạng riêng.
 
 ## 4. Đánh giá độ phức tạp
 
 | Thao tác | Thời gian | Không gian |
 |----------|-----------|------------|
 | Xây cây | $O(N \log \sigma)$ | $O(N \log \sigma)$ |
-| $k$-th smallest | $O(\log \sigma)$ | $O(1)$ |
-| Count less than or equal $x$ | $O(\log \sigma)$ | $O(1)$ |
+| Tìm phần tử nhỏ thứ $k$ | $O(1+\log \sigma)$ | $O(1+\log \sigma)$ ngăn xếp |
+| Đếm phần tử không vượt quá $x$ | $O(1+\log \sigma)$ | $O(1+\log \sigma)$ ngăn xếp |
 
 *(Với $\sigma = \max(A) - \min(A) + 1$; sau khi nén tọa độ thì $\sigma \le N$, nên độ phức tạp trở thành $O(N \log N)$ và $O(\log N)$.)*
 
@@ -345,7 +337,7 @@ wt.kth(l + 1, r + 1, k);
 - **Dùng `partition` thay vì `stable_partition`:** xáo trộn thứ tự tương đối → ánh xạ `lb/rb` sai, query ra rác. Bắt buộc `stable_partition`.
 - **Miền giá trị `[lo, hi]` quá rộng** (vd `int` đầy đủ $2^{31}$): cây sâu 31 tầng, mỗi tầng $O(N)$ bộ nhớ → MLE/chậm. Luôn **nén giá trị** (discretization) trước khi dựng cây.
 - **Nhầm `B` 0-indexed:** `B` có $n+1$ phần tử, `B[0] = 0`. Công thức `inLeft = B[r] - B[l-1]` chỉ đúng với query 1-indexed.
-- **Tĩnh (static):** Wavelet Tree không hỗ trợ update điểm — cần update thì dùng BIT/fenwick cây hoặc persistent segment tree.
+- **Cập nhật giá trị:** Các mảng tiền tố trong bài được dựng cho dãy cố định. Nếu đề thay đổi giá trị xen kẽ với truy vấn hạng, cần một cấu trúc hỗ trợ cập nhật phân bố giá trị theo vị trí.
 
 ## 6. Bài tập luyện tập
 

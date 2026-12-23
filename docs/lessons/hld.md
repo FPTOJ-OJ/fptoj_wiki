@@ -407,6 +407,79 @@ Mỗi bước nhảy qua một light edge, tối đa $O(\log N)$ bước.
         st.update(1, 0, n - 1, pos_arr[u], val)  # Bước 4h: đổi giá trị tại pos[u]
     ```
 
+### Chạy tay từ cây sang các đoạn trên mảng
+
+Cho cây sau với giá trị tại mỗi đỉnh:
+
+```mermaid
+graph TD
+    T1["1 (val=5)"] --> T2["2 (val=2)"]
+    T1 --> T3["3 (val=7)"]
+    T2 --> T4["4 (val=2)"]
+    T2 --> T5["5 (val=1)"]
+    T3 --> T6["6 (val=3)"]
+```
+
+### Trace bước 1: DFS tính $sz$ và $heavy$
+
+DFS từ đỉnh 1, tính toán đệ quy từ lá lên:
+
+| $u$ | $sz[u]$ | $heavy[u]$ | $depth[u]$ | $parent[u]$ |
+|-----|----------|------------|------------|-------------|
+| 4   | 1        | -1         | 2          | 2           |
+| 5   | 1        | -1         | 2          | 2           |
+| 2   | 3        | 4          | 1          | 1           |
+| 6   | 1        | -1         | 2          | 3           |
+| 3   | 2        | 6          | 1          | 1           |
+| 1   | 6        | 2          | 0          | -1          |
+
+Đỉnh 2 được chọn làm heavy child của 1 vì $sz[2] = 3 > sz[3] = 2$.
+
+### Trace bước 2: Decompose - Gán DFS Order
+
+Thứ tự gán $pos$: ưu tiên heavy child trước.
+
+| Bước | Gọi             | $head$ | $pos$ | $arr$ |
+|------|-----------------|--------|-------|-------|
+| 1    | decompose(1, 1) | 1      | 0     | 5     |
+| 2    | decompose(2, 1) | 1      | 1     | 2     |
+| 3    | decompose(4, 1) | 1      | 2     | 2     |
+| 4    | decompose(5, 5) | 5      | 3     | 1     |
+| 5    | decompose(3, 3) | 3      | 4     | 7     |
+| 6    | decompose(6, 3) | 3      | 5     | 3     |
+
+Kết quả:
+
+| $u$ | $head[u]$ | $pos[u]$ | Chain   |
+|-----|-----------|----------|---------|
+| 1   | 1         | 0        | 1-2-4   |
+| 2   | 1         | 1        | 1-2-4   |
+| 4   | 1         | 2        | 1-2-4   |
+| 5   | 5         | 3        | 5       |
+| 3   | 3         | 4        | 3-6     |
+| 6   | 3         | 5        | 3-6     |
+
+Mảng $arr[] = [5, 2, 2, 1, 7, 3]$.
+
+### Trace bước 3: Truy vấn QUERY(4, 6)
+
+Tìm tổng trên đường đi $4 \to 2 \to 1 \to 3 \to 6$. Kỳ vọng: $2 + 2 + 5 + 7 + 3 = 19$.
+
+**Vòng lặp 1:** $head[4] = 1$, $head[6] = 3$, khác nhau.
+
+- $depth[head[4]] = 0 < depth[head[6]] = 1$, nên nhảy chain của đỉnh 6.
+- $query(pos[head[6]], pos[6]) = query(4, 5) = arr[4] + arr[5] = 7 + 3 = 10$.
+- $v = parent[head[6]] = parent[3] = 1$.
+- $res = 10$.
+
+**Vòng lặp 2:** $head[4] = 1$, $head[1] = 1$, giống nhau.
+
+- $depth[4] = 2 > depth[1] = 0$, swap: $u = 1, v = 4$.
+- $query(pos[1], pos[4]) = query(0, 2) = arr[0] + arr[1] + arr[2] = 5 + 2 + 2 = 9$.
+- $res = 10 + 9 = 19$.
+
+Hai đoạn lấy từ mảng là $[4,5]$ cho chuỗi $3\to6$ và $[0,2]$ cho chuỗi $1\to2\to4$. Vị trí $3$ thuộc đỉnh $5$, nằm giữa hai đoạn trên mảng nhưng không nằm trên đường đi.
+
 ### Code đầy đủ (Full Solution)
 
 === "C++"
@@ -664,79 +737,6 @@ Mỗi bước nhảy qua một light edge, tối đa $O(\log N)$ bước.
 
 ## Phân tích tính đúng đắn
 
-### Bước chạy chi tiết (Trace)
-
-Cho cây sau với giá trị tại mỗi đỉnh:
-
-```mermaid
-graph TD
-    T1["1 (val=5)"] --> T2["2 (val=2)"]
-    T1 --> T3["3 (val=7)"]
-    T2 --> T4["4 (val=2)"]
-    T2 --> T5["5 (val=1)"]
-    T3 --> T6["6 (val=3)"]
-```
-
-### Trace bước 1: DFS tính $sz$ và $heavy$
-
-DFS từ đỉnh 1, tính toán đệ quy từ lá lên:
-
-| $u$ | $sz[u]$ | $heavy[u]$ | $depth[u]$ | $parent[u]$ |
-|-----|----------|------------|------------|-------------|
-| 4   | 1        | -1         | 2          | 2           |
-| 5   | 1        | -1         | 2          | 2           |
-| 2   | 3        | 4          | 1          | 1           |
-| 6   | 1        | -1         | 2          | 3           |
-| 3   | 2        | 6          | 1          | 1           |
-| 1   | 6        | 2          | 0          | -1          |
-
-Đỉnh 2 được chọn làm heavy child của 1 vì $sz[2] = 3 > sz[3] = 2$.
-
-### Trace bước 2: Decompose - Gán DFS Order
-
-Thứ tự gán $pos$: ưu tiên heavy child trước.
-
-| Bước | Gọi             | $head$ | $pos$ | $arr$ |
-|------|-----------------|--------|-------|-------|
-| 1    | decompose(1, 1) | 1      | 0     | 5     |
-| 2    | decompose(2, 1) | 1      | 1     | 2     |
-| 3    | decompose(4, 1) | 1      | 2     | 2     |
-| 4    | decompose(5, 5) | 5      | 3     | 1     |
-| 5    | decompose(3, 3) | 3      | 4     | 7     |
-| 6    | decompose(6, 3) | 3      | 5     | 3     |
-
-Kết quả:
-
-| $u$ | $head[u]$ | $pos[u]$ | Chain   |
-|-----|-----------|----------|---------|
-| 1   | 1         | 0        | 1-2-4   |
-| 2   | 1         | 1        | 1-2-4   |
-| 4   | 1         | 2        | 1-2-4   |
-| 5   | 5         | 3        | 5       |
-| 3   | 3         | 4        | 3-6     |
-| 6   | 3         | 5        | 3-6     |
-
-Mảng $arr[] = [5, 2, 2, 1, 7, 3]$.
-
-### Trace bước 3: Truy vấn QUERY(4, 6)
-
-Tìm tổng trên đường đi $4 \to 2 \to 1 \to 3 \to 6$. Kỳ vọng: $2 + 2 + 5 + 7 + 3 = 19$.
-
-**Vòng lặp 1:** $head[4] = 1$, $head[6] = 3$, khác nhau.
-
-- $depth[head[4]] = 0 < depth[head[6]] = 1$, nên nhảy chain của đỉnh 6.
-- $query(pos[head[6]], pos[6]) = query(4, 5) = arr[4] + arr[5] = 7 + 3 = 10$.
-- $v = parent[head[6]] = parent[3] = 1$.
-- $res = 10$.
-
-**Vòng lặp 2:** $head[4] = 1$, $head[1] = 1$, giống nhau.
-
-- $depth[4] = 2 > depth[1] = 0$, swap: $u = 1, v = 4$.
-- $query(pos[1], pos[4]) = query(0, 2) = arr[0] + arr[1] + arr[2] = 5 + 2 + 2 = 9$.
-- $res = 10 + 9 = 19$.
-
-Kết quả: $19 = (5 + 2 + 2) + (7 + 3) = 9 + 10$. Đúng!
-
 ### Tại sao HLD luôn đúng?
 
 **Tính chất 1: Mỗi heavy path là đoạn liên tục.**
@@ -745,7 +745,7 @@ Hàm `decompose` luôn thăm heavy child ngay sau đỉnh hiện tại (cùng gi
 
 **Tính chất 2: Đường đi bất kỳ gồm $O(\log N)$ đoạn liên tục.**
 
-Đường đi từ $u$ đến $v$ đi qua LCA. Trên mỗi nửa đường (từ $u$ lên LCA, từ $v$ lên LCA), mỗi lần nhảy qua light edge, kích thước cây con giảm ít nhất một nửa. Số light edges tối đa là $\log N$, nên số đoạn liên tục tối đa là $2 \log N = O(\log N)$.
+Đường đi từ $u$ đến $v$ đi qua LCA. Trên mỗi nửa đường (từ $u$ lên LCA, từ $v$ lên LCA), số cạnh nhẹ bị chặn bởi $\log_2 N$: xét theo hướng từ LCA xuống, mỗi lần đi qua cạnh nhẹ kích thước cây con còn nhiều nhất một nửa. Toàn bộ đường đi vì vậy tách thành $O(1+\log N)$ đoạn liên tục.
 
 **Tính chất 3: Subtree là đoạn liên tục.**
 

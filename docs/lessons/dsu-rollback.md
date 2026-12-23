@@ -1,4 +1,9 @@
-# Bài 18: DSU Rollback - Gộp Tập Hợp Có Hoàn Tác
+---
+title: 'DSU Rollback: Hoàn tác gộp tập hợp'
+description: 'Cài DSU Rollback bằng stack và union by size, rồi kết hợp với Segment Tree theo thời gian để trả lời truy vấn liên thông khi thêm, xóa cạnh.'
+---
+
+# Bài 18: DSU Rollback và truy vấn liên thông động
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms - DSU with Rollback
@@ -8,6 +13,10 @@
 ## 1. Bản chất vấn đề
 
 ### Bài toán: Kiểm tra liên thông theo thời gian
+
+**DSU Rollback** mở rộng [DSU](dsu.md) bằng một stack lịch sử. Khi gộp hai tập, lưu cha và kích thước cũ cần khôi phục. Khi quay lui, lấy thay đổi mới nhất ra khỏi stack. Lưu độ dài stack trước khi vào một nhánh giúp khôi phục đúng trạng thái lúc rời nhánh đó.
+
+Chẳng hạn, sau `unite(1,2)` rồi `unite(2,3)`, hoàn tác một lần sẽ giữ $1$ và $2$ cùng tập nhưng tách $3$ ra. Để xử lý lệnh xóa một cạnh bất kỳ trong dãy truy vấn, bài dùng Segment Tree theo thời gian và hoàn tác các phép gộp trong thứ tự ngược lúc DFS quay lui.
 
 Cho $N$ đỉnh, thực hiện $Q$ truy vấn theo thời gian:
 

@@ -16,46 +16,24 @@
 
 ---
 
-## 1. Giới thiệu
+## 1. Nhận dạng truy hồi trước khi chọn kỹ thuật
 
-### Bài toán mở đầu: chia kẹo với chi phí bình phương
+Cho dãy $a_1,\ldots,a_N$. Ta cần chia dãy thành đúng $K$ nhóm liên tiếp sao cho tổng bình phương tổng từng nhóm nhỏ nhất. Gọi $S[i]$ là tổng tiền tố. Dòng $k$ của bảng DP tính từ dòng $k-1$:
 
-Cho dãy $a_1, \dots, a_N$ ($N \le 10^5$) và số $K$. Chia dãy thành đúng $K$ nhóm liên tiếp sao cho tổng **bình phương tổng mỗi nhóm** là nhỏ nhất. Công thức DP tự nhiên:
+$$
+dp[k][i]=\min_{j<i}\{dp[k-1][j]+(S[i]-S[j])^2\}.
+$$
 
-$$dp[k][i] = \min_{j < i} \{ dp[k-1][j] + (\text{prefix}[i] - \text{prefix}[j])^2 \}$$
+Duyệt mọi $j$ tốn $O(KN^2)$. Khai triển bình phương, phần phụ thuộc vào cả $i$ và $j$ là $-2S[j]S[i]$. Vì thế mỗi điểm cắt $j$ cho một đường thẳng có hệ số góc $-2S[j]$ và tung độ gốc $dp[k-1][j]+S[j]^2$. Tại $x=S[i]$, tìm đường thẳng nhỏ nhất rồi cộng $S[i]^2$. Nếu dãy có số âm, $S[i]$ có thể đổi chiều, nên phải kiểm tra thứ tự hệ số góc và truy vấn trước khi dùng CHT bằng deque.
 
-Độ phức tạp: $O(K \cdot N^2) = 10^{15}$ — TLE chắc chắn. Nhưng để ý: chi phí có dạng $(S[i]-S[j])^2 = S[i]^2 - 2S[i]S[j] + S[j]^2$, tức mỗi $j$ cho một **đường thẳng** $y = m_j x + b_j$ với $x = S[i]$. Thay vì duyệt $N$ ứng viên, ta truy vấn đường thẳng tốt nhất trong $O(\log N)$ — tổng $O(KN \log N)$, chạy ngon lành.
-
-Bài này tổng hợp các "mắt thần" nhìn ra cấu trúc ẩn trong công thức DP:
-
-$$dp[i] = \min_{j < i} \{ dp[j] + \text{cost}(j, i) \}$$
-
-Nếu thực hiện duyệt tuyến tính qua mọi giá trị $j$, ta mất thời gian $O(N)$ cho mỗi trạng thái, dẫn đến tổng độ phức tạp là $O(N^2)$. Tuy nhiên, nếu hàm chi phí $\text{cost}(j, i)$ sở hữu các **tính chất hình học hoặc toán học đặc biệt**, ta có thể áp dụng các kỹ thuật tối ưu hóa để hạ thấp đáng kể độ phức tạp thời gian.
-
-Dưới đây là bảng tổng hợp các phương pháp tối ưu hóa phổ biến:
-
-| Kỹ thuật tối ưu | Điều kiện áp dụng của hàm $\text{cost}$ | Độ phức tạp |
-| :--- | :--- | :--- |
-| **Knuth's Optimization** | Bất đẳng thức tứ giác (Quadrangle Inequality) + Tính đơn điệu trên đoạn | $O(N^3) \to O(N^2)$ |
-| **Divide & Conquer DP** | Bất đẳng thức tứ giác (áp dụng cho quy hoạch động phân hoạch) | $O(N^2 \cdot K) \to O(N \cdot K \log N)$ |
-| **Convex Hull Trick** | Có dạng tuyến tính $dp[j] \cdot x[i] + b[j]$ với hệ số góc đơn điệu | $O(N^2) \to O(N)$ hoặc $O(N \log N)$ |
-| **Li Chao Tree** | Có dạng tuyến tính, hệ số góc và truy vấn bất kỳ | $O(N^2) \to O(N \log C)$ |
-| **Alien's Trick** | Hàm chi phí lồi/lõm theo số đoạn $K$ | $O(N \cdot K) \to O(N \log V)$ |
-| **Slope Trick** | Hàm chi phí là hàm lồi phân đoạn tuyến tính (Piecewise Linear Convex) | $O(N^2) \to O(N \log N)$ |
-
-```mermaid
-graph TD
-    A["dp[i] = min/max dp[j] + cost(j,i)"] --> B{Cấu trúc cost?}
-    B -->|"Interval DP + Quadrangle"| C["Knuth's Optimization"]
-    B -->|"Partition DP + Quadrangle"| D["Divide & Conquer DP"]
-    B -->|"cost = m[j]*x[i] + b[j]"| E{"Thứ tự m(j)?"}
-    E -->|"Đơn điệu"| F["Convex Hull Trick"]
-    E -->|"Tùy ý"| G["Li Chao Tree"]
-    B -->|"Giới hạn số đoạn + Tính lồi"| H["Alien's Trick"]
-    B -->|"Hàm lồi phân đoạn"| I["Slope Trick"]
-```
-
----
+| Kỹ thuật | Ví dụ dùng được | Điều kiện dễ bỏ sót |
+| --- | --- | --- |
+| Knuth | Gộp các đống đá có trọng lượng không âm với chi phí bằng tổng đoạn. | Truy hồi tách thành hai đoạn con và hàm chi phí thỏa cả bất đẳng thức tứ giác lẫn tính đơn điệu theo bao hàm đoạn. |
+| Chia để trị | Chia dãy số không âm thành $K$ nhóm với chi phí bình phương tổng. | Trên mỗi dòng DP, điểm cắt tối ưu phải không giảm. Chi phí có số âm có thể phá bất đẳng thức tứ giác, nên cần chứng minh tính đơn điệu bằng cách khác nếu vẫn muốn dùng. |
+| CHT bằng deque | Bài chia nhóm trên khi $S[i]$ không giảm, với cách cài đặt phù hợp chiều hệ số góc. | Cả hệ số góc thêm vào và giá trị truy vấn phải đi theo thứ tự mà deque yêu cầu. |
+| Li Chao Tree | Cùng phép khai triển thành đường thẳng khi $S[i]$ qua lại giữa các giá trị. | Chọn miền $x$ chứa mọi truy vấn. Nếu biết trước các tọa độ, có thể dựng cây trên tập tọa độ đó. |
+| Alien's Trick | Phân hoạch đúng $K$ đoạn nếu chi phí tốt nhất theo số đoạn lồi rời rạc. | Một nghiệm của bài có phụ phí có thể nhảy qua $K$ khi hòa. Phải chứng minh cách khôi phục giá trị đúng $K$. |
+| Slope Trick | Chỉnh dãy thành không giảm với chi phí tuyệt đối. | Trạng thái phải giữ được cấu trúc lồi tuyến tính từng đoạn. Một hàm có đoạn độ dốc giảm không còn thỏa điều kiện này. |
 
 ## 2. Knuth's Optimization
 
@@ -92,6 +70,7 @@ Tổng số bước lặp trên toàn bộ bảng DP khi áp dụng giới hạn
 **Vì sao tổng chỉ còn $O(N^2)$? (đếm bằng số, không cần tin mù):** Xét một đường chéo cố định (độ dài đoạn $len$ không đổi). Tổng số giá trị $k$ phải duyệt trên đường chéo này là $\sum_l (opt[l+1][r] - opt[l][r-1] + 1)$. Viết vài số hạng đầu ($l, l+1, l+2, \dots$): các $opt$ trung gian **triệt tiêu lẫn nhau** (telescoping) — tổng còn lại $\le (opt_{cuối} - opt_{đầu}) + (\text{số trạng thái}) \le 2N$. Mỗi đường chéo $O(N)$, có $N$ đường chéo → $O(N^2)$. Ví dụ $N = 400$: naive $400^3 = 6.4\times 10^7$ phép tính biên (có thể TLE), Knuth $\approx 400^2 = 1.6\times 10^5$ (chạy tức thì).
 
 ### 2.2 Chứng minh trực giác
+
 - Khi ta cố định điểm đầu $l$ và mở rộng điểm cuối từ $r-1$ sang $r$, điểm chia tối ưu $opt[l][r]$ sẽ không dịch chuyển sang bên trái.
 - Khi ta cố định điểm cuối $r$ và dịch chuyển điểm đầu từ $l$ sang $l+1$, điểm chia tối ưu $opt[l][r]$ sẽ không dịch chuyển sang bên trái.
 
@@ -660,8 +639,7 @@ Alien's Trick (hay tối ưu hóa Lambda) được áp dụng khi cần giải q
 Gọi $f(k)$ là giá trị tối ưu của bài toán khi có ràng buộc chọn đúng $k$ thành phần.
 
 #### Ràng buộc toán học:
-Hàm số $f(k)$ phải có tính chất **lồi** (hoặc lõm) theo biến $k$. 
-Một cách trực quan, sự chênh lệch chi phí khi tăng số lượng thành phần từ $k \to k+1$ nhỏ hơn khi tăng từ $k-1 \to k$.
+Với bài toán tìm min, ta cần $f(k)$ lồi rời rạc để khôi phục nghiệm đúng $K$ bằng phụ phí. Nghĩa là hiệu $f(k+1)-f(k)$ không giảm theo $k$. Với bài toán tìm max, xét điều kiện tương ứng sau khi đổi dấu hàm mục tiêu.
 
 #### Ý tưởng kỹ thuật:
 Ta gỡ bỏ ràng buộc "chọn đúng $K$ thành phần" bằng cách thêm một hình phạt (penalty) có giá trị $\lambda$ cho mỗi thành phần được chọn. 
@@ -672,7 +650,11 @@ $$dp_{\lambda}[i] = \min_{j < i} \{ dp_{\lambda}[j] + \text{cost}(j+1, i) + \lam
 - Nếu hình phạt $\lambda$ rất lớn, ta sẽ chọn rất ít thành phần để giảm thiểu chi phí phạt.
 - Nếu hình phạt $\lambda$ rất nhỏ (thậm chí âm), ta sẽ chọn rất nhiều thành phần để thu được lợi ích.
 
-Vì hàm $f(k)$ lồi, số lượng thành phần tối ưu được chọn là một hàm đơn điệu giảm theo $\lambda$. Ta có thể **tìm kiếm nhị phân giá trị $\lambda$** phù hợp sao cho quy hoạch động không ràng buộc chọn đúng $K$ thành phần.
+Số đoạn tối ưu không tăng theo $\lambda$ nếu dùng một quy tắc nhất quán khi có nhiều nghiệm cùng giá trị. Tính chất này cho phép tìm ngưỡng phụ phí bằng tìm kiếm nhị phân. Tính lồi rời rạc còn bảo đảm có một phụ phí tại đó $K$ là một số đoạn tối ưu, dù quy tắc xử lý hòa có thể trả về số đoạn khác. Ở phụ phí đó, lấy giá trị tối ưu đã cộng phí rồi trừ $K\lambda$ để thu được $f(K)$.
+
+Chẳng hạn, chia dãy `[1,1,1,1]` với chi phí bình phương tổng. Với $k=1,2,3,4$, các chi phí lần lượt là $16,8,6,4$. Khi $\lambda=2$, ba phương án dùng $2$, $3$ hoặc $4$ đoạn cùng có chi phí đã cộng phí bằng $12$. Nếu cần đúng $3$ đoạn, ta vẫn thu được $12-3\cdot2=6$ dù code chọn $2$ đoạn khi hòa.
+
+Code minh họa duyệt các điểm cắt trong $O(N^2)$ cho mỗi lần thử phụ phí. Khi áp dụng, cần chọn khoảng tìm kiếm đủ chứa ngưỡng và kiểm tra kiểu số phù hợp với chi phí.
 
 === "C++"
 

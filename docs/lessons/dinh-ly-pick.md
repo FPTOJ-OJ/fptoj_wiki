@@ -1,4 +1,9 @@
-# Bài 70: Định Lý Pick & Đếm Điểm Nguyên
+---
+title: 'Định lý Pick: Đếm điểm nguyên trong đa giác'
+description: 'Dùng định lý Pick để tính diện tích hoặc đếm điểm nguyên trong đa giác. Bài hướng dẫn tính số điểm trên biên bằng GCD và có ví dụ tam giác.'
+---
+
+# Bài 70: Định lý Pick và cách đếm điểm nguyên
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki
@@ -7,19 +12,13 @@
 
 ### 1.1 Phát biểu
 
-Cho đa giác **đơn** (không tự cắt, đỉnh tại các điểm nguyên — không nhất thiết lồi). Gọi:
+**Định lý Pick** liên hệ diện tích của một đa giác đơn có các đỉnh là điểm nguyên với số điểm nguyên trong lòng đa giác và trên biên. Đa giác có thể lõm, miễn là các cạnh không tự cắt. Gọi $I$ là số điểm ở trong, $B$ là số điểm trên biên và $S$ là diện tích.
 
-- $I$ = số điểm nguyên **nằm trong** đa giác
-- $B$ = số điểm nguyên **trên cạnh** đa giác
-- $S$ = diện tích đa giác
+$$
+S = I + \frac{B}{2} - 1.
+$$
 
-Thì:
-
-$$S = I + \frac{B}{2} - 1$$
-
-Hoặc đổi ra:
-
-$$I = S - \frac{B}{2} + 1$$
+Khi cần đếm điểm ở trong, tính $I=S-B/2+1$. Có thể tính $S$ bằng công thức dây giày và tính $B$ bằng cách cộng $\gcd(|\Delta x|,|\Delta y|)$ trên các cạnh. Cách cộng này đếm mỗi đỉnh đúng một lần.
 
 !!! note "Tại sao Định lý Pick luôn đúng? (Trực giác Euler)"
     Chia đa giác đơn bằng các đường chéo (cũng đi qua các đỉnh nguyên) thành các **tam giác sơ cấp** (primitive triangle — tức chỉ có đúng 3 đỉnh trên biên và $I = 0$ điểm bên trong). Theo công thức Euler $V - E + F = 2$ và tính chất cộng tính khi ghép hai đa giác chung cạnh (trừ 2 lần số điểm nội tại cạnh ghép chia 2, triệt tiêu vừa khít $-1$), mỗi tam giác sơ cấp đều có diện tích đúng $\frac{1}{2} = 0 + \frac{3}{2} - 1$. Cộng tất cả tam giác sơ cấp lại ra đúng $S = I + \frac{B}{2} - 1$.

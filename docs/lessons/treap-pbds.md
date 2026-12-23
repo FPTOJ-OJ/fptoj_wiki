@@ -27,15 +27,15 @@ Thư viện `<ext/pb_ds/assoc_container.hpp>` của GCC cung cấp cấu trúc c
 
 - `find_by_order(k)`: trả về iterator trỏ tới phần tử nhỏ thứ $k$ (**0-indexed**).
 - `order_of_key(x)`: trả về số phần tử **nhỏ hơn nghiêm ngặt** $x$.
-- Ngoài ra `gp_hash_table<Key, Value>` là bảng băm nhanh hơn `unordered_map` từ 2 đến 5 lần (nên dùng kèm custom hash `splitmix64` để tránh anti-hash test).
+- `gp_hash_table<Key, Value>` là bảng băm trong cùng thư viện. Thời gian chạy phụ thuộc vào dữ liệu và hàm băm, còn `ordered_set` cung cấp các phép truy vấn thứ tự.
 
-> **Lưu ý:** PBDS theo ngữ nghĩa `set` (không chứa phần tử trùng). Muốn dùng như `multiset`, hãy lưu cặp `pair<T, int>` với số thứ tự tăng dần duy nhất làm thành phần thứ hai (hoặc dùng `less_equal<T>`, nhưng cẩn thận `lower_bound`/`upper_bound` bị đảo nghĩa và `erase` không dùng trực tiếp được).
+> **Lưu ý:** PBDS theo ngữ nghĩa `set` (không chứa phần tử trùng). Muốn dùng như `multiset`, hãy lưu cặp `pair<T, int>` với số thứ tự tăng dần duy nhất làm thành phần thứ hai.
 
 ### Phần B: Treap (Cây + Heap ngẫu nhiên)
 
 Mỗi nút trong Treap mang **hai giá trị**:
 
-- **`key`** (hoặc vị trí ngầm định trong *Implicit Treap*): tuân theo tính chất **Binary Search Tree (BST)** ($\text{trái} < \text{nút} < \text{phải}$).
+- **Khóa** quyết định thứ tự duyệt giữa trong Treap thường. Trong Implicit Treap, thứ tự duyệt giữa chính là thứ tự của dãy, nên vị trí được suy ra từ kích thước cây con mà không cần lưu khóa vị trí.
 - **`prio`** (độ ưu tiên sinh ngẫu nhiên): tuân theo tính chất **Max-Heap** ($\text{prio}[\text{cha}] \ge \text{prio}[\text{con}]$).
 
 Nhờ `prio` ngẫu nhiên, chiều cao kỳ vọng của cây luôn là **$O(\log N)$**. Toàn bộ thao tác trên Treap chỉ dựa vào **2 hàm cơ bản**:
@@ -43,14 +43,20 @@ Nhờ `prio` ngẫu nhiên, chiều cao kỳ vọng của cây luôn là **$O(\l
 1. **`split(t, key, l, r)`:** Tách cây `t` thành cây `l` (chứa phần tử $\le key$, hoặc $k$ phần tử đầu tiên trong Implicit Treap) và cây `r` (phần còn lại).
 2. **`merge(t, l, r)`:** Ghép hai cây `l` và `r` (với mọi khóa ở `l` nhỏ hơn ở `r`) thành một cây `t` duy nhất, nút nào có `prio` lớn hơn sẽ làm gốc.
 
-### Minh họa cắt & đảo đoạn trên Implicit Treap
+### Đảo đoạn rồi hỏi tổng trên dãy mới
 
-Giả sử dãy có độ dài $N$, muốn đảo ngược đoạn $[l, r]$:
+Xét dãy `[8, 3, 5, 2, 7]`, đánh số từ $1$. Cần đảo đoạn $[2,4]$. Với Implicit Treap, `split(t,k)` lấy đúng $k$ phần tử đầu, còn `merge(A,B)` nối dãy `A` rồi đến dãy `B`. Các giá trị trong `A` và `B` có thể lớn nhỏ tùy ý.
 
-1. Tách $l-1$ phần tử đầu $\to$ cây `A`, phần còn lại $\to$ cây `BC`.
-2. Tách $r - l + 1$ phần tử đầu của `BC` $\to$ cây `B` (chính là đoạn $[l, r]$), phần còn lại $\to$ cây `C`.
-3. Gắn cờ lazy `rev ^= 1` lên gốc cây `B`.
-4. Ghép lại: `merge(A, B)` rồi `merge(..., C)`. Toàn bộ tốn $O(\log N)$!
+| Bước | Thao tác | Dãy con thu được |
+| --- | --- | --- |
+| 1 | Tách $2-1=1$ phần tử từ đầu dãy | `A=[8]`, `BC=[3,5,2,7]` |
+| 2 | Tách $4-2+1=3$ phần tử đầu của `BC` | `B=[3,5,2]`, `C=[7]` |
+| 3 | Đổi cờ `rev` ở gốc của `B` | Thứ tự cần đọc của `B` là `[2,5,3]` |
+| 4 | Ghép `A`, `B` và `C` | `[8,2,5,3,7]` |
+
+Để hỏi tổng trên $[1,3]$, tách tiếp ba phần tử đầu từ dãy mới. Đọc tổng đã lưu ở gốc của phần đó, $8+2+5=15$, rồi ghép các phần lại.
+
+Đảo cả cây con giữ nguyên kích thước và tổng. Khi `split` hoặc `merge` cần đi sâu qua nút có cờ `rev`, hàm `push` đổi chỗ hai con, đổi cờ của từng con rồi xóa cờ ở nút hiện tại. Hàm `pull` cập nhật lại kích thước và tổng sau khi thay đổi liên kết con.
 
 ---
 
@@ -116,6 +122,8 @@ int main() {
 
     ```cpp
     #include <bits/stdc++.h>
+    #include <chrono>
+    #include <random>
     using namespace std;
 
     mt19937 rng(chrono::steady_clock::now().time_since_epoch().count());
@@ -287,6 +295,25 @@ int main() {
             r.l = merge(l, r.l)
             pull(r)
             return r
+
+    def main():
+        n, q = map(int, input().split())
+        root = None
+        for value in map(int, input().split()):
+            root = merge(root, Node(value))
+
+        for _ in range(q):
+            operation, left, right = map(int, input().split())
+            prefix, tail = split(root, left - 1)
+            middle, suffix = split(tail, right - left + 1)
+            if operation == 1:
+                middle.rev = not middle.rev
+            else:
+                print(get_sum(middle))
+            root = merge(merge(prefix, middle), suffix)
+
+    if __name__ == "__main__":
+        main()
     ```
 
 ---

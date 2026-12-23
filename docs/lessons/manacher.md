@@ -1,11 +1,16 @@
-# Bài 47: Manacher - Tìm Palindrome Dài Nhất
+---
+title: 'Thuật toán Manacher: Tìm xâu đối xứng dài nhất'
+description: 'Tìm xâu con đối xứng dài nhất trong O(n) bằng thuật toán Manacher. Bài giải thích bán kính, tâm đối xứng và cách lấy kết quả với ví dụ abba.'
+---
+
+# Bài 47: Thuật toán Manacher tìm xâu đối xứng dài nhất
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Thuật toán Manacher
 
 ## Bản chất vấn đề
 
-Cho xâu $S$ độ dài $N$, tìm palindrome con liên tiếp dài nhất.
+**Thuật toán Manacher** tìm xâu con liên tiếp đối xứng dài nhất trong $O(N)$ thời gian. Nó dùng bán kính đã tính ở vị trí đối xứng để tránh so sánh lại những ký tự nằm trong biên phải đã biết. Ví dụ, với xâu `cabbad`, kết quả là `abba`.
 
 **Palindrome** là xâu đọc xuôi ngược đều giống nhau, ví dụ `aba`, `abba`, `racecar`.
 
@@ -16,7 +21,7 @@ Palindrome có hai loại:
 | Lẻ | `aba` | Ký tự `b` ở giữa |
 | Chẵn | `abba` | Khoảng giữa hai ký tự `b` |
 
-Nếu xử lý riêng hai loại, code sẽ phức tạp và dễ sai. Manacher giải quyết bài toán này trong $O(N)$ bằng cách chuyển tất cả thành palindrome lẻ.
+Cách cài đặt trong bài chèn một ký tự phân cách để dùng chung công thức cho cả hai loại tâm. Nếu cần đếm các xâu đối xứng phân biệt, xem bài [Palindrome Tree](palindrome-tree.md).
 
 So sánh các phương pháp:
 

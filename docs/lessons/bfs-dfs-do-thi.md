@@ -7,9 +7,18 @@
 
 ### Bản chất vấn đề
 
-Thành phố có $N$ ngã tư (đỉnh), $M$ con đường (cạnh) nối các ngã tư. Muốn đi từ đỉnh $A$ đến đỉnh $B$ — cần thuật toán tìm đường.
+Đồ thị $G=(V,E)$ gồm tập đỉnh $V$ và tập cạnh $E$. Với đồ thị vô hướng, mỗi cạnh cho phép đi theo cả hai chiều. Từ một đỉnh xuất phát, BFS và DFS đều tìm được các đỉnh có thể tới. Thứ tự thăm và đường đi mà chúng ghi nhận có thể khác nhau.
 
-**Đồ thị** là một cặp $G = (V, E)$ trong đó $V$ là tập đỉnh, $E$ là tập cạnh nối giữa các đỉnh.
+### So sánh ngay trên một đồ thị
+
+Xét các cạnh $(1,2)$, $(1,3)$, $(2,4)$, $(4,5)$ và $(3,5)$. Bắt đầu từ đỉnh $1$ và xét các đỉnh kề theo thứ tự tăng dần.
+
+| Thuật toán | Thứ tự thăm lần đầu | Đường đến $5$ theo mảng cha |
+| --- | --- | --- |
+| BFS | $1,2,3,4,5$ | $1\to3\to5$, dài $2$ cạnh |
+| DFS đệ quy | $1,2,4,5,3$ | $1\to2\to4\to5$, dài $3$ cạnh |
+
+BFS dùng hàng đợi. Sau khi xử lý $1$, hàng đợi chứa $2,3$. Đỉnh $2$ thêm $4$ vào cuối hàng đợi, nên $3$ được xử lý trước $4$ và phát hiện $5$ qua cạnh $(3,5)$. DFS đi sâu từ $2$ qua $4$ và gặp $5$ trước khi quay lại nhánh kề của $1$. Vì vậy BFS cho đường ít cạnh nhất, còn mảng cha do DFS tạo chỉ ghi một đường đã đi.
 
 ### Các loại đồ thị
 
@@ -835,7 +844,7 @@ BFS chỉ cho đường ngắn nhất trên đồ thị **không trọng số**.
 | Sắp xếp tô-pô | DFS |
 | Kiểm tra nhị phân | BFS / DFS |
 | Flood Fill | BFS / DFS |
-| Đồ thị có trọng số | Dijkstra (Bài 13) |
+| Đường đi ngắn nhất với trọng số không âm | [Dijkstra](mst-dijkstra-topo-sort.md) |
 
 ---
 
@@ -860,7 +869,7 @@ BFS chỉ cho đường ngắn nhất trên đồ thị **không trọng số**.
 
 ### 7.2 Bài tập thực hành trên FPTOJ
 
-Toàn bộ 30 bài tập BFS/DFS dưới đây được thiết kế riêng, từ cơ bản đến nâng cao:
+Nếu mới học, hãy làm Duyệt BFS Cơ Bản, Duyệt DFS Cơ Bản rồi Đường Đi Ngắn Nhất. Ba bài này lần lượt kiểm tra hàng đợi, thứ tự đi sâu và cách dựng đường đi bằng mảng cha.
 
 #### 🟢 Cơ bản (⭐, 10 điểm)
 
@@ -910,6 +919,10 @@ Toàn bộ 30 bài tập BFS/DFS dưới đây được thiết kế riêng, t�
 ---
 
 ## 8. Gợi ý giải các bài FPTOJ
+
+Các lời giải được thu gọn theo từng đề. Chọn mức [cơ bản](#loi-giai-bfs-dfs-co-ban), [trung bình](#loi-giai-bfs-dfs-trung-binh) hoặc [nâng cao](#loi-giai-bfs-dfs-nang-cao), rồi mở bài cần xem.
+
+<a id="loi-giai-bfs-dfs-co-ban"></a>
 
 ### 🟢 Cơ bản
 
@@ -1206,6 +1219,8 @@ Toàn bộ 30 bài tập BFS/DFS dưới đây được thiết kế riêng, t�
     }
     ```
 ---
+
+<a id="loi-giai-bfs-dfs-trung-binh"></a>
 
 ### 🟡 Trung bình
 
@@ -1889,6 +1904,8 @@ Toàn bộ 30 bài tập BFS/DFS dưới đây được thiết kế riêng, t�
     }
     ```
 ---
+
+<a id="loi-giai-bfs-dfs-nang-cao"></a>
 
 ### 🔴 Nâng cao
 

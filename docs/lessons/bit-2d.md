@@ -1,4 +1,9 @@
-# Bài 24: BIT 2D (Fenwick Tree 2D) - Truy Vấn Tổng Hình Chữ Nhật
+---
+title: 'BIT 2D (Fenwick Tree 2D): Tổng hình chữ nhật'
+description: 'Dùng BIT 2D để cập nhật một ô và tính tổng hình chữ nhật trên ma trận. Bài có ví dụ trên bảng 3×3 và cài đặt xây cây O(nm).'
+---
+
+# Bài 24: BIT 2D (Fenwick Tree 2D)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki - Fenwick Tree, CP-Algorithms
@@ -14,7 +19,7 @@ Cho ma trận $A$ kích thước $N \times M$, thực hiện $Q$ truy vấn:
 - **Update:** `update(x, y, val)` — Cộng $val$ vào $A[x][y]$.
 - **Query:** `query(x1, y1, x2, y2)` — Tính tổng các phần tử trong hình chữ nhật từ $(x1, y1)$ đến $(x2, y2)$.
 
-**Fenwick Tree 1D** giải quyết trên mảng 1D. Mở rộng lên 2D để xử lý ma trận.
+**BIT 2D** mở rộng [Fenwick Tree một chiều](fenwick-tree.md) sang ma trận. Hàm `query(x,y)` trả về tổng từ ô $(1,1)$ đến $(x,y)$. Để lấy tổng một hình chữ nhật bất kỳ, ta ghép bốn tổng tiền tố. Mỗi lần cập nhật hoặc truy vấn đi qua $O((1+\log N)(1+\log M))$ ô BIT.
 
 ### So sánh
 
@@ -24,7 +29,7 @@ Cho ma trận $A$ kích thước $N \times M$, thực hiện $Q$ truy vấn:
 | Prefix Sum 2D | $O(NM)$ (phải build lại) | $O(1)$ | $O(NM)$ |
 | **BIT 2D** | $O(\log N \cdot \log M)$ | $O(\log N \cdot \log M)$ | $O(NM)$ |
 
-Prefix Sum 2D không hỗ trợ update. BIT 2D hỗ trợ cả update và query.
+Nếu ma trận cố định, bảng tổng tiền tố trả lời truy vấn trong $O(1)$. Nếu có cập nhật xen kẽ, BIT 2D cập nhật và truy vấn trong thời gian logarit theo mỗi chiều.
 
 ---
 
@@ -36,7 +41,7 @@ Prefix Sum 2D không hỗ trợ update. BIT 2D hỗ trợ cả update và query.
 
 **BIT 2D:** Mở rộng — `query(x, y)` = tổng hình chữ nhật từ $(1,1)$ đến $(x,y)$.
 
-Mỗi ô `(x, y)` trong BIT 2D quản lý một hình chữ nhật con.
+Ô `bit[x][y]` chứa tổng trên các hàng $x-\operatorname{lowbit}(x)+1$ đến $x$ và các cột $y-\operatorname{lowbit}(y)+1$ đến $y$. Chẳng hạn, `bit[2][2]` chứa tổng của bốn ô ở góc trên bên trái.
 
 ### Công thức update BIT 2D
 
@@ -89,7 +94,9 @@ flowchart LR
 | 3 | $Q(2, 1)$ | Tổng $(1,1) \to (2,1)$ = $2+4 = 6$ |
 | 4 | $Q(0, 1)$ | $0$ (vì $x=0$) |
 
-$\text{Kết quả} = 16 - 0 - 6 + 0 = 10$ ✓
+Kết quả là $16-0-6+0=10$.
+
+Bây giờ cộng $4$ vào ô $(1,2)$. Vòng ngoài đi qua hàng $1,2$, còn vòng trong chỉ qua cột $2$ vì bước tiếp theo là cột $4$, vượt kích thước bảng. Ta cộng $4$ vào cả `bit[1][2]` và `bit[2][2]`. Khi hỏi lại hình chữ nhật cũ, $Q(2,3)$ tăng từ $16$ lên $20$, còn $Q(2,1)$ vẫn bằng $6$. Tổng mới là $14$.
 
 ---
 
@@ -117,7 +124,7 @@ $$S(x1,y1,x2,y2) = S(1,1,x2,y2) - S(1,1,x1-1,y2) - S(1,1,x2,y1-1) + S(1,1,x1-1,y
 
 | Thao tác | Thời gian | Không gian |
 |----------|-----------|------------|
-| Khởi tạo | $O(NM \log N \log M)$ | $O(NM)$ |
+| Khởi tạo theo hai lượt 1D | $O(NM)$ | $O(NM)$ |
 | Update 1 ô | $O(\log N \cdot \log M)$ | $O(1)$ |
 | Query tổng HCN | $O(\log N \cdot \log M)$ | $O(1)$ |
 
@@ -162,12 +169,23 @@ $$S(x1,y1,x2,y2) = S(1,1,x2,y2) - S(1,1,x1-1,y2) - S(1,1,x2,y1-1) + S(1,1,x1-1,y
         cin >> n >> m;
         bit.assign(n + 1, vector<long long>(m + 1, 0));
 
-        // Đọc ma trận và cập nhật BIT
+        for (int i = 1; i <= n; i++) {
+            for (int j = 1; j <= m; j++) cin >> bit[i][j];
+        }
+
+        // Xây Fenwick theo cột trên từng hàng.
         for (int i = 1; i <= n; i++) {
             for (int j = 1; j <= m; j++) {
-                long long val;
-                cin >> val;
-                update(i, j, val);
+                int parent = j + (j & -j);
+                if (parent <= m) bit[i][parent] += bit[i][j];
+            }
+        }
+
+        // Gộp các đoạn cột theo chiều hàng.
+        for (int i = 1; i <= n; i++) {
+            int parent = i + (i & -i);
+            if (parent <= n) {
+                for (int j = 1; j <= m; j++) bit[parent][j] += bit[i][j];
             }
         }
 
@@ -227,9 +245,21 @@ $$S(x1,y1,x2,y2) = S(1,1,x2,y2) - S(1,1,x1-1,y2) - S(1,1,x2,y1-1) + S(1,1,x1-1,y
         return query(x2, y2) - query(x1 - 1, y2) - query(x2, y1 - 1) + query(x1 - 1, y1 - 1)
 
     for i in range(1, n + 1):
-        row = list(map(int, input().split()))
+        bit[i][1:] = map(int, input().split())
+
+    # Xây Fenwick theo cột trên từng hàng.
+    for row in bit[1:]:
         for j in range(1, m + 1):
-            update(i, j, row[j - 1])
+            parent = j + (j & -j)
+            if parent <= m:
+                row[parent] += row[j]
+
+    # Gộp các đoạn cột theo chiều hàng.
+    for i in range(1, n + 1):
+        parent = i + (i & -i)
+        if parent <= n:
+            for j in range(1, m + 1):
+                bit[parent][j] += bit[i][j]
 
     q = int(input())
     for _ in range(q):
@@ -271,20 +301,17 @@ bit[i][j] = val;
 bit[i][j] += val;
 ```
 
-### SAI: Build bằng `update` từng ô → $O(NM \log N \log M)$ quá chậm
+### Xây BIT từ ma trận ban đầu
 
-```cpp
-// SAI (chậm với N, M ≥ 1000): N*M lần update
-for (int i = 1; i <= n; i++)
-    for (int j = 1; j <= m; j++) update(i, j, a[i][j]);
-```
+Gọi `update` cho từng ô là cách trực tiếp, mất $O(NM\log(N+1)\log(M+1))$. Khi ma trận lớn, có thể xây BIT trong $O(NM)$ bằng cách áp dụng phép xây Fenwick 1D lần lượt trên mỗi hàng rồi mỗi cột. Sau lượt thứ nhất, mỗi ô chứa tổng trên đoạn cột mà nó quản lý. Lượt thứ hai gộp các đoạn cột đó theo chiều hàng để tạo đúng tổng hình chữ nhật của từng ô BIT.
 
-```cpp
-// ĐÚNG: nếu chỉ cần query tĩnh (không update sau đó) → dùng Prefix Sum 2D O(NM).
-// Nếu cần BIT động mà N, M lớn → đọc hết ma trận rồi build O(NM) bằng DP:
-// bit[i][j] = a[i][j] + bit[i-lowbit][j] + bit[i][j-lowbit] - bit[i-lowbit][j-lowbit]
-// (chỉ dùng khi hiểu rõ cấu trúc BIT; còn không thì chấp nhận update từng ô với N, M nhỏ)
-```
+Nếu đã có bảng tổng tiền tố $P$, cũng có thể tính trực tiếp. Đặt $x=i-\operatorname{lowbit}(i)$ và $y=j-\operatorname{lowbit}(j)$. Ô $\mathrm{bit}[i][j]$ quản lý các hàng $x+1$ đến $i$ và các cột $y+1$ đến $j$, nên
+
+$$
+\mathrm{bit}[i][j] = P[i][j] - P[x][j] - P[i][y] + P[x][y].
+$$
+
+Với ma trận một hàng `[1, 2]`, ô `bit[1][2]` chứa cả hai cột, tức là $3$. Nếu bài chỉ hỏi tổng hình chữ nhật và không cập nhật, dùng luôn bảng tổng tiền tố để trả lời mỗi truy vấn trong $O(1)$.
 
 ---
 

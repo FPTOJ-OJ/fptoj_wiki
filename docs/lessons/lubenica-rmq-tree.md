@@ -27,7 +27,11 @@ Cho cây $N$ đỉnh, mỗi cạnh có trọng số. Thực hiện $Q$ truy vấ
 
 ### Binary Lifting cho RMQ trên cây
 
-Tương tự LCA, nhưng mỗi nút `up[v][i]` không chỉ lưu tổ tiên thứ $2^i$ mà còn lưu **min/max** trên đoạn từ $v$ đến tổ tiên đó.
+Ta dùng ba bảng có cùng chỉ số. Với bước nhảy gồm $2^j$ cạnh từ $v$, `up[v][j]` là đỉnh đến, còn `minEdge[v][j]` và `maxEdge[v][j]` là trọng số nhỏ nhất và lớn nhất trên các cạnh đã đi qua.
+
+Ở cột $j=0$, mỗi bước nhảy đi đúng một cạnh lên cha. Với $j>0$, đặt $p=\mathrm{up}[v][j-1]$. Bước nhảy dài ghép hai nửa cùng dài $2^{j-1}$, từ $v$ đến $p$, rồi từ $p$ đến $\mathrm{up}[p][j-1]$. Lấy min của hai giá trị min và max của hai giá trị max. Chẳng hạn, với các cạnh $(4,2)$ trọng số $2$ và $(2,1)$ trọng số $3$, bước nhảy từ $4$ qua hai cạnh đến $1$ cho bộ giá trị $(1,2,3)$.
+
+Khi truy vấn, đưa hai đỉnh về cùng độ sâu, rồi nhảy cả hai lên đến ngay dưới LCA. Chỉ gộp trọng số của các bước thực sự đi qua và hai cạnh cuối lên LCA nếu còn. Nếu một đỉnh đã là tổ tiên của đỉnh kia, giai đoạn đưa về cùng độ sâu đã đi hết đường. Với truy vấn cùng đỉnh, đường đi rỗng và đề bài phải quy định giá trị cần trả về.
 
 ### Trace chi tiết
 

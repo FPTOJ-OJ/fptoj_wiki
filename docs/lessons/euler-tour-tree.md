@@ -1,4 +1,9 @@
-# Bài 85: Euler Tour trên cây - Biến cây thành mảng!
+---
+title: 'Euler Tour trên cây: DFS, cây con và LCA'
+description: 'Dùng Euler Tour trên cây để đưa cây con về đoạn liên tiếp bằng tin và tout, truy vấn tổng với Fenwick hay Segment Tree và tìm LCA bằng RMQ.'
+---
+
+# Bài 85: Euler Tour trên cây: truy vấn cây con và LCA
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** VNOI Wiki, CP-Algorithms
@@ -7,19 +12,9 @@
 
 ## Bản chất vấn đề
 
-Cây là cấu trúc dữ liệu phi tuyến tính — các đỉnh liên kết nhau theo dạng phân cấp, không có chỉ số đánh tuyến tính như mảng. Điều này khiến việc truy vấn trên cây (tổng subtree, cập nhật đường đi, tìm LCA) trở nên khó khăn nếu xử lý trực tiếp.
+**Euler Tour trên cây** dùng thứ tự duyệt DFS để ghi các đỉnh vào một mảng. Nếu chỉ ghi mỗi đỉnh khi vào, toàn bộ cây con của $u$ nằm liền nhau trong đoạn từ `tin[u]` đến `tout[u]`. Ta có thể tính tổng trên đoạn đó bằng [Fenwick Tree](fenwick-tree.md), hoặc lấy min và max bằng [Segment Tree](segment-tree.md).
 
-**Vấn đề cốt lõi:** Làm sao biến một cấu trúc cây thành một cấu trúc tuyến tính (mảng) để có thể dùng các cấu trúc dữ liệu quen thuộc như BIT, Segment Tree, Sparse Table?
-
-**Euler Tour** là kỹ thuật giải quyết chính xác vấn đề này. Bằng cách duyệt DFS và ghi lại thứ tự thăm, ta "trải phẳng" cây thành mảng sao cho các tập hợp đỉnh có ý nghĩa (subtree, đường đi) trở thành các đoạn liên tục hoặc có thể xử lý bằng mảng hiệu.
-
-Với cây có $N \leq 10^5$ đỉnh và $Q \leq 10^5$ truy vấn:
-
-| Bài toán | Không có Euler Tour | Có Euler Tour |
-|----------|-------------------|---------------|
-| Tổng subtree | $O(N)$ mỗi truy vấn | $O(\log N)$ |
-| Cập nhật + truy vấn subtree | $O(NQ)$ | $O(Q \log N)$ |
-| LCA | $O(\log N)$ | $O(1)$ |
+Để tìm LCA bằng RMQ, dùng một dãy khác: ghi đỉnh khi vào và ghi lại đỉnh cha mỗi lần quay lên từ một con. Đỉnh có độ sâu nhỏ nhất giữa hai vị trí xuất hiện đầu tiên là LCA. Cách ghi này khác với dãy mỗi đỉnh xuất hiện đúng một lần dùng cho truy vấn cây con.
 
 ---
 
@@ -27,7 +22,7 @@ Với cây có $N \leq 10^5$ đỉnh và $Q \leq 10^5$ truy vấn:
 
 ### Nguyên lý: DFS Flatten
 
-Khi duyệt DFS trên cây, mỗi đỉnh được "vào" một lần và "ra" một lần. Ghi lại hai thời điểm này ta được cặp giá trị $(tin[u], tout[u])$ cho mỗi đỉnh $u$.
+Khi DFS vào $u$, tăng bộ đếm một lần và gán cho `tin[u]`. Sau khi đã duyệt hết các con, gán bộ đếm hiện tại cho `tout[u]` mà không tăng thêm. Theo quy ước đoạn đóng này, $[tin[u],tout[u]]$ chứa đúng các vị trí của cây con $u$.
 
 **Tính chất then chốt:** Tất cả đỉnh trong subtree của $u$ tạo thành đoạn liên tục $[tin[u], tout[u]]$ trong mảng Euler Tour.
 

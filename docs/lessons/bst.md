@@ -1,4 +1,9 @@
-# Bài 76: Binary Search Tree (BST) - Cây Tìm Kiếm Nhị Phân
+---
+title: 'Cây tìm kiếm nhị phân (BST)'
+description: 'Học cách tìm, chèn và xóa trong cây tìm kiếm nhị phân (Binary Search Tree), duyệt inorder và nhận biết khi BST bị lệch. Có ví dụ và code C++, Python.'
+---
+
+# Bài 76: Cây tìm kiếm nhị phân (BST)
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, GeeksforGeeks - BST
@@ -7,15 +12,9 @@
 
 ## Bản chất vấn đề
 
-Cho một tập hợp số, cần hỗ trợ các thao tác: thêm, tìm kiếm, xóa, tìm min/max, tìm cận dưới (lower_bound).
+Trong **cây tìm kiếm nhị phân** (*Binary Search Tree*, BST), các khóa ở cây con trái nhỏ hơn khóa tại nút, còn các khóa ở cây con phải lớn hơn. Khi tìm một khóa, so sánh với nút hiện tại để chọn đúng một nhánh. Duyệt cây theo thứ tự trái, nút, phải (*inorder*) cho dãy khóa tăng dần.
 
-**Cách 1: Mảng** — thêm $O(1)$, tìm $O(N)$. Chậm khi tập lớn.
-
-**Cách 2: `set` / `map` (Red-Black Tree)** — tất cả $O(\log N)$. Tốt, nhưng là "hộp đen", không hiểu cấu trúc bên trong.
-
-**Cách 3: BST** — tất cả $O(\log N)$ trung bình, và bạn hiểu rõ tại sao.
-
-Binary Search Tree là cây nhị phân mà tại mỗi nút, mọi giá trị ở cây con trái đều nhỏ hơn nút đó, mọi giá trị ở cây con phải đều lớn hơn. Tính chất này cho phép tìm kiếm theo kiểu "chia đôi" y hệt tìm kiếm nhị phân trên mảng.
+Thời gian tìm, chèn và xóa phụ thuộc chiều cao cây. Chẳng hạn, nếu chèn lần lượt $1,2,3,4,5$, mọi nút mới đều đi sang phải, nên tìm $5$ phải đi qua cả năm nút. Đây là khác biệt với [tìm kiếm nhị phân trên mảng đã sắp xếp](tim-kiem-nhi-phan.md), nơi mỗi bước luôn loại được khoảng một nửa vị trí còn lại.
 
 ```mermaid
 graph TD
@@ -140,7 +139,7 @@ Chứng minh bằng quy nạp: giả sử cây con trái cho dãy tăng dần $L
 
 Gọi $h$ là chiều cao cây, $N$ là số nút.
 
-| Thao tác | Trung bình | Worst case |
+| Thao tác | Cây cân bằng | Trường hợp xấu nhất |
 |----------|-----------|------------|
 | Tìm kiếm | $O(h) = O(\log N)$ | $O(N)$ |
 | Chèn | $O(h) = O(\log N)$ | $O(N)$ |
@@ -162,7 +161,7 @@ graph TD
     G --> I((5))
 ```
 
-Chèn 1, 2, 3, 4, 5 vào BST rỗng tạo cây nghiêng hoàn toàn — chiều cao $N = 5$, mọi thao tác đều $O(N)$.
+Chèn $1,2,3,4,5$ vào BST rỗng tạo một chuỗi năm nút. Trong cây này, tìm khóa gần cuối hoặc chèn khóa lớn hơn mọi khóa hiện có mất $O(N)$.
 
 ### Độ phức tạp bộ nhớ
 

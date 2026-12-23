@@ -1,29 +1,47 @@
-# Bài 66: Khử Gauss & Đại Số Tuyến Tính
+---
+title: 'Khử Gauss: Giải hệ phương trình tuyến tính'
+description: 'Giải hệ phương trình tuyến tính bằng khử Gauss. Theo dõi từng phép biến đổi hàng, cách chọn pivot, nhận ra hệ vô nghiệm và làm việc modulo nguyên tố.'
+---
+
+# Bài 66: Khử Gauss để giải hệ phương trình tuyến tính
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki
 
-## 0. Mở đầu: giải tay hệ 2 ẩn
+**Khử Gauss** dùng phép biến đổi hàng để đưa hệ phương trình tuyến tính về dạng bậc thang. Từ đó ta tìm nghiệm, nhận ra ẩn tự do hoặc phát hiện một hàng mâu thuẫn. Bài bắt đầu với hệ hai ẩn, sau đó áp dụng cùng quy trình cho hệ lớn hơn và cho số học modulo nguyên tố.
 
-$$\begin{cases} 2x + 3y = 8 \\ x - y = 1 \end{cases}$$
+## 1. Giải hệ bằng phép biến đổi hàng
 
-Cách bạn làm ở phổ thông: từ phương trình 2, $x = y + 1$, thế vào phương trình 1: $2(y+1) + 3y = 8 \Rightarrow 5y = 6 \Rightarrow y = 1.2$, $x = 2.2$. Khử Gauss là **phiên bản máy móc** của thao tác "thế" này cho hệ $n$ ẩn: dùng hàng này triệt tiêu 1 ẩn ở các hàng khác, lặp lại đến khi ma trận thành dạng bậc thang thì đọc nghiệm. Mọi định thức, nghịch đảo, rank (§2–§4) đều chỉ là "sản phẩm phụ" của cùng một quá trình khử.
+Xét hệ $2x+3y=8$ và $x-y=1$. Viết các hệ số cùng vế phải vào **ma trận mở rộng**. Mỗi hàng là một phương trình, cột bên phải vạch dọc là vế phải.
 
-## 1. Khử Gauss (Gaussian Elimination)
+$$
+\left[\begin{array}{rr|r}
+2 & 3 & 8\\
+1 & -1 & 1
+\end{array}\right]
+\ \longrightarrow\
+\left[\begin{array}{rr|r}
+1 & -1 & 1\\
+2 & 3 & 8
+\end{array}\right]
+\ \longrightarrow\
+\left[\begin{array}{rr|r}
+1 & -1 & 1\\
+0 & 5 & 6
+\end{array}\right].
+$$
 
-### 1.1 Bài toán
+Ta đổi hai hàng để đưa hệ số $1$ lên đầu, rồi lấy hàng dưới trừ hai lần hàng trên. Hệ số khác $0$ dùng để khử các hàng khác được gọi là **pivot**. Từ hàng dưới, $5y=6$ cho $y=6/5$. Thế lại vào hàng trên được $x=11/5$.
 
-Giải hệ phương trình tuyến tính $n$ ẩn, $n$ phương trình:
+Các phép đổi hàng, nhân một hàng với số khác $0$ và cộng bội của một hàng vào hàng khác đều giữ nguyên tập nghiệm trên một trường. Có thể khử các phần tử bên dưới pivot rồi thế ngược. Code bên dưới khử cả phía trên để đọc nghiệm trực tiếp sau khi chọn giá trị cho các ẩn tự do.
 
-$$\begin{cases} a_{11}x_1 + a_{12}x_2 + \cdots + a_{1n}x_n = b_1 \\ a_{21}x_1 + a_{22}x_2 + \cdots + a_{2n}x_n = b_2 \\ \vdots \\ a_{n1}x_1 + a_{n2}x_2 + \cdots + a_{nn}x_n = b_n \end{cases}$$
+### Thiếu pivot và hệ vô nghiệm
 
-### 1.2 Ý tưởng
+Thử hệ $x+y=2$ và $2x+2y=4$. Sau khi lấy hàng dưới trừ hai lần hàng trên, ta được hàng $[0,0\mid0]$. Cột $y$ không còn pivot, nên $y$ là ẩn tự do. Chọn $y=0$ cho một nghiệm cụ thể $(2,0)$. Nếu phương trình thứ hai đổi thành $2x+2y=5$, hàng dưới thành $[0,0\mid1]$, tức $0=1$, và hệ vô nghiệm.
 
-Biến đổi ma trận augmented $[A | b]$ thành dạng bậc thang (row echelon form) bằng các phép biến đổi hàng:
+### Từ số thực sang modulo nguyên tố
 
-- Hoán đổi 2 hàng
-- Nhân hàng với hằng số khác 0
-- Cộng bội của hàng này vào hàng khác
+Trên $\mathbb{F}_p$ với $p$ nguyên tố, ta thực hiện cùng các phép biến đổi, lấy dư theo $p$ sau mỗi phép tính. Khi cần chia cho pivot khác $0$, nhân với nghịch đảo modulo của nó. Chẳng hạn, hệ đầu tiên xét modulo $7$ vẫn cho hàng $5y\equiv6\pmod 7$. Vì $5\cdot3\equiv1\pmod7$, ta có $y\equiv6\cdot3\equiv4\pmod7$ và $x\equiv5\pmod7$.
 
 ### 1.3 Cài đặt (modulo prime)
 

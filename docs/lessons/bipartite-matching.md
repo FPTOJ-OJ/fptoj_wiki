@@ -336,29 +336,23 @@ Giống thuật toán Kuhn: tìm maximum bipartite matching, nhưng với độ 
 
 ### Tư duy cốt lõi
 
-Kuhn tìm **một** augmenting path mỗi lần → $O(VE)$. Hopcroft-Karp tìm **đồng thời tất cả** các augmenting path ngắn nhất bằng BFS, sau đó augment tất cả bằng DFS → chỉ cần $O(\sqrt{V})$ phases.
+Kuhn tăng kích thước ghép cặp từng lần. Hopcroft–Karp gom nhiều lần tăng vào một pha. Mỗi pha chỉ dùng các đường tăng có độ dài nhỏ nhất trong trạng thái ghép cặp đầu pha.
 
-**Cấu trúc mỗi phase:**
+1. BFS bắt đầu từ mọi đỉnh tự do ở phía trái. Từ đỉnh trái $u$, xét một cạnh sang phải. Nếu đỉnh phải đã ghép, đi theo cạnh ghép của nó trở lại phía trái ở tầng kế tiếp. Nếu gặp một đỉnh phải tự do, ghi nhận tầng kết thúc nhỏ nhất và tiếp tục xử lý đủ các đỉnh ở tầng đó.
+2. DFS đi theo các tầng đã tính. Chỉ kết thúc ở một đỉnh phải tự do nếu đường đi đạt đúng độ dài ngắn nhất. Đảo các cạnh trên mỗi đường tăng tìm được để thêm một cặp.
+3. Sau khi không còn đường ngắn nhất dùng được trong pha, chạy lại BFS. Nếu BFS không tìm đến đỉnh phải tự do nào, ghép cặp đã cực đại về số lượng.
 
-1. **BFS:** Tính khoảng cách từ tất cả đỉnh chưa ghép bên trái. Chỉ đi theo alternating paths. Dừng khi gặp đỉnh chưa ghép bên phải. Mục đích: tìm **tất cả** augmenting paths có độ dài ngắn nhất.
-2. **DFS:** Từ mỗi đỉnh chưa ghép bên trái, chạy DFS chỉ đi qua các cạnh thỏa mãn khoảng cách BFS ($dist[u] + 1 = dist[v]$). Mỗi DFS tìm được một augmenting path và augment.
-3. Lặp lại cho đến khi không còn augmenting path.
+### Ví dụ vì sao cần làm theo pha
 
-### Phân tích tính đúng đắn
+Cho các cạnh $A-X$, $A-Y$, $B-X$, $C-Z$ và $D-W$. Giả sử đã ghép $A-X$. Từ ba đỉnh tự do $B,C,D$, BFS thấy hai đường tăng một cạnh là $C-Z$ và $D-W$. Đường $B-X-A-Y$ có ba cạnh nên đợi pha sau. DFS thêm hai cặp trong pha đầu, rồi ở pha tiếp theo đổi $A-X$ thành $B-X$ và $A-Y$. Cuối cùng có bốn cặp.
 
-**Tính đúng của BFS:** BFS xây dựng lớp khoảng cách sao cho mọi augmenting path ngắn nhất đều đi qua các cạnh thỏa mãn $dist[u] + 1 = dist[v]$. Điều này đảm bảo DFS chỉ tìm đúng các augmenting path ngắn nhất.
+### Phân tích tính đúng đắn và độ phức tạp
 
-**Tối ưu theo phase:** Sau mỗi phase, tất cả augmenting paths ngắn nhất đều được augment. Điều này đảm bảo độ dài augmenting path tăng dần qua các phase.
+DFS lấy một tập tối đại các đường tăng ngắn nhất không chung đỉnh. Nghĩa là sau pha đó không thể thêm một đường ngắn nhất nào nữa mà không đụng các đường đã chọn. Độ dài đường tăng ngắn nhất tăng sau mỗi pha.
 
-**Số phase tối đa:** Có tối đa $2\sqrt{V} + 1$ phases. Bởi vì:
+Để đếm số pha còn lại, so sánh ghép cặp hiện tại với một ghép cặp lớn nhất. Các cạnh chỉ nằm trong một trong hai ghép cặp phân rã thành những đường và chu trình luân phiên. Nếu ghép cặp hiện tại còn thiếu $d$ cặp so với tối ưu, phần phân rã chứa ít nhất $d$ đường tăng đôi một không chung đỉnh. Khi mọi đường tăng dài hơn $\sqrt V$, chỉ có thể còn $O(\sqrt V)$ đường như thế trên $V$ đỉnh. Trước mốc đó cũng chỉ có $O(\sqrt V)$ pha vì độ dài ngắn nhất luôn tăng.
 
-- Sau $\sqrt{V}$ phases, độ dài augmenting path tăng lên ít nhất $\sqrt{V}$.
-- Đường đi ngắn nhất từ đỉnh chưa ghép bên trái sang đỉnh chưa ghép bên phải có độ dài tối đa $2\sqrt{V} + 1$ (vì mỗi augmenting path tăng matching lên 1).
-
-### Đánh giá độ phức tạp
-
-- **Thời gian:** $O(E\sqrt{V})$ — mỗi phase BFS + DFS chạy $O(E)$, có tối đa $O(\sqrt{V})$ phases.
-- **Bộ nhớ:** $O(V + E)$ — lưu đồ thị, mảng matching, mảng khoảng cách.
+Quét theo pha mất $O(V+E)$, nên tổng thời gian là $O((V+E)\sqrt V)$ với cách cài đặt duyệt cả đỉnh cô lập. Nếu bỏ các đỉnh cô lập trước, phần ghép cặp có cận $O(E\sqrt V)$. Bộ nhớ tốn $O(V+E)$.
 
 ### Code
 
@@ -374,46 +368,49 @@ Kuhn tìm **một** augmenting path mỗi lần → $O(VE)$. Hopcroft-Karp tìm 
     int n, m;
     vector<int> adj[MAXN];
     int matchL[MAXN], matchR[MAXN];
-    int dist[MAXN];
+    int dist[MAXN], shortest;
 
     bool bfs() {
-        queue<int> q; // Bước 1: BFS theo lớp từ mọi đỉnh trái chưa ghép
+        queue<int> q;
         for (int u = 0; u < n; u++) {
-            if (matchL[u] == -1) { // Bước 2: đỉnh tự do -> tầng 0, đưa vào hàng đợi
+            dist[u] = INF;
+            if (matchL[u] == -1) {
                 dist[u] = 0;
                 q.push(u);
-            } else {
-                dist[u] = INF; // Bước 3: đỉnh đã ghép -> chưa tới được
             }
         }
 
-        bool found = false; // Bước 4: có tồn tại augmenting path ngắn nhất không?
+        shortest = INF;
         while (!q.empty()) {
-            int u = q.front(); q.pop(); // Bước 5: lấy đỉnh trái u theo thứ tự tầng
-            for (int v : adj[u]) { // Bước 6: xét mọi kề phải v của u
-                int pu = matchR[v]; // Bước 7: pu = bạn ghép hiện tại của v (-1 = trống)
+            int u = q.front();
+            q.pop();
+            if (dist[u] + 1 > shortest) continue;
+            for (int v : adj[u]) {
+                int pu = matchR[v];
                 if (pu == -1) {
-                    found = true; // Bước 8: chạm đỉnh phải trống -> có đường tăng
-                } else if (dist[pu] == INF) { // Bước 9: đi qua cạnh ghép sang trái
-                    dist[pu] = dist[u] + 1; // Bước 10: gán tầng cho pu
+                    shortest = dist[u] + 1;
+                } else if (dist[u] + 1 < shortest && dist[pu] == INF) {
+                    dist[pu] = dist[u] + 1;
                     q.push(pu);
                 }
             }
         }
-        return found;
+        return shortest != INF;
     }
 
     bool dfs(int u) {
-        for (int v : adj[u]) { // Bước 1: thử từng kề phải v
-            int pu = matchR[v]; // Bước 2: pu = đỉnh trái đang giữ v
-            // Bước 3: v trống thì lấy ngay; nếu không chỉ đi khi đúng tầng BFS
-            if (pu == -1 || (dist[pu] == dist[u] + 1 && dfs(pu))) {
-                matchL[u] = v; // Bước 4: ghi ghép 2 chiều trái -> phải
-                matchR[v] = u; // Bước 5: ghi ghép 2 chiều phải -> trái
+        for (int v : adj[u]) {
+            int pu = matchR[v];
+            bool canUse = pu == -1
+                ? dist[u] + 1 == shortest
+                : dist[u] + 1 < shortest && dist[pu] == dist[u] + 1 && dfs(pu);
+            if (canUse) {
+                matchL[u] = v;
+                matchR[v] = u;
                 return true;
             }
         }
-        dist[u] = INF; // Bước 6: u hết đường trong phase này -> loại khỏi BFS sau
+        dist[u] = INF;
         return false;
     }
 
@@ -475,6 +472,7 @@ Kuhn tìm **một** augmenting path mỗi lần → $O(VE)$. Hopcroft-Karp tìm 
             u, v = map(int, input().split())
             adj[u - 1].append(v - 1)
 
+        sys.setrecursionlimit(max(sys.getrecursionlimit(), n + 100))
         matchL = [-1] * n
         matchR = [-1] * m
         dist = [0] * n
@@ -482,28 +480,35 @@ Kuhn tìm **một** augmenting path mỗi lần → $O(VE)$. Hopcroft-Karp tìm 
         def bfs():
             q = deque()
             for u in range(n):
+                dist[u] = INF
                 if matchL[u] == -1:
                     dist[u] = 0
                     q.append(u)
-                else:
-                    dist[u] = INF
 
-            found = False
+            shortest = INF
             while q:
                 u = q.popleft()
+                next_layer = dist[u] + 1
+                if next_layer > shortest:
+                    continue
                 for v in adj[u]:
                     pu = matchR[v]
                     if pu == -1:
-                        found = True
-                    elif dist[pu] == INF:
-                        dist[pu] = dist[u] + 1
+                        shortest = next_layer
+                    elif next_layer < shortest and dist[pu] == INF:
+                        dist[pu] = next_layer
                         q.append(pu)
-            return found
+            return shortest
 
-        def dfs(u):
+        def dfs(u, shortest):
+            next_layer = dist[u] + 1
             for v in adj[u]:
                 pu = matchR[v]
-                if pu == -1 or (dist[pu] == dist[u] + 1 and dfs(pu)):
+                if pu == -1:
+                    can_use = next_layer == shortest
+                else:
+                    can_use = next_layer < shortest and dist[pu] == next_layer and dfs(pu, shortest)
+                if can_use:
                     matchL[u] = v
                     matchR[v] = u
                     return True
@@ -511,9 +516,12 @@ Kuhn tìm **một** augmenting path mỗi lần → $O(VE)$. Hopcroft-Karp tìm 
             return False
 
         result = 0
-        while bfs():
+        while True:
+            shortest = bfs()
+            if shortest == INF:
+                break
             for u in range(n):
-                if matchL[u] == -1 and dfs(u):
+                if matchL[u] == -1 and dfs(u, shortest):
                     result += 1
 
         print(result)
@@ -683,20 +691,24 @@ Cho $N$ người và $N$ việc. Chi phí để người $i$ làm việc $j$ là
 
 ### Tư duy cốt lõi
 
-Thuật toán Hungarian (Kuhn-Munkres) hoạt động trên nguyên lý đối ngẫu:
+Ta thêm từng người vào ghép cặp. Gọi $u[i]$ là nhãn của người $i$ và $v[j]$ là nhãn của việc $j$. Với những người đã đưa vào, các nhãn thỏa $u[i]+v[j]\le cost[i][j]$. Cạnh có dấu bằng gọi là cạnh chặt. Ta tìm đường tăng bằng các cạnh chặt. Nếu chưa tới được một việc trống, điều chỉnh nhãn theo độ lệch nhỏ nhất để có thêm cạnh chặt đi ra khỏi phần đang xét.
 
-1. Duy trì nhãn (label) cho mỗi đỉnh: $lx[u]$ cho bên trái, $ly[v]$ cho bên phải.
-2. Biên $(u,v)$ là **tight** nếu $lx[u] + ly[v] = cost[u][v]$.
-3. Chỉ xem xét đồ thị con gồm các cạnh tight. Nếu tìm được perfect matching trên đồ thị con này → đó là lời giải tối ưu.
-4. Nếu chưa có perfect matching, điều chỉnh nhãn để thêm cạnh tight mới.
+### Ví dụ hai người cùng muốn một việc
+
+| Chi phí | Việc $X$ | Việc $Y$ |
+| --- | --- | --- |
+| Người $A$ | 1 | 3 |
+| Người $B$ | 1 | 4 |
+
+Thêm $A$ trước. Nâng $u[A]$ lên $1$ để cạnh $A-X$ chặt, rồi ghép $A$ với $X$. Khi thêm $B$, nâng $u[B]$ lên $1$. Cạnh $B-X$ đã chặt nhưng $X$ đang thuộc về $A$, nên ta xét thêm $A$ qua cạnh ghép.
+
+Việc trống $Y$ còn cách cạnh chặt $3-1=2$ từ $A$ và $4-1=3$ từ $B$. Lấy mức nhỏ nhất là $2$, tăng cả $u[A]$ và $u[B]$ thêm $2$, giảm $v[X]$ đi $2$. Cạnh $A-Y$ vừa trở thành chặt. Đổi theo đường $B-X-A-Y$ để ghép $B$ với $X$ và $A$ với $Y$, tổng chi phí bằng $4$.
 
 ### Phân tích tính đúng đắn
 
-**Invariant:** Luôn duy trì $lx[u] + ly[v] \leq cost[u][v]$ cho mọi cạnh $(u,v)$. Mọi cạnh tight đều thỏa mãn đẳng thức.
+Cộng các bất đẳng thức $u[i]+v[j]\le cost[i][j]$ dọc theo bất kỳ cách phân công đầy đủ nào. Vế trái luôn là $\sum_i u[i]+\sum_j v[j]$, vì mỗi người và mỗi việc xuất hiện đúng một lần. Ghép cặp gồm toàn cạnh chặt đạt đúng cận dưới đó, nên tối ưu. Với ví dụ trên, cận dưới là $3+3-2+0=4$.
 
-**Tối ưu:** Khi tìm được perfect matching trên đồ thị con tight, tổng chi phí bằng $\sum lx[u] + \sum ly[v]$. Vì mọi cạnh trong matching đều tight, đây là nghiệm tối ưu theo nguyên lý đối ngẫu tuyến tính.
-
-**Hội tụ:** Mỗi lần điều chỉnh nhãn, ít nhất một cạnh mới trở thành tight, mở rộng đồ thị con. Sau tối đa $N^2$ lần điều chỉnh, đồ thị con chứa perfect matching.
+Mỗi lần đổi nhãn đưa thêm ít nhất một việc vào phần đã tới được. Nếu việc đó đang ghép, xét tiếp người đang giữ việc. Nếu việc còn trống, cập nhật ghép cặp bằng đường tăng vừa tìm được.
 
 ### Đánh giá độ phức tạp
 
@@ -718,7 +730,7 @@ Thuật toán Hungarian (Kuhn-Munkres) hoạt động trên nguyên lý đối n
     // Trả về: {tổng chi phí nhỏ nhất, vector matchX (matchX[i] là việc gán cho người i)}
     pair<long long, vector<int>> hungarian(const vector<vector<long long>>& cost) {
         int n = (int)cost.size();
-        // u[1..n], v[0..n]: biến đối ngẫu (potentials) thỏa u[i] + v[j] <= cost[i-1][j-1]
+        // u và v là nhãn đối ngẫu. Sau mỗi lượt thêm người, bất đẳng thức nhãn đúng trên các hàng đã thêm.
         vector<long long> u(n + 1, 0), v(n + 1, 0);
         // p[j]: người đang ghép với việc j; way[j]: việc trước đó trên đường tăng
         vector<int> p(n + 1, 0), way(n + 1, 0);

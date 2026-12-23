@@ -1,9 +1,16 @@
-# Bài 62: Nhân Ma Trận & Lũy Thừa Ma Trận
+---
+title: 'Nhân ma trận và lũy thừa ma trận'
+description: 'Xem công thức và ví dụ nhân hai ma trận, cách lũy thừa nhị phân cho ma trận vuông, rồi áp dụng để tính Fibonacci và truy hồi tuyến tính.'
+---
+
+# Bài 62: Nhân ma trận và lũy thừa ma trận
 
 > **Tác giả:** FPTOJ Team<br>
 > **Nội dung tham khảo từ:** CP-Algorithms, VNOI Wiki
 
-## 1. Ma Trận Trong Thi Đấu
+Để **nhân hai ma trận**, số cột của ma trận bên trái phải bằng số hàng của ma trận bên phải. Lấy từng hàng của ma trận trái nhân vô hướng với từng cột của ma trận phải để điền một ô kết quả. Với ma trận vuông, lũy thừa nhị phân dùng phép nhân này để tính $A^k$ bằng $O(\log(k+1))$ lần nhân.
+
+## 1. Ma trận trong thi đấu
 
 ### 1.1 Tại sao cần nhân ma trận?
 
@@ -13,7 +20,7 @@ $$f(n) = a_1 \cdot f(n-1) + a_2 \cdot f(n-2) + \cdots + a_k \cdot f(n-k)$$
 
 Ví dụ: Fibonacci: $F(n) = F(n-1) + F(n-2)$, cần tính $F(10^{18})$.
 
-Đệ quy → quá chậm. Quy hoạch động → không đủ bộ nhớ. **Lũy thừa ma trận** giải quyết trong $O(k^3 \log n)$.
+Tính tuần tự $F(n)$ chỉ cần giữ hai số gần nhất, nhưng vẫn phải làm $O(n)$ bước. Với $n=10^{18}$, ta cần giảm số bước. Lũy thừa ma trận cho truy hồi bậc $k$ tốn $O(k^3\log n)$ với phép nhân ma trận thông thường.
 
 ```matplotlib
 n = np.arange(0, 30)
@@ -251,7 +258,7 @@ C.a[i][j] += A.a[i][k] * B.a[k][j]; // rồi mod ở cuối -> SAI khi ma trận
 ```
 **ĐÚNG:** mod ngay trong vòng lặp như code trên: `C.a[i][j] = (C.a[i][j] + A.a[i][k] * B.a[k][j]) % MOD;`
 
-**SAI — Đổi thứ tự nhân:** Ma trận **không giao hoán**! `multiply(result, A)` khác `multiply(A, result)`. Trong `powerMatrix`, khi bit $=1$ phải viết `result = multiply(result, A)` (nhân bên phải), không được đảo thành `multiply(A, result)` — với Fibonacci $2\times2$ đối xứng thì trùng cờ, nhưng ma trận chuyển tổng quát sẽ cho đáp án sai.
+**Thứ tự nhân:** Hai ma trận bất kỳ có thể không giao hoán. Riêng trong hàm lũy thừa, `result` và `A` đều là lũy thừa của cùng một ma trận ban đầu, nên chúng giao hoán. Khi ghép các phép biến đổi khác nhau, cần giữ đúng thứ tự theo quy ước vector hàng hoặc vector cột.
 
 **SAI — Quên ma trận đơn vị:** Khởi tạo `result` bằng ma trận 0 thay vì $I$ → mọi phép nhân sau đều ra 0. Luôn bắt đầu `result = identityMatrix(n)` (tương tự `res = 1` trong lũy thừa số).
 

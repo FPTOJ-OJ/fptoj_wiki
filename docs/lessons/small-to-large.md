@@ -23,7 +23,16 @@ Cho một cây có $N$ đỉnh gốc tại đỉnh $1$, mỗi đỉnh $u$ có m�
 
 Khi cần gộp hai tập hợp $A$ và $B$, luôn đảm bảo `|A| >= |B|` (nếu `|A| < |B|` thì `swap(A, B)` trong $O(1)$ con trỏ), rồi chèn từng phần tử của $B$ vào $A$.
 
-**Vì sao chỉ mất $O(N \log N)$?** Mỗi lần một phần tử nằm trong tập $B$ bị sao chép sang tập $A$, kích thước tập chứa nó tăng lên **ít nhất gấp đôi** (`|A ∪ B| >= 2 * |B|`). Một phần tử chỉ có thể nhân đôi kích thước tối đa $\log_2 N$ lần!
+### Vì sao tổng số lần chèn là $O(N\log N)$?
+
+Với hai tập rời nhau, mỗi phần tử được chuyển từ tập nhỏ sang tập có kích thước ít nhất gấp đôi. Khi các cây con có màu trùng nhau, hai tập có thể trùng khóa, nên cần tính cả các lần chèn trùng.
+
+Gọi $b$ là số khóa trong tập nhỏ và $d$ là số khóa của nó đã có trong tập lớn. Khi gộp xong, tập nhỏ được bỏ đi.
+
+- Nếu $d\ge b/2$, tính chi phí $b$ lần chèn vào $d$ bản ghi bị bỏ. Mỗi bản ghi bị bỏ nhiều nhất một lần.
+- Nếu $d<b/2$, có $b-d>b/2$ bản ghi được giữ. Tập mới có ít nhất $b+(b-d)>3b/2$ khóa, nên mỗi bản ghi được chuyển sang một tập lớn hơn ít nhất $3/2$ lần. Tính $b$ lần chèn vào những bản ghi được giữ.
+
+Ban đầu có $N$ bản ghi màu. Mỗi bản ghi chỉ trả cho $O(\log N)$ lần tăng kích thước và nhiều nhất một lần bị bỏ. Vì vậy có $O(N\log N)$ lần chèn. Với `std::set` hoặc `std::map`, mỗi lần chèn tốn $O(\log N)$.
 
 ### Nguyên lý 2: DSU on Tree (Sack - dùng chung 1 mảng tần suất toàn cục)
 
@@ -57,7 +66,8 @@ Cây $5$ đỉnh gốc $1$: `1 -> {2, 3}`, `2 -> {4, 5}`. Kích thước: `sz[4]
   1. Chạy `dfs(3, keep=false)` $\to$ tính `ans[3]` rồi xóa $3$ khỏi `cnt[]`.
   2. Chạy `dfs(2, keep=true)` $\to$ tự động giải $4$ (xóa), giữ $5$, cộng $4$ và $2$ $\to$ tính `ans[2]`, **giữ nguyên** $\{2, 4, 5\}$ trong `cnt[]`.
   3. Cộng lại đỉnh $1$ và nhánh nhẹ $\{3\}$ vào `cnt[]` $\to$ tính `ans[1]`.
-- Tổng cộng chỉ các đỉnh ở nhánh nhẹ bị chạm lại khi gộp lên cha!
+
+Gán lần lượt màu cho các đỉnh $1$ đến $5$ là đỏ, xanh, đỏ, xanh, vàng. Cây con của đỉnh $2$ có hai màu. Nếu gộp `set`, hai bản ghi xanh của đỉnh $2$ và $4$ trở thành một khóa. Nếu dùng Sack, giữ trạng thái `xanh: 2, vàng: 1` sau khi xử lý đỉnh $2$. Khi cộng đỉnh $1$ và nhánh nhẹ $3$, ta được `đỏ: 2, xanh: 2, vàng: 1`, tức ba màu.
 
 ---
 

@@ -5,58 +5,43 @@
 
 ---
 
-## 1. Bản chất vấn đề
+## 1. Tìm mốc liên thông đầu tiên
 
-### Bài toán mở đầu (Meteors / Thời điểm liên thông)
+Ban đầu có $N$ đỉnh và chưa có cạnh. Tại mốc $t$ ta thêm cạnh thứ $t$, với $1\le t\le M$. Mỗi truy vấn $(u,v)$ hỏi mốc đầu tiên hai đỉnh liên thông. Trả về $0$ nếu $u=v$, hoặc $-1$ nếu sau khi thêm hết cạnh hai đỉnh vẫn chưa liên thông.
 
-Cho $N$ đỉnh và $M$ cạnh thêm vào lần lượt tại các thời điểm $1, 2, \dots, M$. Có $Q$ truy vấn, truy vấn thứ $k$ hỏi cặp $(u_k, v_k)$ bắt đầu liên thông với nhau từ **thời điểm sớm nhất** nào?
+Một khi $u$ và $v$ đã liên thông, việc thêm cạnh không thể tách chúng ra. Ta có thể tìm nhị phân theo thời gian. Nếu làm riêng từng truy vấn, mỗi lần thử mốc $t$ lại phải dựng một DSU chứa $t$ cạnh đầu. Tìm kiếm nhị phân song song gom những lần thử đó để dùng chung một lượt dựng DSU trong mỗi vòng.
 
-- **Chạy Binary Search riêng lẻ cho từng truy vấn:** Với mỗi truy vấn $k$, tìm kiếm nhị phân thời điểm $t \in [1, M]$ rồi dựng lại DSU từ $1 \dots t$ $\Rightarrow$ tốn $O(Q \cdot M \log M)$ $\Rightarrow$ **TLE chắc chắn** với $N, M, Q \le 10^5$.
-- **Parallel Binary Search:** Chạy tìm kiếm nhị phân cho **tất cả $Q$ truy vấn cùng lúc** theo từng tầng độ sâu của cây tìm kiếm nhị phân. Tại mỗi tầng, ta chỉ quét mảng sự kiện $1 \dots M$ **duy nhất một lần** $\Rightarrow$ tổng thời gian giảm từ $O(Q M \log M)$ xuống **$O((M + Q) \log M \cdot \alpha(N))$**!
+## 2. Gom truy vấn theo mốc giữa
 
----
+Mỗi truy vấn giữ đoạn ứng viên đóng $[L,R]$, ban đầu là $[1,M]$, và đáp án tạm `ans=-1`. Nếu $u=v$, gán `ans=0` và bỏ qua truy vấn.
 
-## 2. Tư duy cốt lõi
+1. Với mỗi truy vấn còn $L\le R$, tính `mid = (L+R)//2` rồi đưa chỉ số truy vấn vào `bucket[mid]`. Điều kiện $L\le R$ cho phép kiểm tra cả khi chỉ còn một mốc.
+2. Khởi tạo lại DSU. Quét $t$ từ $1$ đến $M$, thêm cạnh thứ $t$ rồi xử lý các truy vấn trong `bucket[t]`.
+3. Nếu hai đỉnh liên thông, lưu `ans=t` và đặt `R=t-1` để tìm một mốc sớm hơn. Nếu chúng chưa liên thông, đặt `L=t+1`.
+4. Lặp lại cho đến khi tất cả các đoạn ứng viên đều rỗng.
 
-Hãy hình dung mỗi truy vấn $k$ có một khoảng tìm kiếm $[L_k, R_k]$ (ban đầu $[1, M+1]$). Ở một vòng lặp tổng quát:
+### Ví dụ chạy từng vòng
 
-1. Khởi tạo lại trạng thái cấu trúc dữ liệu về $0$ (rỗng).
-2. Gom mọi truy vấn còn đang tìm ($L_k < R_k$) vào danh sách tại điểm giữa `mid = (L_k + R_k) / 2`: `bucket[mid].push_back(k)`.
-3. Chạy vòng lặp `t` từ $1$ đến $M$:
-   - Áp dụng sự kiện thứ `t` (ví dụ: nối cạnh `t` trong DSU, hoặc cộng giá trị trên Segment Tree/BIT).
-   - Xử lý tất cả truy vấn nằm trong `bucket[t]`: kiểm tra điều kiện `check(k)` ngay trên trạng thái hiện tại!
-     - Nếu thỏa mãn: cập nhật `ans[k] = t`, thu hẹp `R[k] = t - 1`.
-     - Nếu chưa thỏa mãn: đẩy `L[k] = t + 1`.
-4. Sau mỗi vòng, kích thước đoạn $[L_k, R_k]$ của **mọi truy vấn đều giảm đi một nửa** $\Rightarrow$ chỉ cần tối đa $\lceil \log_2 M \rceil + 1$ vòng lặp là tìm xong toàn bộ $Q$ truy vấn!
+Có sáu đỉnh. Bốn cạnh được thêm theo thứ tự $(1,2)$, $(3,4)$, $(2,3)$, $(4,5)$. Xét ba truy vấn $(1,2)$, $(1,4)$, $(1,6)$. Cả ba bắt đầu với $[1,4]$.
 
-```mermaid
-flowchart LR
-    A["Vòng r = 1..log(M)"] --> B["Reset DSU/BIT về rỗng"]
-    B --> C["Đặt mọi query chưa xong vào bucket[mid]"]
-    C --> D["Duyệt t = 1..M: áp dụng sự kiện t"]
-    D --> E["Với k in bucket[t]: kiểm tra check(k) → cập nhật L[k] hoặc R[k]"]
-    E --> A
-```
+| Vòng | Mốc và truy vấn | Điều kiện tại mốc đó | Khoảng sau khi kiểm tra |
+| --- | --- | --- | --- |
+| 1 | Mốc 2, $(1,2)$ | Liên thông, lưu 2 | $[1,1]$ |
+| 1 | Mốc 2, $(1,4)$ và $(1,6)$ | Chưa liên thông | Cả hai còn $[3,4]$ |
+| 2 | Mốc 1, $(1,2)$ | Liên thông, thay 2 bằng 1 | Rỗng |
+| 2 | Mốc 3, $(1,4)$ | Liên thông, lưu 3 | Rỗng |
+| 2 | Mốc 3, $(1,6)$ | Chưa liên thông | $[4,4]$ |
+| 3 | Mốc 4, $(1,6)$ | Chưa liên thông | Rỗng, giữ $-1$ |
 
-### So sánh với các kỹ thuật khác
+Ở vòng 2, DSU bắt đầu lại từ đồ thị rỗng. Sau khi trả lời $(1,2)$ ở mốc 1, ta giữ cạnh vừa thêm và tiếp tục đến mốc 3 để xử lý hai truy vấn còn lại.
 
-| Kỹ thuật | Yêu cầu bài toán | Độ phức tạp | Ghi chú |
-| :--- | :--- | :---: | :--- |
-| Chạy BS từng truy vấn | Tính đơn điệu theo $t$ | $O(Q \cdot M \log M)$ | Quá chậm vì dựng lại trạng thái $Q \log M$ lần |
-| Persistent Data Structure | Cấu trúc hỗ trợ persistent (như PST) | $O((M + Q) \log N)$ | Tốn thêm bộ nhớ $O(M \log N)$ |
-| **Parallel Binary Search** | Chỉ cần thỏa tính đơn điệu; DSU / BIT thường đủ dùng | $O((M + Q) \log M)$ | Cực kỳ tiết kiệm bộ nhớ, áp dụng được cho DSU không persistent |
+## 3. Tính đúng đắn và độ phức tạp
 
----
+Khi xử lý `bucket[t]`, DSU chứa đúng $t$ cạnh đầu. Một lần kiểm tra loại được cả nửa khoảng nhờ tính đơn điệu. Khi khoảng rỗng, `ans` là mốc thỏa nhỏ nhất đã gặp, hoặc vẫn là $-1$ nếu không có mốc nào.
 
-## 3. Phân tích tính đúng đắn & Độ phức tạp
+Với $Q$ truy vấn, mỗi vòng tốn $O(N)$ để khởi tạo lại DSU, $O(M)$ để duyệt các mốc và tối đa $M$ phép gộp cùng $Q$ phép kiểm tra. Tổng thời gian là $O(N+M+Q+(N+(M+Q)\alpha(N))\log(M+1))$ kể cả đọc dữ liệu. Bộ nhớ là $O(N+M+Q)$.
 
-- **Điều kiện áp dụng:** Trạng thái `check(k, t)` của mọi truy vấn phải **đơn điệu** theo thời gian $t$ (nếu đúng tại $t_0$ thì đúng với mọi $t \ge t_0$).
-- **Độ phức tạp:**
-  - Số vòng lặp tối đa: $\lceil \log_2(M + 1) \rceil$.
-  - Mỗi vòng duyệt qua đúng $M$ sự kiện và mỗi truy vấn được kiểm tra đúng $1$ lần.
-  - Tổng thời gian: **$O((M \cdot T_{\text{update}} + Q \cdot T_{\text{query}}) \log M)$**, với $T_{\text{update}}, T_{\text{query}}$ thường là $O(\alpha(N))$ (DSU) hoặc $O(\log N)$ (BIT/SegTree).
-
----
+Có thể dùng Fenwick Tree hoặc Segment Tree thay DSU nếu áp dụng được các sự kiện theo thứ tự và điều kiện của mỗi truy vấn vẫn đơn điệu. Khi đó cần tính lại chi phí khởi tạo, cập nhật và kiểm tra.
 
 ## Code minh họa
 

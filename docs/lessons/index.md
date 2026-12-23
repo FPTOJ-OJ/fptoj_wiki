@@ -14,6 +14,15 @@ Chào mừng bạn đến với **Vũ trụ Lập trình Thi đấu** của FPTO
 
 ---
 
+## Bài học thường được tra cứu
+
+| Chủ đề | Bài học |
+| --- | --- |
+| Cây và truy vấn đoạn | [Cây tìm kiếm nhị phân (BST)](bst.md), [Segment Tree](segment-tree.md), [BIT 2D](bit-2d.md) |
+| Truy vấn trên đồ thị và cây | [DSU Rollback](dsu-rollback.md), [Euler Tour trên cây](euler-tour-tree.md) |
+| Xử lý xâu | [Thuật toán Manacher](manacher.md) |
+| Hình học và đại số tuyến tính | [Định lý Pick](dinh-ly-pick.md), [Khử Gauss](khu-gauss.md), [Nhân ma trận](nhan-ma-tran.md) |
+
 ## 🗺️ Bản đồ Thăng cấp (Roadmap)
 
 Dưới đây là sa bàn chiến lược giúp bạn định hướng lộ trình. Hãy kiên nhẫn đi từng bước, xây chắc móng nhà trước khi lên tầng cao!
